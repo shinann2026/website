@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鼎珍國際－莘安 SHIN AN｜官方網站</title>
+
+<link rel="icon" href="https://lh3.googleusercontent.com/d/1xvNsSNKezzuXixviQLTJokSUtcIxxDZF=s32" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1xvNsSNKezzuXixviQLTJokSUtcIxxDZF=s180">
+<link rel="apple-touch-icon" sizes="152x152" href="https://lh3.googleusercontent.com/d/1xvNsSNKezzuXixviQLTJokSUtcIxxDZF=s152">
+<link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1xvNsSNKezzuXixviQLTJokSUtcIxxDZF=s180">
+<link rel="icon" sizes="192x192" href="https://lh3.googleusercontent.com/d/1xvNsSNKezzuXixviQLTJokSUtcIxxDZF=s192">
+
+<meta property="og:title" content="鼎珍國際－莘安 SHIN AN｜官方網站">
+<meta property="og:description" content="鼎珍國際－莘安官方網站｜品牌資訊、產品介紹、最新公告與聯絡方式。">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1xvNsSNKezzuXixviQLTJokSUtcIxxDZF=s600">
+<meta property="og:type" content="website">
+
+<style>
+    /* 基礎設定 */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+        background-color: #FBF8F0;
+        color: #234335;
+        line-height: 1.6;
+        overflow-x: hidden; 
+    }
+    a { text-decoration: none; }
+
+    /* ===== 開場動畫：主圖完整顯示 + 背景模糊羽化 ===== */
+    #splash {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #FFFCF5;
+        z-index: 9999;
+        overflow: hidden;
+        transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    /* 背景模糊羽化層 */
+    #splash::before {
+        content: "";
+        position: absolute;
+        top: -10vh;
+        left: -10vw;
+        width: 120vw;
+        height: 120vh;
+        background-image: var(--splash-bg);
+        background-size: cover;
+        background-position: center;
+        filter: blur(60px) brightness(0.7) saturate(1.2);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 52%, transparent 86%);
+        mask-image: radial-gradient(ellipse at center, black 52%, transparent 86%);
+        z-index: 1;
+    }
+
+    /* 前景主圖：完整顯示、不裁切 */
+    #splash picture,
+    #splash img {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: block;
+        z-index: 2;
+    }
+
+    #splash img {
+        object-fit: fill;
+    }
+
+    #splash.fade-out { 
+        opacity: 0; 
+        visibility: hidden; 
+    }
+
+    /* ===== Header (固定) ===== */
+    #header-top {
+        position: sticky; top: 0; z-index: 3000;
+        height: 72px; background: linear-gradient(180deg, #FFFCF5 0%, #F4EBD8 100%);
+        border-bottom: 1px solid #D9BE79;
+        display: flex; align-items: center; justify-content: center;
+    }
+    #header-top .left-icon { position: absolute; left: 12px; }
+    #header-top .logo img { max-height: 42px; width: auto; display: block; }
+    #header-top .hamburger { color: #0C5238; font-size: 28px; cursor: pointer; user-select: none; }
+
+    /* ===== 主選單 (固定) ===== */
+    #menu-titles {
+        position: sticky; top: 72px; z-index: 2900;
+        background: linear-gradient(90deg, #0B5B3D 0%, #06482F 65%, #115A3D 100%); backdrop-filter: blur(6px);
+        border-bottom: 2px solid #D3AB4A;
+    }
+    .menu-inner {
+        max-width: 1280px; margin: 0 auto;
+        display: flex; justify-content: center; gap: 15px;
+    }
+    .menu-item { position: relative; }
+    .menu-title {
+        display: block; color: #F1D47A; padding: 12px 14px; font-size: 17px;
+        white-space: nowrap; transition: background 0.3s, color 0.3s;
+    }
+    .menu-title:hover { background: rgba(213,178,83,0.26); color: #FFE8A1; }
+
+    .submenu-list {
+        list-style: none; position: absolute; top: 100%; left: 0;
+        background: #0C5137; min-width: 180px;
+        opacity: 0; visibility: hidden; transform: translateY(10px);
+        transition: 0.3s ease;
+    }
+    .menu-item:hover .submenu-list { opacity: 1; visibility: visible; transform: translateY(0); }
+    .submenu-list li a {
+        display: block; color: #F1D47A; padding: 11px 16px; font-size: 16px;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ===== 輪播圖容器 (限高 80vh) ===== */
+    .hero {
+        position: relative;
+        width: 100vw;
+        height: 80vh;
+        overflow: hidden;
+        background: #F5ECD9;
+    }
+    
+    /* ===== 幻燈片容器 ===== */
+    .slide {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        display: none; opacity: 0;
+        transition: opacity 1.2s ease-in-out;
+    }
+    .slide.active { display: block; opacity: 1; }
+
+    /* ===== 輪播背景：模糊羽化 ===== */
+    .slide img.slide-bg {
+        position: absolute;
+        top: -12%;
+        left: -12%;
+        width: 124%;
+        height: 124%;
+        object-fit: fill;
+        filter: blur(48px) brightness(0.68) saturate(1.15);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 48%, transparent 82%);
+        mask-image: radial-gradient(ellipse at center, black 48%, transparent 82%);
+        z-index: 1;
+        opacity: 0.95;
+    }
+
+    /* ===== 前景主圖：輪播圖片完整顯示 ===== */
+    .slide img.slide-fg {
+        position: relative;
+        width: 100%; height: 100%;
+        object-fit: fill; 
+        display: block;
+        z-index: 2;
+    }
+
+    .arrow {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        background: rgba(6,72,47,0.68); color: #FFE7A0; font-size: 35px;
+        border: 1px solid rgba(247,219,137,0.65);
+        width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;
+        cursor: pointer; z-index: 10; border-radius: 50%;
+    }
+    .arrow.left { left: 15px; }
+    .arrow.right { right: 15px; }
+
+    /* ===== 手機選單 ===== */
+    @media (max-width: 992px) {
+        #header-top {
+            height: 64px;
+        }
+
+        #menu-titles {
+            top: 64px;
+        }
+
+        .menu-inner {
+            display: none;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            padding: 0;
+        }
+
+        #menu-titles.active .menu-inner {
+            display: flex;
+        }
+
+        .menu-item {
+            width: 100%;
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .menu-title {
+            padding: 14px 18px;
+        }
+
+        .submenu-list {
+            position: static;
+            min-width: auto;
+            box-shadow: none;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            display: none;
+        }
+
+        .menu-item.open .submenu-list {
+            display:none !important;
+        }
+
+        .submenu-list li a {
+            padding: 11px 30px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .contact-wrapper {
+            padding: 24px 12px 12px;
+        }
+  
+        /* 預設：手機圖高度 */
+.hero { height: 70vh !important; }
+        
+    /* 預設：手機圖隱藏 */
+.phone-only { display: none !important; }
+
+/* RWD 斷點：當螢幕小於 768px */
+@media (max-width: 768px) {
+    .pc-only { display: none !important; }    /* 隱藏電腦圖 */
+    .phone-only { display: block !important; } /* 顯示手機圖 */
+    
+
+    /* 確保手機圖左右拉滿版 */
+    .slide img.phone-only {
+        width: 100%;
+        height: 100%;
+        object-fit: fill; /* 左右拉滿且保持比例 */
+    }
+
+    /* 手機版背景模糊設定 */
+    .slide img.slide-bg.phone-only {
+        position: absolute;
+        top: -12%; left: -12%;
+        width: 124%; height: 124%;
+        filter: blur(48px) brightness(0.68) saturate(1.15);
+        z-index: 1;
+    }
+    
+    /* 手機版前景圖層級 */
+    .slide img.slide-fg.phone-only {
+        position: relative;
+        z-index: 2;
+    }
+}
+
+        .page-title {
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            font-size: 18px;
+            padding: 12px 16px;
+        }
+
+        .card-body {
+            padding: 18px 16px;
+        }
+
+        .contact-item {
+            font-size: 16px;
+        }
+
+        .contact-item strong {
+            min-width: 78px;
+        }
+
+        .map-box iframe {
+            height: 320px;
+        }
+
+        .social {
+            gap: 12px;
+        }
+
+        .social a {
+            min-width: calc(50% - 6px);
+            font-size: 15px;
+        }
+    }
+
+    /* 莘安配色補充：延續既有結構，不更動任何圖片網址、輪播或功能 */
+    .submenu-list li a:hover {
+        background: rgba(216, 181, 83, .20);
+        color: #FFE8A1;
+    }
+    .arrow:hover {
+        background: rgba(5, 67, 43, .86);
+    }
+    /* 原版桌面未隱藏手機輪播素材；補上顯示條件以維持正常輪播 */
+    @media (min-width: 769px) {
+        .phone-only { display: none !important; }
+    }
+</style>
+</head>
+<body>
+
+<div id="splash">
+    <picture>
+        <source media="(max-width:768px)" srcset="https://lh3.googleusercontent.com/d/1pNoPK6jWDHbtt3yDD2xiOELrfk6m5OmN">
+        <img src="https://lh3.googleusercontent.com/d/16iQjx4zXLSzyrYWrGU2oAHZ5Q-qRqRR5" alt="Welcome">
+    </picture>
+</div>
+
+<header id="header-top">
+    <div class="left-icon"><div class="hamburger" id="hamburger">☰</div></div>
+    <a class="logo" href="index.html">
+        <img src="https://lh3.googleusercontent.com/d/1pLB5WF3lUy3zz7gLvaTBKaARo6BULVZ-" alt="鼎珍國際－莘安（品牌圖片待替換）">
+    </a>
+</header>
+
+<div id="menu-titles">
+    <div class="menu-inner">
+        <div class="menu-item">
+            <a class="menu-title" href="about.html">關於公司</a>
+            <ul class="submenu-list">
+                <li><a href="about.html#philosophy">▶企業理念</a></li>
+                <li><a href="about.html#vision">▶品牌願景</a></li>
+                <li><a href="about.html#social">▶社會回饋</a></li>
+            </ul>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-title" href="product.html">產品介紹</a>
+            <ul class="submenu-list">
+                <li><a href="product.html#features">▶產品特色</a></li>
+                <li><a href="product.html#details">▶詳細說明</a></li>
+                <li><a href="product.html#target">▶適用對象</a></li>
+                <li><a href="product.html#faq">▶常見問題</a></li>
+            </ul>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-title" href="research.html">技術研究</a>
+            <ul class="submenu-list">
+                <li><a href="research.html#literature">▶學術文獻</a></li>
+                <li><a href="research.html#process">▶專業製程</a></li>
+                <li><a href="research.html#patents">▶發明專利</a></li>
+                <li><a href="research.html#quality">▶品質檢測</a></li>
+            </ul>
+        </div>
+        
+<!--
+        <div class="menu-item">
+            <a class="menu-title" href="business.html">事業合作</a>
+            <ul class="submenu-list">
+                <li><a href="business.html#model">▶經營模式</a></li>
+                <li><a href="business.html#partner">▶合作對象</a></li>
+                <li><a href="business.html#advantage">▶加入優勢</a></li>
+                <li><a href="business.html#opportunity">▶無限商機</a></li>
+            </ul>
+        </div>
+-->
+        
+        <div class="menu-item"><a class="menu-title" href="news.html">最新公告</a></div>
+        <div class="menu-item"><a class="menu-title" href="contact.html">聯絡我們</a></div>
+        <div class="menu-item"><a class="menu-title" href="payment.html" >合作金流</a></div>
+        <div class="menu-item"><a class="menu-title" href="return.html" >退換貨政策</a></div>
+        <div class="menu-item"><a class="menu-title" href="shop.html">購物商城</a></div>  
+    </div>
+</div>
+
+<div class="hero">
+    <div class="slide active">
+        <img src="images/banner1-pc.png" class="slide-bg pc-only">
+        <img src="images/banner1-pc.png" class="slide-fg pc-only">
+        <img src="images/banner1-mobile.png" class="slide-bg phone-only">
+        <img src="images/banner1-mobile.png" class="slide-fg phone-only">
+    </div>
+
+    <div class="slide">
+        <img src="images/banner2-pc.png" class="slide-bg pc-only">
+        <img src="images/banner2-pc.png" class="slide-fg pc-only">
+        <img src="images/banner2-mobile.png" class="slide-bg phone-only">
+        <img src="images/banner2-mobile.png" class="slide-fg phone-only">
+    </div>
+
+    <div class="slide">
+        <img src="images/banner3-pc.png" class="slide-bg pc-only">
+        <img src="images/banner3-pc.png" class="slide-fg pc-only">
+        <img src="images/banner3-mobile.png" class="slide-bg phone-only">
+        <img src="images/banner3-mobile.png" class="slide-fg phone-only">
+    </div>
+
+    <div class="slide">
+        <img src="images/banner4-pc.png" class="slide-bg pc-only">
+        <img src="images/banner4-pc.png" class="slide-fg pc-only">
+        <img src="images/banner4-mobile.png" class="slide-bg phone-only">
+        <img src="images/banner4-mobile.png" class="slide-fg phone-only">
+    </div>
+
+    <div class="slide">
+        <img src="images/banner5-pc.png" class="slide-bg pc-only">
+        <img src="images/banner5-pc.png" class="slide-fg pc-only">
+        <img src="images/banner5-mobile.png" class="slide-bg phone-only">
+        <img src="images/banner5-mobile.png" class="slide-fg phone-only">
+    </div>
+
+    <div class="arrow left" onclick="prevSlide()">‹</div>
+    <div class="arrow right" onclick="nextSlide()">›</div>
+</div>
+
+<footer style="text-align:center; padding:15px; background:#F8F2E5; color:#0C5238; border-top:2px solid #D3AB4A;">
+    © 2026 鼎珍國際－莘安 版權所有
+</footer>
+
+<script>
+    const splash = document.getElementById("splash");
+    const splashImg = splash ? splash.querySelector("img") : null;
+
+    if (splash && splashImg) {
+        splash.style.setProperty("--splash-bg", `url('${splashImg.currentSrc || splashImg.src}')`);
+    }
+
+    setTimeout(() => {
+        if(splash) splash.classList.add("fade-out");
+    }, 2000);
+
+    let currentIndex = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(n) {
+        slides.forEach(s => {
+            s.style.display = 'none';
+            s.classList.remove("active");
+        });
+        slides[n].style.display = 'block';
+        setTimeout(() => {
+            slides[n].classList.add("active");
+        }, 10);
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % slides.length;
+        showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        showSlide(currentIndex);
+    }
+
+    showSlide(currentIndex);
+    setInterval(nextSlide, 4000);
+
+    const hamburger = document.getElementById("hamburger");
+    const menuTitles = document.getElementById("menu-titles");
+    hamburger.addEventListener("click", () => {
+        menuTitles.classList.toggle("active");
+    });
+
+    /* ===== 新增：觸控滑動功能 ===== */
+let touchStartX = 0;
+let touchEndX = 0;
+
+const heroContainer = document.querySelector('.hero');
+
+heroContainer.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+heroContainer.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+}, { passive: true });
+
+function handleSwipe() {
+    const swipeThreshold = 50; // 滑動超過 50 像素才觸發
+    if (touchEndX < touchStartX - swipeThreshold) {
+        // 向左滑 -> 下一張
+        nextSlide();
+    }
+    if (touchEndX > touchStartX + swipeThreshold) {
+        // 向右滑 -> 上一張
+        prevSlide();
+    }
+}
+    
+</script>
+</body>
+</html>
