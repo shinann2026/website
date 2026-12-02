@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B5139">
+  <meta name="description" content="鼎珍國際｜莘安 SHIN AN 產品介紹頁。認識複方橡膠樹種子油、植物甾醇與稀有三七人蔘皂苷等核心內容，了解產品特色、詳細說明、適用對象與常見問題。">
+  <title>產品介紹｜鼎珍國際｜莘安 SHIN AN</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <style>
+    :root{
+      --green:#0B5139;--green-2:#146447;--deep:#073B2D;--gold:#C6A047;--gold-2:#E1C676;--gold-soft:#F2E4BD;
+      --cream:#FBF8EF;--cream-2:#FFFDF8;--paper:#FFFFFF;--ink:#19382C;--muted:#65756A;--line:#E7DCC2;
+      --shadow:0 16px 36px rgba(20,72,52,.10);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:148px}
+    body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+
+    #header-top{height:72px;position:sticky;top:0;z-index:3000;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#FFFCF5,#F4EBD8);border-bottom:1px solid #D9BE79;box-shadow:0 2px 10px #174a3221}
+    .site-brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap;color:var(--deep);letter-spacing:.03em}
+    .brand-parent{font-size:18px;font-weight:500}.brand-main{font-size:25px;font-weight:800;letter-spacing:.1em}.brand-english{font:600 16px/1.3 Georgia,serif;letter-spacing:.15em}
+    #hamburger{position:absolute;left:18px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--green);font-size:29px;line-height:1;cursor:pointer;padding:8px;display:none}
+    #menu-titles{position:sticky;top:72px;z-index:2900;background:linear-gradient(90deg,#0B5B3D,#06482F 65%,#115A3D);border-bottom:2px solid #D3AB4A}
+    .menu-inner{max-width:1330px;margin:auto;display:flex;justify-content:center;align-items:center;gap:7px;padding:0 14px}
+    .menu-item{position:relative;display:flex;align-items:center;white-space:nowrap}
+    .menu-title{display:block;color:#F1D47A;font-size:16px;font-weight:600;padding:12px 14px;transition:background .2s,color .2s}
+    .menu-title:hover,.menu-title:focus-visible,.menu-title[aria-current="page"]{background:#d5b2532a;color:#FFF3C9}
+    .submenu-list{list-style:none;position:absolute;top:100%;left:0;margin:0;padding:6px 0;min-width:200px;background:#0C5137;box-shadow:0 16px 28px #092d1e35;border:1px solid #bd9a4c6b;border-top:0;border-radius:0 0 10px 10px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.23s ease;z-index:3100}
+    .menu-item:hover>.submenu-list,.menu-item:focus-within>.submenu-list{opacity:1;visibility:visible;transform:translateY(0)}
+    .submenu-list a{display:block;color:#F1D47A;padding:10px 16px;font-size:15px;white-space:nowrap}
+    .submenu-list a:hover,.submenu-list a:focus-visible{background:#c6a04725;color:#FFF8DB}
+    .submenu-toggle{display:none}
+
+    .hero{position:relative;overflow:hidden;background:
+      radial-gradient(ellipse at 85% 15%, #dff0c0 0, #eef5dd 22%, transparent 50%),
+      radial-gradient(circle at 15% 12%, rgba(198,160,71,.13) 0, rgba(198,160,71,0) 26%),
+      linear-gradient(115deg,#fffdf7 5%,#f8f2e1 60%,#eef3db 100%);
+      min-height:590px;display:flex;align-items:center}
+    .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:
+      radial-gradient(circle at 8% 15%, #ffffff 0 10px, transparent 18px),
+      radial-gradient(circle at 92% 18%, #ffffff 0 13px, transparent 30px),
+      radial-gradient(circle at 76% 80%, rgba(255,255,255,.9) 0 14px, transparent 32px);
+      background-repeat:no-repeat}
+    .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:120px;background:linear-gradient(180deg,transparent,#fbf8ef 88%)}
+    .hero-inner{max-width:1220px;width:100%;margin:auto;padding:70px 34px 88px;display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:#9c7b31;font-weight:800;font-size:14px;letter-spacing:.15em}
+    .eyebrow::before{content:"";width:42px;height:1px;background:#be9740;display:block}
+    .hero h1{font-size:clamp(40px,4.6vw,74px);line-height:1.18;margin:12px 0 12px;color:var(--deep);letter-spacing:.05em}
+    .hero-sub{font-size:clamp(19px,2vw,28px);font-weight:700;color:#8b6a30;margin:0 0 14px;letter-spacing:.05em}
+    .hero-text{font-size:17px;color:#5c6d61;max-width:590px;line-height:1.95;margin:0 0 24px}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px;padding:0;list-style:none}
+    .hero-tags li{padding:8px 16px;border-radius:999px;border:1px solid #e0c98f;background:#fffdf7;color:#3a5e4a;font-size:14px;font-weight:700;box-shadow:0 8px 18px rgba(18,70,50,.07)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-width:140px;padding:11px 22px;border-radius:999px;font-size:15px;font-weight:700;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 18px rgba(21,72,51,.12)}
+    .btn-primary{background:var(--green);color:#F6E5B4;border:1px solid var(--green)}
+    .btn-outline{background:rgba(255,255,255,.72);border:1px solid #c9a44b;color:var(--deep)}
+    .hero-figure{position:relative}
+    .hero-figure::before{content:"";position:absolute;inset:auto 8% 6% 8%;height:24px;background:radial-gradient(ellipse at center, rgba(30,67,49,.24) 0, rgba(30,67,49,0) 70%);filter:blur(9px);z-index:-1}
+    .hero-card{position:relative;border-radius:34px;padding:18px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(251,248,239,.88));border:1px solid rgba(229,214,167,.9);box-shadow:0 18px 40px rgba(24,76,54,.12)}
+    .hero-card img{width:100%;border-radius:24px;aspect-ratio:4/3;object-fit:cover}
+    .hero-badge{position:absolute;right:18px;top:18px;background:linear-gradient(135deg,#0D6545,#0B5139);color:#f9e3a2;border:1px solid #e2c780;padding:10px 16px;border-radius:18px;box-shadow:0 8px 18px rgba(6,61,43,.24);font-size:13px;font-weight:800;letter-spacing:.08em}
+
+    .section{padding:96px 24px}
+    .section.alt{background:linear-gradient(180deg,#fffef8,#f8f3e7)}
+    .inner{max-width:1160px;margin:0 auto}
+    .section-head{text-align:center;max-width:820px;margin:0 auto 42px}
+    .section-head .kicker{font-size:13px;letter-spacing:.2em;color:#b39045;font-weight:800}
+    .section-head h2{font-size:clamp(29px,3vw,43px);line-height:1.35;color:var(--deep);margin:8px 0 14px;letter-spacing:.06em}
+    .section-head p{font-size:16px;color:var(--muted);margin:0}
+    .thin-rule{width:88px;height:3px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .feature-card{background:var(--paper);border:1px solid #e8dec4;border-radius:24px;padding:28px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .feature-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#0C6344,#DFC67E)}
+    .feature-no{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F0E0B5,#C89F42);color:#fff;font-weight:800;margin-bottom:14px}
+    .feature-card h3{margin:0 0 10px;font-size:22px;color:#0F543B}
+    .feature-card p{margin:0;color:#5b6b61;font-size:15px;line-height:1.9}
+    .feature-card small{display:block;margin-top:14px;color:#a28342;font-weight:700;letter-spacing:.06em}
+
+    .detail-stack{display:grid;gap:28px}
+    .detail-row{display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;align-items:center;background:var(--paper);border:1px solid #e7dcc2;border-radius:28px;padding:18px;box-shadow:var(--shadow)}
+    .detail-row.reverse{grid-template-columns:1.08fr .92fr}
+    .detail-row.reverse .detail-media{order:2}
+    .detail-row.reverse .detail-copy{order:1}
+    .detail-media{position:relative;min-height:320px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#f8fbef,#eef2db 55%,#faf7ef)}
+    .detail-media img{width:100%;height:100%;object-fit:cover;min-height:320px}
+    .detail-label{position:absolute;left:18px;top:18px;padding:8px 14px;border-radius:999px;background:rgba(11,81,57,.90);color:#F7E7B9;border:1px solid #e4c983;font-size:13px;font-weight:800;letter-spacing:.08em}
+    .detail-copy{padding:12px 12px 12px 6px}
+    .detail-copy h3{font-size:30px;line-height:1.35;color:var(--deep);margin:0 0 12px}
+    .detail-copy p{font-size:16px;color:#596b60;margin:0 0 14px;line-height:2}
+    .bullet-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .bullet-list li{display:flex;gap:10px;align-items:flex-start;color:#365745;font-weight:600}
+    .bullet-list li::before{content:"•";color:#b18838;font-size:25px;line-height:1;transform:translateY(-2px)}
+
+    .target-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+    .target-panel{background:var(--paper);border:1px solid #e7dcc2;border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+    .target-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .target-card{border:1px solid #ebdfc2;border-radius:20px;padding:20px;background:linear-gradient(180deg,#fffefb,#faf6eb)}
+    .target-card h3{margin:0 0 8px;font-size:20px;color:#0F533B}
+    .target-card p{margin:0;color:#5b6b61;font-size:14px;line-height:1.9}
+    .target-panel.notice{background:linear-gradient(135deg,#0B5139,#13583E 68%,#0D704C);color:#fff;position:relative;overflow:hidden}
+    .target-panel.notice::before{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border:1px solid rgba(255,231,171,.28);border-radius:50%;box-shadow:0 0 0 40px rgba(255,255,255,.05),0 0 0 90px rgba(255,255,255,.03)}
+    .target-panel.notice h3{margin:0 0 14px;font-size:28px;color:#ffe6a0}
+    .target-panel.notice p{margin:0 0 12px;color:#edf3ef;line-height:2}
+    .check-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+    .check-list li{display:flex;gap:10px;align-items:flex-start;color:#f0f5f2}
+    .check-list li::before{content:"✓";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid #e7cf88;color:#f5dc95;flex:none;margin-top:3px}
+
+    .faq-grid{display:grid;gap:16px;max-width:980px;margin:0 auto}
+    .faq-item{background:var(--paper);border:1px solid #e7dcc2;border-radius:18px;padding:0 22px;box-shadow:0 12px 28px rgba(28,71,52,.08)}
+    .faq-item summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;font-size:18px;font-weight:800;color:var(--deep)}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:"＋";font-size:24px;color:#b48e3d;line-height:1;transition:transform .2s}
+    .faq-item[open] summary::after{content:"－"}
+    .faq-answer{padding:0 0 20px;color:#5b6b61;font-size:15px;line-height:1.95}
+    .faq-note{margin-top:30px;padding:18px 20px;border:1px solid #e2cb8b;border-radius:16px;background:linear-gradient(95deg,#f7efd8,#fffefa,#eef2df);text-align:center;color:#46614f;font-size:15px}
+
+    .cta{padding:58px 24px 64px;background:#f2ecd9;border-top:1px solid #e5d6ac;text-align:center}
+    .cta h2{margin:0 0 8px;font-size:30px;color:var(--deep)}
+    .cta p{margin:0 0 20px;color:#607265;font-size:15px}
+
+    footer{text-align:center;padding:28px 20px;background:#F8F2E5;color:#0C5238;border-top:2px solid #D3AB4A;font-size:14px}
+    .to-top{position:fixed;bottom:24px;right:23px;background:#0B5139;color:#E8D098;border:1px solid #e3c474;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;cursor:pointer;font-size:20px;box-shadow:0 8px 22px #0b513940;z-index:100;opacity:0;visibility:hidden;transition:.2s}
+    .to-top.visible{opacity:1;visibility:visible}
+
+    @media (max-width:1100px){
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .detail-row,.detail-row.reverse{grid-template-columns:1fr}
+      .detail-row.reverse .detail-media,.detail-row.reverse .detail-copy{order:unset}
+      .target-wrap{grid-template-columns:1fr}
+    }
+    @media (max-width:992px){
+      #header-top{height:64px} #hamburger{display:block}
+      #menu-titles{top:64px}
+      .menu-inner{display:none;flex-direction:column;align-items:stretch;gap:0;padding:0;max-height:calc(100vh - 66px);overflow-y:auto}
+      #menu-titles.active .menu-inner{display:flex}
+      .menu-item{display:flex;flex-wrap:wrap;width:100%;border-top:1px solid #ffffff20}
+      .menu-title{flex:1;padding:12px 22px}
+      .submenu-toggle{display:flex;align-items:center;justify-content:center;width:54px;min-width:54px;background:transparent;border:0;border-left:1px solid #ffffff24;color:#F1D47A;font-size:20px;cursor:pointer}
+      .submenu-list{position:static;order:3;width:100%;min-width:unset;padding:0;border:0;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none;display:none;background:#073b2d}
+      .menu-item.open>.submenu-list{display:block}
+      .submenu-list li a{padding:11px 34px}
+      .hero-inner{grid-template-columns:1fr;gap:18px;padding:58px 24px 78px}
+      .hero-copy{text-align:center}.eyebrow{justify-content:center}.hero-text{margin-left:auto;margin-right:auto}.hero-tags,.hero-actions{justify-content:center}
+    }
+    @media (max-width:720px){
+      html{scroll-padding-top:132px}
+      .site-brand{gap:4px}.brand-parent{font-size:13px}.brand-main{font-size:19px}.brand-english{font-size:11px;letter-spacing:.06em}
+      #hamburger{left:5px;font-size:25px;padding:9px}
+      .hero h1{font-size:44px}.hero-sub{font-size:20px}.hero-text{font-size:15px}
+      .section{padding:68px 17px}.feature-grid{grid-template-columns:1fr}.detail-copy h3{font-size:25px}.target-list{grid-template-columns:1fr}
+      .target-panel{padding:24px 20px}.hero-card{padding:14px}.hero-card img{aspect-ratio:1/1}.hero-badge{right:14px;top:14px;padding:8px 12px;font-size:12px}
+      .faq-item summary{font-size:17px}.cta h2{font-size:24px}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+<header id="header-top">
+  <button id="hamburger" aria-label="開啟導覽選單" aria-controls="menu-inner" aria-expanded="false">☰</button>
+  <a class="site-brand" href="index.html" aria-label="鼎珍國際｜莘安 SHIN AN 首頁">
+    <span class="brand-parent">鼎珍國際｜</span><strong class="brand-main">莘安</strong><span class="brand-english">SHIN AN</span>
+  </a>
+</header>
+<nav id="menu-titles" aria-label="主選單">
+  <div class="menu-inner" id="menu-inner">
+    <div class="menu-item"><a class="menu-title" href="about.html">關於公司</a><button class="submenu-toggle" aria-label="展開關於公司選單" aria-expanded="false">⌄</button><ul class="submenu-list"><li><a href="about.html#philosophy">▶企業理念</a></li><li><a href="about.html#vision">▶品牌願景</a></li><li><a href="about.html#social">▶社會回饋</a></li></ul></div>
+    <div class="menu-item"><a class="menu-title" href="product.html" aria-current="page">產品介紹</a><button class="submenu-toggle" aria-label="展開產品介紹選單" aria-expanded="false">⌄</button><ul class="submenu-list"><li><a href="product.html#features">▶產品特色</a></li><li><a href="product.html#details">▶詳細說明</a></li><li><a href="product.html#target">▶適用對象</a></li><li><a href="product.html#faq">▶常見問題</a></li></ul></div>
+    <div class="menu-item"><a class="menu-title" href="research.html">技術研究</a><button class="submenu-toggle" aria-label="展開技術研究選單" aria-expanded="false">⌄</button><ul class="submenu-list"><li><a href="research.html#literature">▶學術文獻</a></li><li><a href="research.html#process">▶專業製程</a></li><li><a href="research.html#patents">▶發明專利</a></li><li><a href="research.html#quality">▶品質檢測</a></li></ul></div>
+    <div class="menu-item"><a class="menu-title" href="news.html">最新公告</a></div>
+    <div class="menu-item"><a class="menu-title" href="contact.html">聯絡我們</a></div>
+    <div class="menu-item"><a class="menu-title" href="payment.html">合作金流</a></div>
+    <div class="menu-item"><a class="menu-title" href="return.html">退換貨政策</a></div>
+    <div class="menu-item"><a class="menu-title" href="shop.html">購物商城</a></div>
+  </div>
+</nav>
+
+<main>
+  <section class="hero" aria-labelledby="product-heading">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">PRODUCT INTRODUCTION</div>
+        <h1 id="product-heading">產品介紹</h1>
+        <p class="hero-sub">複方橡膠樹種子油 × 稀有三七人蔘皂苷</p>
+        <p class="hero-text">以天然植萃為基底，結合橡膠樹種子油、植物甾醇與稀有三七人蔘皂苷等核心內容，從成分認識、品質重視到日常保養概念，建立更完整的產品理解。</p>
+        <ul class="hero-tags" aria-label="核心特色標籤">
+          <li>天然植萃</li>
+          <li>優質脂肪酸</li>
+          <li>植物甾醇</li>
+          <li>稀有三七人蔘皂苷</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#features">查看產品特色</a>
+          <a class="btn btn-outline" href="#details">了解詳細說明</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <div class="hero-card">
+          <span class="hero-badge">SHIN AN</span>
+          <img src="images/product-1.png" alt="莘安產品介紹主視覺圖" loading="eager">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-heading">
+    <div class="inner">
+      <div class="section-head">
+        <div class="kicker">01 · PRODUCT FEATURES</div>
+        <h2 id="features-heading">產品特色</h2>
+        <div class="thin-rule"></div>
+        <p>以成分邏輯整理重點，快速掌握產品的主要認識方向。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-no">01</div>
+          <h3>天然植萃基底</h3>
+          <p>以植物來源為出發點，重視原料認識、品質管理與日常保養的整體觀念。</p>
+          <small>Natural Botanical Base</small>
+        </article>
+        <article class="feature-card">
+          <div class="feature-no">02</div>
+          <h3>優質脂肪酸</h3>
+          <p>聚焦不飽和脂肪酸的組成與比例，作為理解脂肪品質與日常飲食管理的重要切入點。</p>
+          <small>Unsaturated Fatty Acids</small>
+        </article>
+        <article class="feature-card">
+          <div class="feature-no">03</div>
+          <h3>植物甾醇</h3>
+          <p>認識植物甾醇與膽固醇吸收機制相關的基礎概念，延伸到血脂與日常營養的理解。</p>
+          <small>Phytosterols</small>
+        </article>
+        <article class="feature-card">
+          <div class="feature-no">04</div>
+          <h3>稀有三七人蔘皂苷</h3>
+          <p>聚焦稀有皂苷的轉化與研究方向，延伸了解其在健康研究中的多元關注面向。</p>
+          <small>Rare Sanqi Ginsenosides</small>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="details" aria-labelledby="details-heading">
+    <div class="inner">
+      <div class="section-head">
+        <div class="kicker">02 · DETAILS</div>
+        <h2 id="details-heading">詳細說明</h2>
+        <div class="thin-rule"></div>
+        <p>從配方概念、成分重點到品質觀念，逐步認識產品內容。</p>
+      </div>
+      <div class="detail-stack">
+        <article class="detail-row">
+          <div class="detail-media">
+            <span class="detail-label">PRODUCT-2</span>
+            <img src="images/product-2.png" alt="橡膠樹種子油成分示意圖" loading="lazy">
+          </div>
+          <div class="detail-copy">
+            <h3>複方橡膠樹種子油的基礎認識</h3>
+            <p>橡膠樹種子油可作為配方中的植物油脂來源之一，重點在於理解其脂肪酸組成、來源差異與品質管理觀念。</p>
+            <ul class="bullet-list">
+              <li>可延伸認識不飽和脂肪酸與脂肪品質的基本概念。</li>
+              <li>不同來源、萃取方式與保存條件，會影響原料呈現。</li>
+              <li>產品說明著重成分資訊整理與日常保養知識理解。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="detail-row reverse">
+          <div class="detail-media">
+            <span class="detail-label">PRODUCT-3</span>
+            <img src="images/product-3.png" alt="植物甾醇與營養概念示意圖" loading="lazy">
+          </div>
+          <div class="detail-copy">
+            <h3>植物甾醇與日常營養觀念</h3>
+            <p>植物甾醇常見於植物油、堅果、種子與豆類中，因其結構與膽固醇相近，因此常被用來延伸討論相關營養概念。</p>
+            <ul class="bullet-list">
+              <li>可作為認識膽固醇吸收機制的成分知識切入點。</li>
+              <li>常見於飲食營養與日常保養的說明內容中。</li>
+              <li>也延伸到成分科學與產品應用上的理解。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="detail-row">
+          <div class="detail-media">
+            <span class="detail-label">PRODUCT-4</span>
+            <img src="images/product-4.png" alt="稀有三七人蔘皂苷研究方向示意圖" loading="lazy">
+          </div>
+          <div class="detail-copy">
+            <h3>稀有三七人蔘皂苷的研究關注</h3>
+            <p>稀有三七人蔘皂苷常被用來說明皂苷轉化後的活性特性與研究價值，是成分知識中相對受到關注的一部分。</p>
+            <ul class="bullet-list">
+              <li>可延伸認識轉化、製程與成分分析的概念。</li>
+              <li>常見於免疫調節、循環、能量與神經保護相關研究討論。</li>
+              <li>實際產品資訊仍應以標示與檢測資料為準。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="target" aria-labelledby="target-heading">
+    <div class="inner">
+      <div class="section-head">
+        <div class="kicker">03 · TARGET</div>
+        <h2 id="target-heading">適用對象</h2>
+        <div class="thin-rule"></div>
+        <p>適合作為日常保養與成分知識型產品的認識方向。</p>
+      </div>
+      <div class="target-wrap">
+        <div class="target-panel">
+          <div class="target-list">
+            <article class="target-card"><h3>重視日常保養者</h3><p>希望從飲食、營養與生活作息角度，建立更完整保養觀念的人。</p></article>
+            <article class="target-card"><h3>關注脂肪品質者</h3><p>想進一步理解植物油脂、脂肪酸組成與日常營養概念者。</p></article>
+            <article class="target-card"><h3>忙碌工作族群</h3><p>重視規律補充與生活管理，希望提升日常照護意識者。</p></article>
+            <article class="target-card"><h3>熟齡保養族群</h3><p>希望以較平衡的方式，關注日常循環、飲食與健康管理者。</p></article>
+          </div>
+        </div>
+        <aside class="target-panel notice">
+          <h3>使用前提醒</h3>
+          <p>本頁內容以產品成分與一般知識整理為主，並非醫療建議或疾病治療用途。若有特殊體質、慢性疾病、懷孕哺乳中，或正在使用藥物，建議先諮詢專業醫師或醫療人員。</p>
+          <ul class="check-list">
+            <li>請依產品標示與實際建議方式使用。</li>
+            <li>如對特定成分敏感，使用前請先確認內容物。</li>
+            <li>配合均衡飲食、規律作息與良好生活習慣更重要。</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq" aria-labelledby="faq-heading">
+    <div class="inner">
+      <div class="section-head">
+        <div class="kicker">04 · FAQ</div>
+        <h2 id="faq-heading">常見問題</h2>
+        <div class="thin-rule"></div>
+        <p>整理產品介紹頁最常遇到的幾個問題，方便快速閱讀。</p>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>這款產品的核心認識重點是什麼？</summary>
+          <div class="faq-answer">核心可從三個方向理解：橡膠樹種子油所延伸的脂肪酸觀念、植物甾醇與日常營養概念，以及稀有三七人蔘皂苷所代表的研究價值與成分特色。</div>
+        </details>
+        <details class="faq-item">
+          <summary>產品介紹頁為什麼特別強調成分知識？</summary>
+          <div class="faq-answer">莘安品牌希望讓使用者不只是看到產品名稱，而是能理解成分背景、品質管理與日常保養邏輯，讓資訊更透明、選擇更安心。</div>
+        </details>
+        <details class="faq-item">
+          <summary>是否可以取代醫療或藥物？</summary>
+          <div class="faq-answer">不可以。本頁內容僅供一般產品介紹與成分知識參考，不能取代醫療診斷、治療或藥物使用。如有健康問題，仍應尋求專業醫師協助。</div>
+        </details>
+        <details class="faq-item">
+          <summary>哪些人使用前需要特別留意？</summary>
+          <div class="faq-answer">若有特殊體質、慢性疾病、懷孕哺乳中，或正在使用抗凝血藥物等情況，建議先諮詢醫師或醫療人員，再評估是否適合使用。</div>
+        </details>
+        <details class="faq-item">
+          <summary>後續還會看到哪些內容？</summary>
+          <div class="faq-answer">可再搭配技術研究頁面，了解學術文獻、專業製程、發明專利與品質檢測等整理內容，讓產品理解更完整。</div>
+        </details>
+      </div>
+      <div class="faq-note">※ 圖片檔名預留為 <strong>images/product-1.png</strong> 至 <strong>images/product-4.png</strong>，後續只要將生成好的圖片放入 images 資料夾即可直接套用。</div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>想進一步了解成分與研究內容？</h2>
+    <p>可繼續前往技術研究頁，查看更多文獻、製程與品質相關整理。</p>
+    <a class="btn btn-primary" href="research.html">前往技術研究</a>
+  </section>
+</main>
+
+<footer>© 2026 鼎珍國際｜莘安 SHIN AN 版權所有</footer>
+<button class="to-top" aria-label="返回頁首" title="返回頁首">↑</button>
+<script>
+  const hamburger=document.getElementById('hamburger');
+  const menu=document.getElementById('menu-titles');
+  const navToggleButtons=document.querySelectorAll('.submenu-toggle');
+  function closeNav(){menu.classList.remove('active');hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label','開啟導覽選單');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false')})}
+  hamburger.addEventListener('click',()=>{let open=menu.classList.toggle('active');hamburger.setAttribute('aria-expanded',String(open));hamburger.setAttribute('aria-label',open?'關閉導覽選單':'開啟導覽選單')});
+  navToggleButtons.forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.menu-item');const next=!item.classList.contains('open');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false')});item.classList.toggle('open',next);button.setAttribute('aria-expanded',String(next))}));
+  menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{if(link.getAttribute('href')?.startsWith('product.html#'))closeNav()}));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNav()});
+  window.addEventListener('resize',()=>{if(window.innerWidth>992)closeNav()});
+  const topButton=document.querySelector('.to-top');
+  window.addEventListener('scroll',()=>topButton.classList.toggle('visible',window.scrollY>450),{passive:true});
+  topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+</script>
+</body>
+</html>
