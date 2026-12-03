@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="#0B5139" name="theme-color"/><title>合作金流｜鼎珍國際｜莘安 SHIN AN</title><meta content="鼎珍國際｜莘安 SHIN AN 合作金流與多元支付服務" name="description"/><meta content="合作金流｜鼎珍國際｜莘安 SHIN AN" property="og:title"/><meta content="多元支付與合作金流服務" property="og:description"/><meta content="website" property="og:type"/><link href="images/logo.png" rel="icon" type="image/png"/><style>
+    :root{
+      --green:#0B5139;--green-2:#146447;--deep:#073B2D;--gold:#C6A047;--gold-2:#E1C676;--gold-soft:#F2E4BD;
+      --cream:#FBF8EF;--cream-2:#FFFDF8;--paper:#FFFFFF;--ink:#19382C;--muted:#65756A;--line:#E7DCC2;
+      --shadow:0 16px 36px rgba(20,72,52,.10);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:148px}
+    body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+
+    #header-top{height:72px;position:sticky;top:0;z-index:3000;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#FFFCF5,#F4EBD8);border-bottom:1px solid #D9BE79;box-shadow:0 2px 10px #174a3221}
+    .site-brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap;color:var(--deep);letter-spacing:.03em}
+    .brand-parent{font-size:18px;font-weight:500}.brand-main{font-size:25px;font-weight:800;letter-spacing:.1em}.brand-english{font:600 16px/1.3 Georgia,serif;letter-spacing:.15em}
+    #hamburger{position:absolute;left:18px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--green);font-size:29px;line-height:1;cursor:pointer;padding:8px;display:none}
+    #menu-titles{position:sticky;top:72px;z-index:2900;background:linear-gradient(90deg,#0B5B3D,#06482F 65%,#115A3D);border-bottom:2px solid #D3AB4A}
+    .menu-inner{max-width:1330px;margin:auto;display:flex;justify-content:center;align-items:center;gap:7px;padding:0 14px}
+    .menu-item{position:relative;display:flex;align-items:center;white-space:nowrap}
+    .menu-title{display:block;color:#F1D47A;font-size:16px;font-weight:600;padding:12px 14px;transition:background .2s,color .2s}
+    .menu-title:hover,.menu-title:focus-visible,.menu-title[aria-current="page"]{background:#d5b2532a;color:#FFF3C9}
+    .submenu-list{list-style:none;position:absolute;top:100%;left:0;margin:0;padding:6px 0;min-width:200px;background:#0C5137;box-shadow:0 16px 28px #092d1e35;border:1px solid #bd9a4c6b;border-top:0;border-radius:0 0 10px 10px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.23s ease;z-index:3100}
+    .menu-item:hover>.submenu-list,.menu-item:focus-within>.submenu-list{opacity:1;visibility:visible;transform:translateY(0)}
+    .submenu-list a{display:block;color:#F1D47A;padding:10px 16px;font-size:15px;white-space:nowrap}
+    .submenu-list a:hover,.submenu-list a:focus-visible{background:#c6a04725;color:#FFF8DB}
+    .submenu-toggle{display:none}
+
+    footer{text-align:center;padding:28px 20px;background:#F8F2E5;color:#0C5238;border-top:2px solid #D3AB4A;font-size:14px}
+    .to-top{position:fixed;bottom:24px;right:23px;background:#0B5139;color:#E8D098;border:1px solid #e3c474;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;cursor:pointer;font-size:20px;box-shadow:0 8px 22px #0b513940;z-index:100;opacity:0;visibility:hidden;transition:.2s}
+    .to-top.visible{opacity:1;visibility:visible}
+
+    @media (max-width:992px){
+      #header-top{height:64px} #hamburger{display:block}
+      #menu-titles{top:64px}
+      .menu-inner{display:none;flex-direction:column;align-items:stretch;gap:0;padding:0;max-height:calc(100vh - 66px);overflow-y:auto}
+      #menu-titles.active .menu-inner{display:flex}
+      .menu-item{display:flex;flex-wrap:wrap;width:100%;border-top:1px solid #ffffff20}
+      .menu-title{flex:1;padding:12px 22px}
+      .submenu-toggle{display:flex;align-items:center;justify-content:center;width:54px;min-width:54px;background:transparent;border:0;border-left:1px solid #ffffff24;color:#F1D47A;font-size:20px;cursor:pointer}
+      .submenu-list{position:static;order:3;width:100%;min-width:unset;padding:0;border:0;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none;display:none;background:#073b2d}
+      .menu-item.open>.submenu-list{display:block}
+      .submenu-list li a{padding:11px 34px}
+      .hero-inner{grid-template-columns:1fr;gap:18px;padding:58px 24px 78px}
+      .hero-copy{text-align:center}.eyebrow{justify-content:center}.hero-text{margin-left:auto;margin-right:auto}.hero-tags,.hero-actions{justify-content:center}
+    }
+@media(max-width:720px){html{scroll-padding-top:132px}.site-brand{gap:4px}.brand-parent{font-size:13px}.brand-main{font-size:19px}.brand-english{font-size:11px;letter-spacing:.06em}#hamburger{left:5px;font-size:25px;padding:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+
+body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}
+.payment-wrapper{width:100%;max-width:1100px;margin:0 auto;padding:55px 24px 74px}
+.payment-heading{text-align:center;margin:0 0 36px}.kicker{font-size:13px;letter-spacing:.2em;color:#9C7B31;font-weight:800}.payment-heading h1{font-size:clamp(32px,4vw,44px);letter-spacing:.08em;line-height:1.4;margin:7px 0;color:var(--deep)}.thin-rule{width:88px;height:3px;margin:16px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.payment-heading p{color:var(--muted);font-size:16px;margin:12px 0 0}
+.payment-list{display:grid;gap:24px}.payment-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:36px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px 38px}.payment-image{position:relative;min-width:0;width:100%;height:250px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;overflow:hidden}.payment-image img{width:100%;height:100%;object-fit:contain}.image-fallback{display:none;font-size:clamp(24px,4vw,36px);font-weight:800;color:var(--green);text-align:center;padding:16px}.payment-image.failed .image-fallback{display:block}.payment-image.failed img{display:none}.payment-copy{min-width:0}.payment-number{color:#9C7B31;letter-spacing:.15em;font-size:12px;font-weight:800}.payment-copy h2{font-size:clamp(23px,3vw,30px);line-height:1.4;color:var(--deep);margin:6px 0 12px}.payment-copy p{color:var(--muted);font-size:17px;margin:0}.payment-note{text-align:center;color:var(--muted);font-size:14px;margin:28px 0 0}
+@media(max-width:720px){.payment-wrapper{padding:32px 16px 50px}.payment-card{grid-template-columns:1fr;gap:17px;padding:20px}.payment-image{height:210px}.payment-copy{text-align:center}.payment-copy p{font-size:16px}.payment-heading{margin-bottom:26px}}
+
+/* Self-contained payment brand illustrations, not official logo artwork. */
+.payment-image.brand-tile{height:220px;flex-direction:column;gap:5px;text-align:center;padding:18px;line-height:1.15;isolation:isolate}.brand-tile strong{font-size:clamp(32px,4.5vw,56px);font-weight:900;letter-spacing:-.035em}.brand-tile .brand-latin{font-family:Arial,Helvetica,sans-serif}.brand-tile .brand-overline{font-size:clamp(15px,2vw,21px);font-weight:700;letter-spacing:.1em}.brand-tile.blackcat{background:#ffdb24;color:#202020}.brand-tile.tappay{background:#16364b;color:white}.tap-accent{color:#61d6f5}.brand-tile.linepay{background:#06c755;color:white}.brand-tile.pay4u{background:#075ca8;color:white}.pay-accent{color:#ffda62}.brand-tile.iphone{background:linear-gradient(135deg,#f4f5f7,#e1e5ea);color:#1c2027;flex-direction:row;gap:10px}.phone-art{height:180px;width:54%;max-width:205px;flex-shrink:0}.phone-label{font-size:clamp(17px,2vw,24px);font-weight:800;white-space:nowrap}
+@media(max-width:720px){.payment-image.brand-tile{height:190px}.phone-art{height:155px}.brand-tile strong{font-size:40px}}
+</style></head><body>
+<header id="header-top">
+<button aria-controls="menu-inner" aria-expanded="false" aria-label="開啟導覽選單" id="hamburger">☰</button>
+<a aria-label="鼎珍國際｜莘安 SHIN AN 首頁" class="site-brand" href="index.html">
+<span class="brand-parent">鼎珍國際｜</span><strong class="brand-main">莘安</strong><span class="brand-english">SHIN AN</span>
+</a>
+</header>
+<nav aria-label="主選單" id="menu-titles">
+<div class="menu-inner" id="menu-inner">
+<div class="menu-item"><a class="menu-title" href="about.html">關於公司</a><button aria-expanded="false" aria-label="展開關於公司選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="about.html#philosophy">▶企業理念</a></li><li><a href="about.html#vision">▶品牌願景</a></li><li><a href="about.html#social">▶社會回饋</a></li></ul></div>
+<div class="menu-item"><a class="menu-title" href="product.html">產品介紹</a><button aria-expanded="false" aria-label="展開產品介紹選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="product.html#features">▶產品特色</a></li><li><a href="product.html#details">▶詳細說明</a></li><li><a href="product.html#target">▶適用對象</a></li><li><a href="product.html#faq">▶常見問題</a></li></ul></div>
+<div class="menu-item"><a class="menu-title" href="research.html">技術研究</a><button aria-expanded="false" aria-label="展開技術研究選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="research.html#literature">▶學術文獻</a></li><li><a href="research.html#process">▶專業製程</a></li><li><a href="research.html#patents">▶發明專利</a></li><li><a href="research.html#quality">▶品質檢測</a></li></ul></div>
+<div class="menu-item"><a class="menu-title" href="news.html">最新公告</a></div>
+<div class="menu-item"><a class="menu-title" href="contact.html">聯絡我們</a></div>
+<div class="menu-item"><a aria-current="page" class="menu-title" href="payment.html">合作金流</a></div>
+<div class="menu-item"><a class="menu-title" href="return.html">退換貨政策</a></div>
+<div class="menu-item"><a class="menu-title" href="shop.html">購物商城</a></div>
+</div>
+</nav>
+<main class="payment-wrapper"><div class="payment-heading"><div class="kicker">PAYMENT PARTNERS</div><h1>合作金流</h1><div class="thin-rule"></div><p>多元支付選擇，提供便利的消費體驗。</p></div><div class="payment-list"><article class="payment-card"><div class="payment-image brand-tile blackcat"><span class="brand-overline">統一金流</span><strong>黑貓<span class="brand-latin">PAY</span></strong></div><div class="payment-copy"><div class="payment-number">PAYMENT 01</div><h2>統一金流｜黑貓PAY</h2><p>統一客樂得提供的金流與物流整合服務，包含線上收款及代收款項等服務。</p></div></article><article class="payment-card"><div class="payment-image brand-tile tappay"><strong class="brand-latin">Tap<span class="tap-accent">Pay</span></strong></div><div class="payment-copy"><div class="payment-number">PAYMENT 02</div><h2>TapPay</h2><p>喬睿科技提供的多元支付金流整合服務，支援線上信用卡與多種支付工具。</p></div></article><article class="payment-card"><div class="payment-image brand-tile iphone"><svg class="phone-art" viewBox="0 0 220 220" role="img" aria-label="iPhone 感應收款示意圖" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="phoneScreen" x2=".85" y2="1"><stop stop-color="#e7f1ff"/><stop offset="1" stop-color="#b5c9e1"/></linearGradient></defs><rect x="47" y="8" width="105" height="204" rx="19" fill="#15181c" stroke="#7c8289" stroke-width="3"/><rect x="53" y="14" width="93" height="192" rx="14" fill="url(#phoneScreen)"/><rect x="82" y="20" width="36" height="10" rx="5" fill="#15181c"/><path d="M83 195h34" stroke="#15181c" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="96" r="26" fill="#fff" opacity=".9"/><g fill="none" stroke="#222b38" stroke-width="3.5" stroke-linecap="round"><path d="M89 89q7 7 0 14M97 84q12 12 0 24M105 79q17 17 0 34"/></g><rect x="119" y="127" width="86" height="53" rx="8" fill="#444b58" stroke="#a2aab5" stroke-width="2" transform="rotate(-12 162 153)"/><g transform="rotate(-12 162 153)"><rect x="130" y="139" width="15" height="12" rx="3" fill="#e6c66e"/><path d="M130 165h40" stroke="#cbd1da" stroke-width="3" stroke-linecap="round"/><path d="M181 142q6 6 0 12m6-17q10 11 0 22" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg><span class="phone-label">iPhone 卡緊收</span></div><div class="payment-copy"><div class="payment-number">PAYMENT 03</div><h2>iPhone 卡緊收</h2><p>透過支援的 iPhone 與收款 App 接受面對面的感應支付，提供便利的現場付款方式。</p></div></article><article class="payment-card"><div class="payment-image brand-tile linepay"><strong class="brand-latin">LINE PAY</strong></div><div class="payment-copy"><div class="payment-number">PAYMENT 04</div><h2>LINE Pay</h2><p>透過 LINE Pay 行動支付服務，提供便捷的電子付款選擇。</p></div></article><article class="payment-card"><div class="payment-image brand-tile pay4u"><strong class="brand-latin">Pay<span class="pay-accent">4U</span></strong><span class="brand-overline">和潤 無卡分期</span></div><div class="payment-copy"><div class="payment-number">PAYMENT 05</div><h2>和潤 Pay4U 無卡分期</h2><p>和潤旗下無卡分期服務，提供不使用信用卡的分期付款選擇，申請及核准條件依服務規定辦理。</p></div></article></div><p class="payment-note">實際可使用的付款方式及分期條件，以交易時提供的選項與各服務規定為準。</p></main>
+
+<footer>© 2026 鼎珍國際｜莘安 SHIN AN 版權所有</footer>
+<button aria-label="返回頁首" class="to-top" title="返回頁首">↑</button>
+<script>
+  const hamburger=document.getElementById('hamburger');
+  const menu=document.getElementById('menu-titles');
+  const navToggleButtons=document.querySelectorAll('.submenu-toggle');
+  function closeNav(){menu.classList.remove('active');hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label','開啟導覽選單');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false')})}
+  hamburger.addEventListener('click',()=>{let open=menu.classList.toggle('active');hamburger.setAttribute('aria-expanded',String(open));hamburger.setAttribute('aria-label',open?'關閉導覽選單':'開啟導覽選單')});
+  navToggleButtons.forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.menu-item');const next=!item.classList.contains('open');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false')});item.classList.toggle('open',next);button.setAttribute('aria-expanded',String(next))}));
+  menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{closeNav()}));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNav()});
+  window.addEventListener('resize',()=>{if(window.innerWidth>992)closeNav()});
+  const topButton=document.querySelector('.to-top');
+  window.addEventListener('scroll',()=>topButton.classList.toggle('visible',window.scrollY>450),{passive:true});
+  topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+</script></body></html>
