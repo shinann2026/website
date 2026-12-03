@@ -4,221 +4,1960 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B5139">
-  <meta name="description" content="鼎珍國際｜莘安 SHIN AN，探索企業理念、品牌願景與社會回饋。從天然植萃出發，重視成分科學、品質管理與日常健康生活。">
+  <meta name="description" content="鼎珍國際股份有限公司｜莘安 SHIN AN，探索企業理念、企業願景、企業使命、CARDIO 核心價值、企業文化與社會回饋。">
+
   <title>關於公司｜鼎珍國際｜莘安 SHIN AN</title>
-  <link rel="icon" href="images/logo.png" type="image/png">
-  <style>
-    :root{--green:#0B5139;--deep:#06452F;--gold:#C6A047;--gold-light:#E8D098;--cream:#FBF8EF;--paper:#fffefa;--ink:#19382C;--muted:#66766D;--line:#E6DCC2}
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:148px}
-    body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;overflow-x:hidden}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    /* 與首頁相同的固定品牌列與深綠金色主選單 */
-    #header-top{height:72px;position:sticky;top:0;z-index:3000;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#FFFCF5,#F4EBD8);border-bottom:1px solid #D9BE79;box-shadow:0 2px 10px #174a3221}
-    .site-brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap;color:var(--deep);letter-spacing:.03em}
-    .brand-parent{font-size:18px;font-weight:500}.brand-main{font-size:25px;font-weight:800;letter-spacing:.1em}.brand-english{font:600 16px/1.3 Georgia,serif;letter-spacing:.15em}
-    #hamburger{position:absolute;left:18px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--green);font-size:29px;line-height:1;cursor:pointer;padding:8px;display:none}
-    #menu-titles{position:sticky;top:72px;z-index:2900;background:linear-gradient(90deg,#0B5B3D,#06482F 65%,#115A3D);border-bottom:2px solid #D3AB4A}
-    .menu-inner{max-width:1330px;margin:auto;display:flex;justify-content:center;align-items:center;gap:7px;padding:0 14px}
-    .menu-item{position:relative;display:flex;align-items:center;white-space:nowrap}
-    .menu-title{display:block;color:#F1D47A;font-size:16px;font-weight:600;padding:12px 14px;transition:background .2s,color .2s}
-    .menu-title:hover,.menu-title:focus-visible,.menu-title[aria-current="page"]{background:#d5b2532a;color:#FFF3C9}
-    .submenu-list{list-style:none;position:absolute;top:100%;left:0;margin:0;padding:6px 0;min-width:190px;background:#0C5137;box-shadow:0 16px 28px #092d1e35;border:1px solid #bd9a4c6b;border-top:0;border-radius:0 0 10px 10px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.23s ease;z-index:3100}
-    .menu-item:hover>.submenu-list,.menu-item:focus-within>.submenu-list{opacity:1;visibility:visible;transform:translateY(0)}
-    .submenu-list a{display:block;color:#F1D47A;padding:10px 16px;font-size:15px;white-space:nowrap}
-    .submenu-list a:hover,.submenu-list a:focus-visible{background:#c6a04725;color:#FFF8DB}
-    .submenu-toggle{display:none}
-    /* Hero */
-    .hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 83% 36%,#dae5b5 0,#edf1d8 17%,transparent 47%),linear-gradient(117deg,#fffdf6 3%,#f6f2e5 64%,#e8efd4 100%);min-height:510px;display:flex;align-items:center}
-    .hero:before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:radial-gradient(circle at 16% 12%,#ffffff 0 5px,transparent 13px),radial-gradient(circle at 80% 15%,#ffffff 0 14px,transparent 37px),radial-gradient(circle at 93% 62%,#ffffff 0 12px,transparent 30px);background-size:320px 280px,700px 500px,450px 310px}
-    .hero-inner{max-width:1200px;width:100%;margin:auto;padding:76px 34px;display:grid;grid-template-columns:1.08fr .92fr;gap:32px;align-items:center;position:relative;z-index:1}
-    .eyebrow{display:flex;align-items:center;gap:12px;color:#a88432;font-weight:700;font-size:14px;letter-spacing:.15em}
-    .eyebrow:before{content:"";display:block;width:42px;height:1px;background:#be9740}
-    .hero h1{font-size:clamp(45px,5vw,78px);margin:12px 0 14px;line-height:1.2;color:var(--deep);font-weight:800;letter-spacing:.06em}
-    .hero-slogan{font-size:clamp(20px,2.1vw,28px);color:#8a682f;letter-spacing:.06em;font-weight:600;margin:0 0 18px}
-    .hero-intro{font-size:17px;color:#596b5d;max-width:570px;margin:0 0 30px;line-height:1.95}
-    .hero-links{display:flex;gap:12px;flex-wrap:wrap}
-    .pill{display:inline-flex;align-items:center;justify-content:center;min-width:137px;border-radius:99px;padding:10px 22px;font-size:15px;font-weight:700;transition:transform .2s,box-shadow .2s}
-    .pill:hover{transform:translateY(-3px);box-shadow:0 8px 15px #14503a2a}
-    .pill-primary{background:var(--green);color:#F7E9BA;border:1px solid var(--green)}
-    .pill-outline{border:1px solid #BE9C52;color:var(--deep);background:#ffffffc4}
-    .hero-art{width:min(100%,510px);justify-self:center;filter:drop-shadow(0 17px 23px #255a3225)}
-    .hero-bottom{height:10px;background:linear-gradient(90deg,#b6d795,#f6ecc6 28%,#d2a146 57%,#d5e7ac)}
-    /* sections */
-    main section[id]{scroll-margin-top:148px}
-    .section{padding:96px 24px}
-    .inner{max-width:1140px;margin:0 auto}
-    .section-head{text-align:center;max-width:790px;margin:0 auto 40px}
-    .section-head .kicker{font-size:13px;letter-spacing:.2em;color:#b39045;font-weight:800}
-    .section-head h2{font-size:clamp(29px,3vw,43px);color:var(--deep);line-height:1.35;margin:8px 0 14px;letter-spacing:.07em}
-    .section-head p{font-size:16px;color:var(--muted);margin:0}
-    .thin-rule{width:88px;height:3px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-    .idea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-    .idea-card{position:relative;min-height:260px;padding:35px 29px;background:var(--paper);border:1px solid #e9debf;border-radius:23px;box-shadow:0 14px 35px #2d4b2510;overflow:hidden}
-    .idea-card:before{content:"";position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,#0c6544,#dec27b)}
-    .card-icon{width:62px;height:62px;border:1px solid #dfc683;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#fff,#eff0dc);color:#0d6746;margin-bottom:18px}
-    .card-icon svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-    .idea-card h3{font-size:23px;margin:0 0 10px;color:#115039}
-    .idea-card p{font-size:15px;color:#596b60;margin:0;line-height:1.9}
-    .statement{margin-top:38px;padding:19px 25px;border:1px solid #e5cd88;border-radius:15px;text-align:center;color:#41624c;font-size:17px;letter-spacing:.04em;background:linear-gradient(95deg,#f5edd7,#fffffa,#eef2df)}
-    .vision{background:linear-gradient(125deg,#0A4734,#0D6648 52%,#13533E);position:relative;overflow:hidden;color:#fff}
-    .vision:before{content:"";position:absolute;width:560px;height:560px;border:1px solid #e8ce7a44;border-radius:50%;right:-150px;top:-150px;box-shadow:0 0 0 60px #ffffff08,0 0 0 130px #f3d67f0a;pointer-events:none}
-    .vision-layout{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:66px;align-items:center}
-    .vision-label{font-size:13px;letter-spacing:.25em;color:#e8d095;font-weight:700}
-    .vision h2{font-size:clamp(31px,3.3vw,46px);line-height:1.4;margin:12px 0 16px;letter-spacing:.04em}
-    .vision p{color:#e1ebe4;font-size:16px;line-height:2}
-    .vision-sign{font:italic 34px Georgia,serif;color:#D8BC75;margin-top:15px}
-    .vision-points{display:grid;gap:17px}
-    .vision-row{display:flex;gap:19px;padding:19px 21px;background:#ffffff10;border:1px solid #e9db963d;border-radius:15px;backdrop-filter:blur(6px)}
-    .vision-num{font:700 26px Georgia,serif;color:#e9d18a;line-height:1.4;min-width:46px}
-    .vision-row h3{font-size:19px;margin:0 0 3px;color:#ffe6a2}
-    .vision-row p{font-size:14px;line-height:1.8;margin:0;color:#ebf2ee}
-    .social{background:linear-gradient(#FBF8EF,#FFFEFA)}
-    .social-layout{display:grid;grid-template-columns:1.04fr .96fr;gap:60px;align-items:center}
-    .social-art{min-height:355px;border:1px solid #e9dbbc;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at center,#edf3dd 0,#f9f7ee 66%,#fff 100%);display:grid;place-items:center;box-shadow:0 14px 36px #20493013}
-    .social-art img{display:block;width:100%;max-width:420px;height:auto}
-    .social-copy .kicker{letter-spacing:.17em;font-size:13px;color:#ad8c43;font-weight:700}
-    .social-copy h2{font-size:clamp(29px,3.1vw,43px);line-height:1.35;color:var(--deep);margin:10px 0 17px}
-    .social-copy p{font-size:16px;color:#5b6b5e;line-height:2;margin-bottom:22px}
-    .social-list{display:grid;gap:11px}
-    .social-list div{display:flex;gap:10px;align-items:flex-start;color:#385b46;font-weight:600}
-    .social-list div:before{content:"✓";color:#ae893b;display:inline-grid;place-items:center;width:24px;height:24px;line-height:1;border:1px solid #d6bc73;border-radius:50%;flex:none;margin-top:3px}
-    .endnote{text-align:center;background:#f2ecd9;padding:54px 24px 58px;border-top:1px solid #e5d6ac}
-    .endnote h2{font-size:28px;color:var(--deep);margin:0 0 6px}
-    .endnote p{font-size:15px;color:#607265;margin:0 0 20px}
-    footer{text-align:center;padding:28px 20px;background:#F8F2E5;color:#0C5238;border-top:2px solid #D3AB4A;font-size:14px}
-    .to-top{position:fixed;bottom:24px;right:23px;background:#0B5139;color:#E8D098;border:1px solid #e3c474;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;cursor:pointer;font-size:20px;box-shadow:0 8px 22px #0b513940;z-index:100;opacity:0;visibility:hidden;transition:.2s}
-    .to-top.visible{opacity:1;visibility:visible}
-    @media (max-width:992px){
-      #header-top{height:64px} #hamburger{display:block}
-      #menu-titles{top:64px}
-      .menu-inner{display:none;flex-direction:column;align-items:stretch;gap:0;padding:0;max-height:calc(100vh - 66px);overflow-y:auto}
-      #menu-titles.active .menu-inner{display:flex}
-      .menu-item{display:flex;flex-wrap:wrap;width:100%;border-top:1px solid #ffffff20}
-      .menu-title{flex:1;padding:12px 22px}
-      .submenu-toggle{display:flex;align-items:center;justify-content:center;width:54px;min-width:54px;background:transparent;border:0;border-left:1px solid #ffffff24;color:#F1D47A;font-size:20px;cursor:pointer}
-      .submenu-list{position:static;order:3;width:100%;min-width:unset;padding:0;border:0;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none;display:none;background:#073b2d}
-      .menu-item.open>.submenu-list{display:block}
-      .submenu-list li a{padding:11px 34px}
-      .hero-inner{grid-template-columns:1fr;gap:10px;padding:63px 24px 45px}
-      .hero-copy{text-align:center}.eyebrow{justify-content:center}.hero-intro{margin-left:auto;margin-right:auto}.hero-links{justify-content:center}
-      .hero-art{max-width:360px}
-      .vision-layout{grid-template-columns:1fr;gap:35px}
-      .social-layout{grid-template-columns:1fr;gap:30px}
+
+  <link rel="icon" sizes="32x32" href="https://lh3.googleusercontent.com/d/1nXVoviOz5-i1ggYQZlg75uPbjLMYp5Aj=s32" type="image/png">
+  <link rel="apple-touch-icon" sizes="152x152" href="https://lh3.googleusercontent.com/d/1nXVoviOz5-i1ggYQZlg75uPbjLMYp5Aj=s152">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1nXVoviOz5-i1ggYQZlg75uPbjLMYp5Aj=s180">
+  <link rel="icon" sizes="192x192" href="https://lh3.googleusercontent.com/d/1nXVoviOz5-i1ggYQZlg75uPbjLMYp5Aj=s192" type="image/png">
+
+  <meta property="og:title" content="關於公司｜鼎珍國際｜莘安 SHIN AN">
+  <meta property="og:description" content="鼎珍國際股份有限公司｜企業理念、企業願景、企業使命、CARDIO 核心價值、企業文化與社會回饋。">
+  <meta property="og:image" content="https://lh3.googleusercontent.com/d/1nXVoviOz5-i1ggYQZlg75uPbjLMYp5Aj=s600">
+  <meta property="og:type" content="website">
+
+<style>
+    :root {
+        --green:#0B5139;
+        --deep:#06452F;
+        --gold:#C6A047;
+        --gold-light:#E8D098;
+        --cream:#FBF8EF;
+        --paper:#fffefa;
+        --ink:#19382C;
+        --muted:#66766D;
+        --line:#E6DCC2;
     }
-    @media (max-width:680px){
-      .site-brand{gap:4px}.brand-parent{font-size:13px}.brand-main{font-size:19px}.brand-english{font-size:11px;letter-spacing:.06em}
-      #hamburger{left:5px;font-size:25px;padding:9px}
-      .hero h1{font-size:46px}.hero-slogan{font-size:20px}.hero-intro{font-size:15px}
-      .hero-inner{padding:56px 20px 34px}.hero-art{width:86%;max-width:320px}
-      .section{padding:64px 17px}.idea-grid{grid-template-columns:1fr;gap:15px}.idea-card{min-height:auto;padding:27px 25px}
-      .statement{font-size:15px}.vision h2,.social-copy h2{font-size:31px}.vision-row{padding:15px}
-      .social-art{min-height:240px}.social-art img{max-width:330px}
-      .endnote h2{font-size:23px}
+
+    *,*::before,*::after {
+        box-sizing:border-box;
     }
-    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
+
+    html {
+        scroll-behavior:smooth;
+        scroll-padding-top:148px;
+    }
+
+    body {
+        margin:0;
+        font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+        color:var(--ink);
+        background:var(--cream);
+        line-height:1.8;
+        overflow-x:hidden;
+    }
+
+    a {
+        color:inherit;
+        text-decoration:none;
+    }
+
+    button {
+        font:inherit;
+    }
+
+    .sr-only {
+        position:absolute;
+        width:1px;
+        height:1px;
+        padding:0;
+        margin:-1px;
+        overflow:hidden;
+        clip:rect(0,0,0,0);
+        white-space:nowrap;
+        border:0;
+    }
+
+    /* ===== 固定品牌列 ===== */
+
+    #header-top {
+        height:72px;
+        position:sticky;
+        top:0;
+        z-index:3000;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(180deg,#FFFCF5,#F4EBD8);
+        border-bottom:1px solid #D9BE79;
+        box-shadow:0 2px 10px #174a3221;
+    }
+
+    .site-brand {
+        display:flex;
+        align-items:baseline;
+        gap:8px;
+        white-space:nowrap;
+        color:var(--deep);
+        letter-spacing:.03em;
+    }
+
+    .brand-parent {
+        font-size:18px;
+        font-weight:500;
+    }
+
+    .brand-main {
+        font-size:25px;
+        font-weight:800;
+        letter-spacing:.1em;
+    }
+
+    .brand-english {
+        font:600 16px/1.3 Georgia,serif;
+        letter-spacing:.15em;
+    }
+
+    #hamburger {
+        position:absolute;
+        left:18px;
+        top:50%;
+        transform:translateY(-50%);
+        border:0;
+        background:transparent;
+        color:var(--green);
+        font-size:29px;
+        line-height:1;
+        cursor:pointer;
+        padding:8px;
+        display:none;
+    }
+
+    /* ===== 主選單 ===== */
+
+    #menu-titles {
+        position:sticky;
+        top:72px;
+        z-index:2900;
+        background:linear-gradient(90deg,#0B5B3D,#06482F 65%,#115A3D);
+        border-bottom:2px solid #D3AB4A;
+    }
+
+    .menu-inner {
+        max-width:1330px;
+        margin:auto;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        gap:7px;
+        padding:0 14px;
+    }
+
+    .menu-item {
+        position:relative;
+        display:flex;
+        align-items:center;
+        white-space:nowrap;
+    }
+
+    .menu-title {
+        display:block;
+        color:#F1D47A;
+        font-size:16px;
+        font-weight:600;
+        padding:12px 14px;
+        transition:background .2s,color .2s;
+    }
+
+    .menu-title:hover,
+    .menu-title:focus-visible,
+    .menu-title[aria-current="page"] {
+        background:#d5b2532a;
+        color:#FFF3C9;
+    }
+
+    .submenu-list {
+        list-style:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        margin:0;
+        padding:6px 0;
+        min-width:190px;
+        background:#0C5137;
+        box-shadow:0 16px 28px #092d1e35;
+        border:1px solid #bd9a4c6b;
+        border-top:0;
+        border-radius:0 0 10px 10px;
+        opacity:0;
+        visibility:hidden;
+        transform:translateY(10px);
+        transition:.23s ease;
+        z-index:3100;
+    }
+
+    .menu-item:hover>.submenu-list,
+    .menu-item:focus-within>.submenu-list {
+        opacity:1;
+        visibility:visible;
+        transform:translateY(0);
+    }
+
+    .submenu-list a {
+        display:block;
+        color:#F1D47A;
+        padding:10px 16px;
+        font-size:15px;
+        white-space:nowrap;
+    }
+
+    .submenu-list a:hover,
+    .submenu-list a:focus-visible {
+        background:#c6a04725;
+        color:#FFF8DB;
+    }
+
+    .submenu-toggle {
+        display:none;
+    }
+
+    /* ===== 主視覺 ===== */
+
+    .hero {
+        position:relative;
+        isolation:isolate;
+        overflow:hidden;
+        background:
+            radial-gradient(ellipse at 83% 36%,#dae5b5 0,#edf1d8 17%,transparent 47%),
+            linear-gradient(117deg,#fffdf6 3%,#f6f2e5 64%,#e8efd4 100%);
+        min-height:510px;
+        display:flex;
+        align-items:center;
+    }
+
+    .hero:before {
+        content:"";
+        position:absolute;
+        inset:0;
+        opacity:.5;
+        pointer-events:none;
+        background-image:
+            radial-gradient(circle at 16% 12%,#ffffff 0 5px,transparent 13px),
+            radial-gradient(circle at 80% 15%,#ffffff 0 14px,transparent 37px),
+            radial-gradient(circle at 93% 62%,#ffffff 0 12px,transparent 30px);
+        background-size:320px 280px,700px 500px,450px 310px;
+    }
+
+    .hero-inner {
+        max-width:1200px;
+        width:100%;
+        margin:auto;
+        padding:76px 34px;
+        display:grid;
+        grid-template-columns:1.08fr .92fr;
+        gap:32px;
+        align-items:center;
+        position:relative;
+        z-index:1;
+    }
+
+    .eyebrow {
+        display:flex;
+        align-items:center;
+        gap:12px;
+        color:#a88432;
+        font-weight:700;
+        font-size:14px;
+        letter-spacing:.15em;
+    }
+
+    .eyebrow:before {
+        content:"";
+        display:block;
+        width:42px;
+        height:1px;
+        background:#be9740;
+    }
+
+    .hero h1 {
+        font-size:clamp(45px,5vw,78px);
+        margin:12px 0 14px;
+        line-height:1.2;
+        color:var(--deep);
+        font-weight:800;
+        letter-spacing:.06em;
+    }
+
+    .hero-slogan {
+        font-size:clamp(20px,2.1vw,28px);
+        color:#8a682f;
+        letter-spacing:.06em;
+        font-weight:600;
+        margin:0 0 18px;
+    }
+
+    .hero-intro {
+        font-size:17px;
+        color:#596b5d;
+        max-width:570px;
+        margin:0 0 30px;
+        line-height:1.95;
+    }
+
+    .hero-links {
+        display:flex;
+        gap:12px;
+        flex-wrap:wrap;
+    }
+
+    .pill {
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        min-width:137px;
+        border-radius:99px;
+        padding:10px 22px;
+        font-size:15px;
+        font-weight:700;
+        transition:transform .2s,box-shadow .2s;
+    }
+
+    .pill:hover {
+        transform:translateY(-3px);
+        box-shadow:0 8px 15px #14503a2a;
+    }
+
+    .pill-primary {
+        background:var(--green);
+        color:#F7E9BA;
+        border:1px solid var(--green);
+    }
+
+    .pill-outline {
+        border:1px solid #BE9C52;
+        color:var(--deep);
+        background:#ffffffc4;
+    }
+
+    .hero-art {
+        width:min(100%,510px);
+        justify-self:center;
+        filter:drop-shadow(0 17px 23px #255a3225);
+    }
+
+    .hero-bottom {
+        height:10px;
+        background:linear-gradient(90deg,#b6d795,#f6ecc6 28%,#d2a146 57%,#d5e7ac);
+    }
+
+    /* ===== 共用內容區塊 ===== */
+
+    main section[id] {
+        scroll-margin-top:148px;
+    }
+
+    .section {
+        padding:96px 24px;
+    }
+
+    .inner {
+        max-width:1140px;
+        margin:0 auto;
+    }
+
+    .section-head {
+        text-align:center;
+        max-width:790px;
+        margin:0 auto 40px;
+    }
+
+    .section-head .kicker {
+        font-size:13px;
+        letter-spacing:.2em;
+        color:#b39045;
+        font-weight:800;
+    }
+
+    .section-head h2 {
+        font-size:clamp(29px,3vw,43px);
+        color:var(--deep);
+        line-height:1.35;
+        margin:8px 0 14px;
+        letter-spacing:.07em;
+    }
+
+    .section-head p {
+        font-size:16px;
+        color:var(--muted);
+        margin:0;
+    }
+
+    .thin-rule {
+        width:88px;
+        height:3px;
+        margin:18px auto;
+        background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+
+    /* ===== 企業理念 ===== */
+
+    .idea-grid {
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:22px;
+    }
+
+    .idea-card {
+        position:relative;
+        min-height:260px;
+        padding:35px 29px;
+        background:var(--paper);
+        border:1px solid #e9debf;
+        border-radius:23px;
+        box-shadow:0 14px 35px #2d4b2510;
+        overflow:hidden;
+    }
+
+    .idea-card:before {
+        content:"";
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:5px;
+        background:linear-gradient(90deg,#0c6544,#dec27b);
+    }
+
+    .card-icon {
+        width:62px;
+        height:62px;
+        border:1px solid #dfc683;
+        border-radius:50%;
+        display:grid;
+        place-items:center;
+        background:radial-gradient(circle at 30% 20%,#fff,#eff0dc);
+        color:#0d6746;
+        margin-bottom:18px;
+    }
+
+    .card-icon svg {
+        width:32px;
+        height:32px;
+        stroke:currentColor;
+        fill:none;
+        stroke-width:1.7;
+        stroke-linecap:round;
+        stroke-linejoin:round;
+    }
+
+    .idea-card h3 {
+        font-size:23px;
+        margin:0 0 10px;
+        color:#115039;
+    }
+
+    .idea-card p {
+        font-size:15px;
+        color:#596b60;
+        margin:0;
+        line-height:1.9;
+    }
+
+    .statement {
+        margin-top:38px;
+        padding:19px 25px;
+        border:1px solid #e5cd88;
+        border-radius:15px;
+        text-align:center;
+        color:#41624c;
+        font-size:17px;
+        letter-spacing:.04em;
+        background:linear-gradient(95deg,#f5edd7,#fffffa,#eef2df);
+    }
+
+    /* ===== 企業願景 ===== */
+
+    .vision {
+        background:linear-gradient(125deg,#0A4734,#0D6648 52%,#13533E);
+        position:relative;
+        overflow:hidden;
+        color:#fff;
+    }
+
+    .vision:before {
+        content:"";
+        position:absolute;
+        width:560px;
+        height:560px;
+        border:1px solid #e8ce7a44;
+        border-radius:50%;
+        right:-150px;
+        top:-150px;
+        box-shadow:0 0 0 60px #ffffff08,0 0 0 130px #f3d67f0a;
+        pointer-events:none;
+    }
+
+    .vision-layout {
+        position:relative;
+        display:grid;
+        grid-template-columns:.95fr 1.05fr;
+        gap:66px;
+        align-items:center;
+    }
+
+    .vision-label {
+        font-size:13px;
+        letter-spacing:.25em;
+        color:#e8d095;
+        font-weight:700;
+    }
+
+    .vision h2 {
+        font-size:clamp(31px,3.3vw,46px);
+        line-height:1.4;
+        margin:12px 0 16px;
+        letter-spacing:.04em;
+    }
+
+    .vision p {
+        color:#e1ebe4;
+        font-size:16px;
+        line-height:2;
+    }
+
+    .vision .vision-lead {
+        font-size:clamp(19px,2.1vw,26px);
+        font-weight:700;
+        color:#FFE6A2;
+        line-height:1.65;
+        margin:0 0 14px;
+    }
+
+    .vision-subheading {
+        font-size:20px;
+        color:#FFE6A2;
+        margin:25px 0 6px;
+    }
+
+    .vision-sign {
+        font:italic 34px Georgia,serif;
+        color:#D8BC75;
+        margin-top:15px;
+    }
+
+    .vision-points {
+        display:grid;
+        gap:17px;
+    }
+
+    .vision-row {
+        display:flex;
+        gap:19px;
+        padding:19px 21px;
+        background:#ffffff10;
+        border:1px solid #e9db963d;
+        border-radius:15px;
+        backdrop-filter:blur(6px);
+    }
+
+    .vision-num {
+        font:700 26px Georgia,serif;
+        color:#e9d18a;
+        line-height:1.4;
+        min-width:46px;
+    }
+
+    .vision-row h3 {
+        font-size:19px;
+        margin:0 0 3px;
+        color:#ffe6a2;
+    }
+
+    .vision-row p {
+        font-size:14px;
+        line-height:1.8;
+        margin:0;
+        color:#ebf2ee;
+    }
+
+    /* ===== 企業使命 ===== */
+
+    .mission {
+        background:linear-gradient(120deg,#FFFEFA,#F5EFDD);
+    }
+
+    .mission-card {
+        min-height:220px;
+    }
+
+    .mission-number {
+        font:700 32px Georgia,serif;
+        color:#A88432;
+        margin-bottom:14px;
+    }
+
+    /* ===== CARDIO 核心價值 ===== */
+
+    .values {
+        background:linear-gradient(125deg,#0A4734,#0D6648 52%,#13533E);
+    }
+
+    .values .section-head .kicker,
+    .values .section-head p {
+        color:#E8D098;
+    }
+
+    .values .section-head h2 {
+        color:#FFF8DB;
+    }
+
+    .value-grid {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:18px;
+    }
+
+    .value-card {
+        display:flex;
+        align-items:flex-start;
+        gap:16px;
+        padding:26px 22px;
+        border:1px solid #E9DB9660;
+        border-radius:18px;
+        background:#ffffff10;
+        color:#fff;
+        min-width:0;
+    }
+
+    .value-letter {
+        display:grid;
+        place-items:center;
+        width:48px;
+        height:48px;
+        flex:none;
+        border:1px solid #E8D098;
+        border-radius:50%;
+        color:#F4DA94;
+        font:700 30px Georgia,serif;
+    }
+
+    .value-card h3 {
+        font-size:18px;
+        line-height:1.5;
+        color:#FFE6A2;
+        margin:0 0 9px;
+    }
+
+    .value-card p {
+        font-size:15px;
+        line-height:1.85;
+        margin:0;
+        color:#EBF2EE;
+    }
+
+    /* ===== 企業文化 ===== */
+
+    .culture {
+        background:#FFFEFA;
+    }
+
+    .brand-spirit {
+        padding:38px 30px;
+        text-align:center;
+        border:1px solid #E4D2A0;
+        border-radius:24px;
+        background:radial-gradient(ellipse at center,#fffef8,#f4efdc 80%);
+        margin-bottom:24px;
+    }
+
+    .brand-spirit .kicker,
+    .culture-card .kicker {
+        color:#A88432;
+        letter-spacing:.15em;
+        font-size:12px;
+        font-weight:700;
+    }
+
+    .brand-spirit h3,
+    .culture-card h3 {
+        color:var(--deep);
+        font-size:23px;
+        margin:8px 0 16px;
+        line-height:1.5;
+    }
+
+    .brand-slogans p {
+        color:var(--deep);
+        font-size:clamp(20px,2.5vw,30px);
+        font-weight:700;
+        line-height:1.65;
+        margin:10px 0;
+    }
+
+    .brand-tone {
+        max-width:760px;
+        margin:24px auto 0;
+        color:#596B60;
+    }
+
+    .culture-grid {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:22px;
+    }
+
+    .culture-card {
+        padding:30px 28px;
+        border:1px solid #E9DEBF;
+        border-radius:20px;
+        background:var(--paper);
+        box-shadow:0 14px 35px #2d4b2510;
+    }
+
+    .culture-card h4 {
+        color:#8A682F;
+        font-size:17px;
+        margin:20px 0 5px;
+    }
+
+    .culture-card p {
+        margin:0;
+        color:#596B60;
+        font-size:15px;
+        line-height:1.9;
+    }
+
+    /* ===== 社會回饋 ===== */
+
+    .social {
+        background:linear-gradient(#FBF8EF,#FFFEFA);
+    }
+
+    .social-layout {
+        display:grid;
+        grid-template-columns:1.04fr .96fr;
+        gap:60px;
+        align-items:center;
+    }
+
+    .social-art {
+        min-height:355px;
+        border:1px solid #e9dbbc;
+        border-radius:26px;
+        overflow:hidden;
+        background:radial-gradient(ellipse at center,#edf3dd 0,#f9f7ee 66%,#fff 100%);
+        display:grid;
+        place-items:center;
+        box-shadow:0 14px 36px #20493013;
+    }
+
+    .social-art img {
+        display:block;
+        width:100%;
+        max-width:420px;
+        height:auto;
+    }
+
+    .social-copy .kicker {
+        letter-spacing:.17em;
+        font-size:13px;
+        color:#ad8c43;
+        font-weight:700;
+    }
+
+    .social-copy h2 {
+        font-size:clamp(29px,3.1vw,43px);
+        line-height:1.35;
+        color:var(--deep);
+        margin:10px 0 17px;
+    }
+
+    .social-copy p {
+        font-size:16px;
+        color:#5b6b5e;
+        line-height:2;
+        margin-bottom:22px;
+    }
+
+    .social-list {
+        display:grid;
+        gap:11px;
+    }
+
+    .social-list div {
+        display:flex;
+        gap:10px;
+        align-items:flex-start;
+        color:#385b46;
+        font-weight:600;
+    }
+
+    .social-list div:before {
+        content:"✓";
+        color:#ae893b;
+        display:inline-grid;
+        place-items:center;
+        width:24px;
+        height:24px;
+        line-height:1;
+        border:1px solid #d6bc73;
+        border-radius:50%;
+        flex:none;
+        margin-top:3px;
+    }
+
+    /* ===== 頁尾 ===== */
+
+    .endnote {
+        text-align:center;
+        background:#f2ecd9;
+        padding:54px 24px 58px;
+        border-top:1px solid #e5d6ac;
+    }
+
+    .endnote h2 {
+        font-size:28px;
+        color:var(--deep);
+        margin:0 0 6px;
+    }
+
+    .endnote p {
+        font-size:15px;
+        color:#607265;
+        margin:0 0 20px;
+    }
+
+    footer {
+        text-align:center;
+        padding:28px 20px;
+        background:#F8F2E5;
+        color:#0C5238;
+        border-top:2px solid #D3AB4A;
+        font-size:14px;
+    }
+
+    .to-top {
+        position:fixed;
+        bottom:24px;
+        right:23px;
+        background:#0B5139;
+        color:#E8D098;
+        border:1px solid #e3c474;
+        border-radius:50%;
+        width:43px;
+        height:43px;
+        display:grid;
+        place-items:center;
+        cursor:pointer;
+        font-size:20px;
+        box-shadow:0 8px 22px #0b513940;
+        z-index:100;
+        opacity:0;
+        visibility:hidden;
+        transition:.2s;
+    }
+
+    .to-top.visible {
+        opacity:1;
+        visibility:visible;
+    }
+
+    /* ===== 平板及手機版 ===== */
+
+    @media (max-width:992px) {
+
+        #header-top {
+            height:64px;
+        }
+
+        #hamburger {
+            display:block;
+        }
+
+        #menu-titles {
+            top:64px;
+        }
+
+        .menu-inner {
+            display:none;
+            flex-direction:column;
+            align-items:stretch;
+            gap:0;
+            padding:0;
+            max-height:calc(100vh - 66px);
+            overflow-y:auto;
+        }
+
+        #menu-titles.active .menu-inner {
+            display:flex;
+        }
+
+        .menu-item {
+            display:flex;
+            flex-wrap:wrap;
+            width:100%;
+            border-top:1px solid #ffffff20;
+        }
+
+        .menu-title {
+            flex:1;
+            padding:12px 22px;
+        }
+
+        .submenu-toggle {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            width:54px;
+            min-width:54px;
+            background:transparent;
+            border:0;
+            border-left:1px solid #ffffff24;
+            color:#F1D47A;
+            font-size:20px;
+            cursor:pointer;
+        }
+
+        .submenu-list {
+            position:static;
+            order:3;
+            width:100%;
+            min-width:unset;
+            padding:0;
+            border:0;
+            border-radius:0;
+            box-shadow:none;
+            opacity:1;
+            visibility:visible;
+            transform:none;
+            display:none;
+            background:#073b2d;
+        }
+
+        .menu-item.open>.submenu-list {
+            display:block;
+        }
+
+        .submenu-list li a {
+            padding:11px 34px;
+        }
+
+        .hero-inner {
+            grid-template-columns:1fr;
+            gap:10px;
+            padding:63px 24px 45px;
+        }
+
+        .hero-copy {
+            text-align:center;
+        }
+
+        .eyebrow {
+            justify-content:center;
+        }
+
+        .hero-intro {
+            margin-left:auto;
+            margin-right:auto;
+        }
+
+        .hero-links {
+            justify-content:center;
+        }
+
+        .hero-art {
+            max-width:360px;
+        }
+
+        .vision-layout {
+            grid-template-columns:1fr;
+            gap:35px;
+        }
+
+        .social-layout {
+            grid-template-columns:1fr;
+            gap:30px;
+        }
+
+        .value-grid {
+            grid-template-columns:repeat(2,minmax(0,1fr));
+        }
+    }
+
+    @media (max-width:680px) {
+
+        .site-brand {
+            gap:4px;
+        }
+
+        .brand-parent {
+            font-size:13px;
+        }
+
+        .brand-main {
+            font-size:19px;
+        }
+
+        .brand-english {
+            font-size:11px;
+            letter-spacing:.06em;
+        }
+
+        #hamburger {
+            left:5px;
+            font-size:25px;
+            padding:9px;
+        }
+
+        .hero h1 {
+            font-size:46px;
+        }
+
+        .hero-slogan {
+            font-size:20px;
+        }
+
+        .hero-intro {
+            font-size:15px;
+        }
+
+        .hero-inner {
+            padding:56px 20px 34px;
+        }
+
+        .hero-art {
+            width:86%;
+            max-width:320px;
+        }
+
+        .section {
+            padding:64px 17px;
+        }
+
+        .idea-grid {
+            grid-template-columns:1fr;
+            gap:15px;
+        }
+
+        .idea-card {
+            min-height:auto;
+            padding:27px 25px;
+        }
+
+        .statement {
+            font-size:15px;
+        }
+
+        .vision h2,
+        .social-copy h2 {
+            font-size:31px;
+        }
+
+        .vision-row {
+            padding:15px;
+        }
+
+        .social-art {
+            min-height:240px;
+        }
+
+        .social-art img {
+            max-width:330px;
+        }
+
+        .endnote h2 {
+            font-size:23px;
+        }
+
+        .value-grid,
+        .culture-grid {
+            grid-template-columns:1fr;
+            gap:15px;
+        }
+
+        .value-card {
+            padding:20px 17px;
+        }
+
+        .culture-card {
+            padding:24px 20px;
+        }
+
+        .brand-spirit {
+            padding:27px 16px;
+        }
+
+        .brand-slogans p {
+            font-size:21px;
+        }
+
+        .hero-links .pill {
+            min-width:125px;
+            padding:10px 16px;
+        }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+        html {
+            scroll-behavior:auto;
+        }
+
+        *,*:before,*:after {
+            transition:none!important;
+        }
+    }
+</style>
 </head>
+
 <body>
+
+<!-- ===== 網站品牌列 ===== -->
+
 <header id="header-top">
-  <button id="hamburger" aria-label="開啟導覽選單" aria-controls="menu-inner" aria-expanded="false">☰</button>
-  <a class="site-brand" href="index.html" aria-label="鼎珍國際｜莘安 SHIN AN 首頁">
-    <span class="brand-parent">鼎珍國際｜</span><strong class="brand-main">莘安</strong><span class="brand-english">SHIN AN</span>
-  </a>
+
+    <button id="hamburger"
+            aria-label="開啟導覽選單"
+            aria-controls="menu-inner"
+            aria-expanded="false">☰</button>
+
+    <a class="site-brand"
+       href="index.html"
+       aria-label="鼎珍國際｜莘安 SHIN AN 首頁">
+
+        <span class="brand-parent">鼎珍國際｜</span>
+        <strong class="brand-main">莘安</strong>
+        <span class="brand-english">SHIN AN</span>
+
+    </a>
+
 </header>
+
+<!-- ===== 主選單 ===== -->
+
 <nav id="menu-titles" aria-label="主選單">
-  <div class="menu-inner" id="menu-inner">
-    <div class="menu-item"><a class="menu-title" href="about.html" aria-current="page">關於公司</a><button class="submenu-toggle" aria-label="展開關於公司選單" aria-expanded="false">⌄</button><ul class="submenu-list">
-      <li><a href="about.html#philosophy">▶企業理念</a></li><li><a href="about.html#vision">▶品牌願景</a></li><li><a href="about.html#social">▶社會回饋</a></li>
-    </ul></div>
-    <div class="menu-item"><a class="menu-title" href="product.html">產品介紹</a><button class="submenu-toggle" aria-label="展開產品介紹選單" aria-expanded="false">⌄</button><ul class="submenu-list">
-      <li><a href="product.html#features">▶產品特色</a></li><li><a href="product.html#details">▶詳細說明</a></li><li><a href="product.html#target">▶適用對象</a></li><li><a href="product.html#faq">▶常見問題</a></li>
-    </ul></div>
-    <div class="menu-item"><a class="menu-title" href="research.html">技術研究</a><button class="submenu-toggle" aria-label="展開技術研究選單" aria-expanded="false">⌄</button><ul class="submenu-list">
-      <li><a href="research.html#literature">▶學術文獻</a></li><li><a href="research.html#process">▶專業製程</a></li><li><a href="research.html#patents">▶發明專利</a></li><li><a href="research.html#quality">▶品質檢測</a></li>
-    </ul></div>
-    <div class="menu-item"><a class="menu-title" href="news.html">最新公告</a></div>
-    <div class="menu-item"><a class="menu-title" href="contact.html">聯絡我們</a></div>
-    <div class="menu-item"><a class="menu-title" href="payment.html">合作金流</a></div>
-    <div class="menu-item"><a class="menu-title" href="return.html">退換貨政策</a></div>
-    <div class="menu-item"><a class="menu-title" href="shop.html">購物商城</a></div>
-  </div>
+
+    <div class="menu-inner" id="menu-inner">
+
+        <div class="menu-item">
+
+            <a class="menu-title" href="about.html" aria-current="page">
+                關於公司
+            </a>
+
+            <button class="submenu-toggle"
+                    aria-label="展開關於公司選單"
+                    aria-expanded="false">⌄</button>
+
+            <ul class="submenu-list">
+                <li><a href="about.html#philosophy">▶企業理念</a></li>
+                <li><a href="about.html#vision">▶企業願景</a></li>
+                <li><a href="about.html#mission">▶企業使命</a></li>
+                <li><a href="about.html#values">▶核心價值觀</a></li>
+                <li><a href="about.html#culture">▶企業文化</a></li>
+                <li><a href="about.html#social">▶社會回饋</a></li>
+            </ul>
+
+        </div>
+
+        <div class="menu-item">
+
+            <a class="menu-title" href="product.html">產品介紹</a>
+
+            <button class="submenu-toggle"
+                    aria-label="展開產品介紹選單"
+                    aria-expanded="false">⌄</button>
+
+            <ul class="submenu-list">
+                <li><a href="product.html#features">▶產品特色</a></li>
+                <li><a href="product.html#details">▶詳細說明</a></li>
+                <li><a href="product.html#target">▶適用對象</a></li>
+                <li><a href="product.html#faq">▶常見問題</a></li>
+            </ul>
+
+        </div>
+
+        <div class="menu-item">
+
+            <a class="menu-title" href="research.html">技術研究</a>
+
+            <button class="submenu-toggle"
+                    aria-label="展開技術研究選單"
+                    aria-expanded="false">⌄</button>
+
+            <ul class="submenu-list">
+                <li><a href="research.html#literature">▶學術文獻</a></li>
+                <li><a href="research.html#process">▶專業製程</a></li>
+                <li><a href="research.html#patents">▶發明專利</a></li>
+                <li><a href="research.html#quality">▶品質檢測</a></li>
+            </ul>
+
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-title" href="news.html">最新公告</a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-title" href="contact.html">聯絡我們</a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-title" href="payment.html">合作金流</a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-title" href="return.html">退換貨政策</a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-title" href="shop.html">購物商城</a>
+        </div>
+
+    </div>
+
 </nav>
 
 <main>
-  <section class="hero" aria-labelledby="about-heading">
+
+<!-- ===== 關於公司主視覺 ===== -->
+
+<section class="hero" aria-labelledby="about-heading">
+
     <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="eyebrow">DING ZHEN INTERNATIONAL · SHIN AN</div>
-        <h1 id="about-heading">關於公司</h1>
-        <p class="hero-slogan">從天然植萃出發，讓健康生活更有質感</p>
-        <p class="hero-intro">鼎珍國際以「莘安 SHIN AN」為品牌識別，透過天然原料、成分知識與品質觀念的結合，探索更貼近日常的健康生活提案。</p>
-        <div class="hero-links"><a class="pill pill-primary" href="#philosophy">企業理念</a><a class="pill pill-outline" href="#vision">品牌願景</a><a class="pill pill-outline" href="#social">社會回饋</a></div>
-      </div>
-      <!-- 關於公司主視覺圖片 -->
-      <img class="hero-art" src="images/about-1.png" alt="鼎珍國際｜莘安 品牌視覺：金色植萃露珠與綠葉" loading="eager">
+
+        <div class="hero-copy">
+
+            <div class="eyebrow">
+                DING ZHEN INTERNATIONAL · SHIN AN
+            </div>
+
+            <h1 id="about-heading">關於公司</h1>
+
+            <p class="hero-slogan">
+                從天然植萃出發，讓健康生活更有質感
+            </p>
+
+            <p class="hero-intro">
+                鼎珍國際以「莘安 SHIN AN」為品牌識別，透過天然原料、成分知識與品質觀念的結合，探索更貼近日常的健康生活提案。
+            </p>
+
+            <div class="hero-links">
+
+                <a class="pill pill-primary" href="#philosophy">
+                    企業理念
+                </a>
+
+                <a class="pill pill-outline" href="#vision">
+                    企業願景
+                </a>
+
+                <a class="pill pill-outline" href="#mission">
+                    企業使命
+                </a>
+
+                <a class="pill pill-outline" href="#values">
+                    核心價值觀
+                </a>
+
+                <a class="pill pill-outline" href="#culture">
+                    企業文化
+                </a>
+
+                <a class="pill pill-outline" href="#social">
+                    社會回饋
+                </a>
+
+            </div>
+
+        </div>
+
+        <img class="hero-art"
+             src="images/about-1.png"
+             alt="鼎珍國際｜莘安 品牌視覺：金色植萃露珠與綠葉"
+             loading="eager">
+
     </div>
-  </section>
-  <div class="hero-bottom"></div>
-  <section class="section" id="philosophy" aria-labelledby="philosophy-heading">
+
+</section>
+
+<div class="hero-bottom"></div>
+
+<!-- ===== 01 企業理念 ===== -->
+
+<section class="section"
+         id="philosophy"
+         aria-labelledby="philosophy-heading">
+
     <div class="inner">
-      <div class="section-head"><div class="kicker">01 · OUR PHILOSOPHY</div><h2 id="philosophy-heading">企業理念</h2><div class="thin-rule"></div><p>以天然為起點，以科學為依據，以對品質的重視，建立每一份安心。</p></div>
-      <div class="idea-grid">
-        <article class="idea-card"><div class="card-icon"><svg viewBox="0 0 32 32"><path d="M27 5C12 6 6 10 6 20c0 7 8 9 13 4 5-4 6-12 8-19Z"/><path d="M5 27c6-9 10-12 18-17"/></svg></div><h3>天然植萃</h3><p>探索植物原料的特性與多元應用，重視自然資源的價值，讓產品資訊更容易被理解。</p></article>
-        <article class="idea-card"><div class="card-icon"><svg viewBox="0 0 32 32"><path d="M13 3v9L4 26c-1 2 0 3 2 3h20c2 0 3-2 2-4l-9-13V3M11 3h10M9 22h14"/><circle cx="14" cy="18" r="1"/><circle cx="20" cy="23" r="1"/></svg></div><h3>成分科學</h3><p>關注原料、成分與製程相關的研究資訊，將專業知識轉化為清晰、可查證的產品說明。</p></article>
-        <article class="idea-card"><div class="card-icon"><svg viewBox="0 0 32 32"><path d="M16 3 28 8v8c0 8-5 11-12 14C9 27 4 24 4 16V8Z"/><path d="m10 16 4 4 8-9"/></svg></div><h3>安心品質</h3><p>以資訊透明、品質管理與完善服務為方向，重視從認識產品到使用體驗的每一個環節。</p></article>
-      </div>
-      <div class="statement">天然，是對生活的珍惜；科學，是對選擇的尊重；品質，是品牌長期累積的信任。</div>
+
+        <div class="section-head">
+
+            <div class="kicker">01 · OUR PHILOSOPHY</div>
+
+            <h2 id="philosophy-heading">企業理念</h2>
+
+            <div class="thin-rule"></div>
+
+            <p>
+                以天然為起點，以科學為依據，以對品質的重視，建立每一份安心。
+            </p>
+
+        </div>
+
+        <div class="idea-grid">
+
+            <article class="idea-card">
+
+                <div class="card-icon">
+
+                    <svg viewBox="0 0 32 32">
+                        <path d="M27 5C12 6 6 10 6 20c0 7 8 9 13 4 5-4 6-12 8-19Z"/>
+                        <path d="M5 27c6-9 10-12 18-17"/>
+                    </svg>
+
+                </div>
+
+                <h3>天然植萃</h3>
+
+                <p>
+                    探索植物原料的特性與多元應用，重視自然資源的價值，讓產品資訊更容易被理解。
+                </p>
+
+            </article>
+
+            <article class="idea-card">
+
+                <div class="card-icon">
+
+                    <svg viewBox="0 0 32 32">
+                        <path d="M13 3v9L4 26c-1 2 0 3 2 3h20c2 0 3-2 2-4l-9-13V3M11 3h10M9 22h14"/>
+                        <circle cx="14" cy="18" r="1"/>
+                        <circle cx="20" cy="23" r="1"/>
+                    </svg>
+
+                </div>
+
+                <h3>成分科學</h3>
+
+                <p>
+                    關注原料、成分與製程相關的研究資訊，將專業知識轉化為清晰、可查證的產品說明。
+                </p>
+
+            </article>
+
+            <article class="idea-card">
+
+                <div class="card-icon">
+
+                    <svg viewBox="0 0 32 32">
+                        <path d="M16 3 28 8v8c0 8-5 11-12 14C9 27 4 24 4 16V8Z"/>
+                        <path d="m10 16 4 4 8-9"/>
+                    </svg>
+
+                </div>
+
+                <h3>安心品質</h3>
+
+                <p>
+                    以資訊透明、品質管理與完善服務為方向，重視從認識產品到使用體驗的每一個環節。
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="statement">
+            天然，是對生活的珍惜；科學，是對選擇的尊重；品質，是品牌長期累積的信任。
+        </div>
+
     </div>
-  </section>
-  <section class="section vision" id="vision" aria-labelledby="vision-heading">
+
+</section>
+
+<!-- ===== 02 企業願景 ===== -->
+
+<section class="section vision"
+         id="vision"
+         aria-labelledby="vision-heading">
+
     <div class="inner vision-layout">
-      <div>
-        <div class="vision-label">02 · OUR VISION</div>
-        <h2 id="vision-heading">品牌願景<br>讓健康知識融入每一天</h2>
-        <p>莘安希望以清楚的產品資訊與友善的服務體驗，讓更多人認識天然成分，理解日常保養的重要性，逐步打造值得信賴的品牌。</p>
-        <p>從橡膠樹種子油與稀有三七人蔘皂苷等原料知識出發，延伸對產品品質、成分科學與健康生活方式的關注。</p>
-        <div class="vision-sign">SHIN AN</div>
-      </div>
-      <div class="vision-points">
-        <div class="vision-row"><span class="vision-num">01</span><div><h3>專業資訊</h3><p>以容易閱讀的方式呈現產品成分、研究背景及相關知識。</p></div></div>
-        <div class="vision-row"><span class="vision-num">02</span><div><h3>品質重視</h3><p>持續關注原料選擇、製程資訊與品質管理的重要環節。</p></div></div>
-        <div class="vision-row"><span class="vision-num">03</span><div><h3>長期陪伴</h3><p>透過持續溝通與服務，陪伴每個人建立適合自己的日常保養習慣。</p></div></div>
-      </div>
+
+        <div>
+
+            <div class="vision-label">02 · OUR VISION</div>
+
+            <h2 id="vision-heading">企業願景</h2>
+
+            <p class="vision-lead">
+                成為全球心血管健康與生命品質的領航者，打造萬家燈火的健康防線。
+            </p>
+
+            <p>
+                透過頂尖生物科技與前沿健康產品，讓每個家庭都能擁有強健的心臟與順暢的血液循環，實現健康尊嚴與長壽生活。
+            </p>
+
+            <h3 class="vision-subheading">
+                讓健康知識融入每一天
+            </h3>
+
+            <p>
+                莘安希望以清楚的產品資訊與友善的服務體驗，讓更多人認識天然成分，理解日常保養的重要性，逐步打造值得信賴的品牌。
+            </p>
+
+            <p>
+                從橡膠樹種子油與稀有三七人蔘皂苷等原料知識出發，延伸對產品品質、成分科學與健康生活方式的關注。
+            </p>
+
+            <div class="vision-sign">SHIN AN</div>
+
+        </div>
+
+        <div class="vision-points">
+
+            <div class="vision-row">
+
+                <span class="vision-num">01</span>
+
+                <div>
+
+                    <h3>專業資訊</h3>
+
+                    <p>
+                        以容易閱讀的方式呈現產品成分、研究背景及相關知識。
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="vision-row">
+
+                <span class="vision-num">02</span>
+
+                <div>
+
+                    <h3>品質重視</h3>
+
+                    <p>
+                        持續關注原料選擇、製程資訊與品質管理的重要環節。
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="vision-row">
+
+                <span class="vision-num">03</span>
+
+                <div>
+
+                    <h3>長期陪伴</h3>
+
+                    <p>
+                        透過持續溝通與服務，陪伴每個人建立適合自己的日常保養習慣。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-  </section>
-  <section class="section social" id="social" aria-labelledby="social-heading">
+
+</section>
+
+<!-- ===== 03 企業使命 ===== -->
+
+<section class="section mission"
+         id="mission"
+         aria-labelledby="mission-heading">
+
+    <div class="inner">
+
+        <div class="section-head">
+
+            <div class="kicker">03 · OUR MISSION</div>
+
+            <h2 id="mission-heading">企業使命</h2>
+
+            <div class="thin-rule"></div>
+
+            <p>
+                用心守護心靈，用科技傳播健康，用事業成就夥伴。
+            </p>
+
+        </div>
+
+        <div class="idea-grid">
+
+            <article class="idea-card mission-card">
+
+                <div class="mission-number">01</div>
+
+                <h3>對消費者</h3>
+
+                <p>
+                    提供科學驗證、安全高效的心血管防護解決方案，精準打通健康障礙。
+                </p>
+
+            </article>
+
+            <article class="idea-card mission-card">
+
+                <div class="mission-number">02</div>
+
+                <h3>對事業夥伴</h3>
+
+                <p>
+                    打造公平、透明、永續的創業平台，讓每一份努力都能獲得相應的尊重與財富回饋。
+                </p>
+
+            </article>
+
+            <article class="idea-card mission-card">
+
+                <div class="mission-number">03</div>
+
+                <h3>對社會</h3>
+
+                <p>
+                    推廣預防醫學知識，降低心律與血管相關慢性風險，奉獻社會公益。
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===== 04 CARDIO 核心價值觀 ===== -->
+
+<section class="section values"
+         id="values"
+         aria-labelledby="values-heading">
+
+    <div class="inner">
+
+        <div class="section-head">
+
+            <div class="kicker">04 · CORE VALUES</div>
+
+            <h2 id="values-heading">核心價值觀</h2>
+
+            <div class="thin-rule"></div>
+
+            <p>「CARDIO」精神</p>
+
+        </div>
+
+        <div class="value-grid">
+
+            <article class="value-card">
+
+                <span class="value-letter" aria-hidden="true">C</span>
+
+                <div>
+
+                    <h3>Care（關愛至上）</h3>
+
+                    <p>
+                        以利他之心為起點，關心夥伴與顧客的血管健康與生活品質。
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="value-card">
+
+                <span class="value-letter" aria-hidden="true">A</span>
+
+                <div>
+
+                    <h3>Authority（權威專業）</h3>
+
+                    <p>
+                        堅持嚴謹的科學數據、專利研發與嚴格品質控管，用專業贏得信任。
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="value-card">
+
+                <span class="value-letter" aria-hidden="true">R</span>
+
+                <div>
+
+                    <h3>Reliability（真誠誠信）</h3>
+
+                    <p>
+                        絕不誇大產品功效，踏實做人，合規經營，建構長久事業根基。
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="value-card">
+
+                <span class="value-letter" aria-hidden="true">D</span>
+
+                <div>
+
+                    <h3>Drive（強勁動力）</h3>
+
+                    <p>
+                        如心臟般永不停歇地幫浦希望，展現持續突破與積極進取的團隊戰鬥力。
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="value-card">
+
+                <span class="value-letter" aria-hidden="true">I</span>
+
+                <div>
+
+                    <h3>Integrity（正直合規）</h3>
+
+                    <p>
+                        遵循行業法規，維護市場秩序，建立透明公義的組織分紅與升遷機制。
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="value-card">
+
+                <span class="value-letter" aria-hidden="true">O</span>
+
+                <div>
+
+                    <h3>Opportunity（共享共榮）</h3>
+
+                    <p>
+                        翻轉傳統創業門檻，讓每一位追夢者都能在此實現健康與財務自由。
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===== 05 企業文化 ===== -->
+
+<section class="section culture"
+         id="culture"
+         aria-labelledby="culture-heading">
+
+    <div class="inner">
+
+        <div class="section-head">
+
+            <div class="kicker">05 · CORPORATE CULTURE</div>
+
+            <h2 id="culture-heading">企業文化</h2>
+
+            <div class="thin-rule"></div>
+
+        </div>
+
+        <!-- 品牌精神 -->
+
+        <article class="brand-spirit">
+
+            <div class="kicker">
+                BRAND SPIRIT &amp; SLOGAN
+            </div>
+
+            <h3>品牌精神與 Slogan</h3>
+
+            <div class="brand-slogans">
+
+                <p>「強心暢血，永續生機」</p>
+
+                <p>「源於心，行於遠 — 讓每一次跳動都有力量」</p>
+
+            </div>
+
+            <p class="brand-tone">
+
+                <strong>品牌基調：</strong>
+
+                結合前沿生物科技的專業嚴謹與溫暖的人性關懷，傳遞大健康產業的穩健與尊榮感。
+
+            </p>
+
+        </article>
+
+        <div class="culture-grid">
+
+            <!-- 團隊文化 -->
+
+            <article class="culture-card">
+
+                <div class="kicker">TEAM CULTURE</div>
+
+                <h3>團隊榮譽與組織氛圍</h3>
+
+                <h4>血脈相連的家人文化</h4>
+
+                <p>
+                    組織內部不強調個人英雄主義，而強調「同心同德、互為幫浦」。團隊如同人體的循環系統，彼此輸送養分與能量。
+                </p>
+
+                <h4>利他即利己</h4>
+
+                <p>
+                    鼓勵夥伴從關心身邊親友的健康檢查數據開始，將產品推廣轉化為「關懷生命」的善舉，創造高度道德認同與留存率。
+                </p>
+
+            </article>
+
+            <!-- 教育培訓 -->
+
+            <article class="culture-card">
+
+                <div class="kicker">
+                    EDUCATION &amp; TRAINING
+                </div>
+
+                <h3>教育培訓體系文化（健康傳教士）</h3>
+
+                <h4>健康專家化</h4>
+
+                <p>
+                    夥伴不僅是銷售員，更是「心血管健康管理師」。文化中強調學習專業心血管知識、血液循環機制與預防醫學概念。
+                </p>
+
+                <h4>合規經營教育</h4>
+
+                <p>
+                    建立「講真話、辦實事」的文化，堅決抵制誇大療效，用臨床實證數據與真實體驗說話。
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===== 06 社會回饋 ===== -->
+
+<section class="section social"
+         id="social"
+         aria-labelledby="social-heading">
+
     <div class="inner social-layout">
-      <div class="social-art" aria-hidden="true">
-        <img src="images/about-2.png" alt="雙手呵護綠意新芽" loading="lazy">
-      </div>
-      <div class="social-copy">
-        <div class="kicker">03 · SOCIAL RESPONSIBILITY</div>
-        <h2 id="social-heading">社會回饋<br>讓善意成為日常的一部分</h2>
-        <p>企業成長不只關乎產品與服務，也能成為知識分享與社會關懷的起點。莘安將以符合品牌價值、實際可執行的方式，逐步規劃社會參與方向。</p>
-        <div class="social-list"><div>推廣正確、容易理解的健康生活知識</div><div>關注不同年齡層的日常保養需求</div><div>依實際條件規劃公益參與與社會關懷</div></div>
-      </div>
+
+        <div class="social-art" aria-hidden="true">
+
+            <img src="images/about-2.png"
+                 alt="雙手呵護綠意新芽"
+                 loading="lazy">
+
+        </div>
+
+        <div class="social-copy">
+
+            <div class="kicker">
+                06 · SOCIAL RESPONSIBILITY
+            </div>
+
+            <h2 id="social-heading">
+                社會回饋<br>
+                讓善意成為日常的一部分
+            </h2>
+
+            <p>
+                企業成長不只關乎產品與服務，也能成為知識分享與社會關懷的起點。莘安將以符合品牌價值、實際可執行的方式，逐步規劃社會參與方向。
+            </p>
+
+            <div class="social-list">
+
+                <div>推廣正確、容易理解的健康生活知識</div>
+
+                <div>關注不同年齡層的日常保養需求</div>
+
+                <div>依實際條件規劃公益參與與社會關懷</div>
+
+            </div>
+
+        </div>
+
     </div>
-  </section>
-  <section class="endnote"><h2>從認識莘安，開始認識更好的日常</h2><p>探索品牌理念與產品資訊，建立更有依據的健康生活選擇。</p><a class="pill pill-primary" href="product.html">了解產品介紹</a></section>
+
+</section>
+
+<!-- ===== 頁尾引導 ===== -->
+
+<section class="endnote">
+
+    <h2>從認識莘安，開始認識更好的日常</h2>
+
+    <p>
+        探索品牌理念與產品資訊，建立更有依據的健康生活選擇。
+    </p>
+
+    <a class="pill pill-primary" href="product.html">
+        了解產品介紹
+    </a>
+
+</section>
+
 </main>
-<footer>© 2026 鼎珍國際｜莘安 SHIN AN 版權所有</footer>
-<button class="to-top" aria-label="返回頁首" title="返回頁首">↑</button>
+
+<footer>
+    © 2026 鼎珍國際｜莘安 SHIN AN 版權所有
+</footer>
+
+<button class="to-top"
+        aria-label="返回頁首"
+        title="返回頁首">↑</button>
+
 <script>
-  const hamburger=document.getElementById('hamburger');
-  const menu=document.getElementById('menu-titles');
-  const navToggleButtons=document.querySelectorAll('.submenu-toggle');
-  function closeNav(){menu.classList.remove('active');hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label','開啟導覽選單');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false')})}
-  hamburger.addEventListener('click',()=>{let open=menu.classList.toggle('active');hamburger.setAttribute('aria-expanded',String(open));hamburger.setAttribute('aria-label',open?'關閉導覽選單':'開啟導覽選單')});
-  navToggleButtons.forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.menu-item');const next=!item.classList.contains('open');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false')});item.classList.toggle('open',next);button.setAttribute('aria-expanded',String(next))}));
-  menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{if(link.getAttribute('href')?.startsWith('about.html#'))closeNav()}));
-  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNav()});
-  window.addEventListener('resize',()=>{if(window.innerWidth>992)closeNav()});
-  const topButton=document.querySelector('.to-top');
-  window.addEventListener('scroll',()=>topButton.classList.toggle('visible',window.scrollY>450),{passive:true});
-  topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('menu-titles');
+    const navToggleButtons = document.querySelectorAll('.submenu-toggle');
+
+    /* ===== 關閉手機選單 ===== */
+
+    function closeNav() {
+
+        menu.classList.remove('active');
+
+        hamburger.setAttribute('aria-expanded','false');
+
+        hamburger.setAttribute('aria-label','開啟導覽選單');
+
+        navToggleButtons.forEach(button => {
+
+            button.closest('.menu-item').classList.remove('open');
+
+            button.setAttribute('aria-expanded','false');
+
+        });
+
+    }
+
+    /* ===== 手機主選單 ===== */
+
+    hamburger.addEventListener('click', () => {
+
+        const open = menu.classList.toggle('active');
+
+        hamburger.setAttribute('aria-expanded',String(open));
+
+        hamburger.setAttribute(
+            'aria-label',
+            open ? '關閉導覽選單' : '開啟導覽選單'
+        );
+
+    });
+
+    /* ===== 手機子選單 ===== */
+
+    navToggleButtons.forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            const item = button.closest('.menu-item');
+
+            const next = !item.classList.contains('open');
+
+            navToggleButtons.forEach(btn => {
+
+                btn.closest('.menu-item').classList.remove('open');
+
+                btn.setAttribute('aria-expanded','false');
+
+            });
+
+            item.classList.toggle('open',next);
+
+            button.setAttribute('aria-expanded',String(next));
+
+        });
+
+    });
+
+    /* ===== 點選頁內連結後關閉選單 ===== */
+
+    menu.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', () => {
+
+            if(link.getAttribute('href')?.startsWith('about.html#')) {
+
+                closeNav();
+
+            }
+
+        });
+
+    });
+
+    /* ===== ESC 關閉選單 ===== */
+
+    document.addEventListener('keydown', event => {
+
+        if(event.key === 'Escape') {
+
+            closeNav();
+
+        }
+
+    });
+
+    /* ===== 視窗大小調整 ===== */
+
+    window.addEventListener('resize', () => {
+
+        if(window.innerWidth > 992) {
+
+            closeNav();
+
+        }
+
+    });
+
+    /* ===== 返回頁首 ===== */
+
+    const topButton = document.querySelector('.to-top');
+
+    window.addEventListener('scroll', () => {
+
+        topButton.classList.toggle(
+            'visible',
+            window.scrollY > 450
+        );
+
+    }, {passive:true});
+
+    topButton.addEventListener('click', () => {
+
+        window.scrollTo({
+
+            top:0,
+
+            behavior:matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches ? 'instant' : 'smooth'
+
+        });
+
+    });
+
 </script>
+
 </body>
 </html>
