@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0B5139"><title>最新公告｜鼎珍國際｜莘安 SHIN AN</title><meta name="description" content="鼎珍國際｜莘安 SHIN AN 官方公告與最新消息"><meta property="og:title" content="最新公告｜鼎珍國際｜莘安 SHIN AN"><meta property="og:description" content="官方公告與最新消息"><meta property="og:type" content="website"><link rel="icon" href="images/logo.png" type="image/png"><style>
+    :root{
+      --green:#0B5139;--green-2:#146447;--deep:#073B2D;--gold:#C6A047;--gold-2:#E1C676;--gold-soft:#F2E4BD;
+      --cream:#FBF8EF;--cream-2:#FFFDF8;--paper:#FFFFFF;--ink:#19382C;--muted:#65756A;--line:#E7DCC2;
+      --shadow:0 16px 36px rgba(20,72,52,.10);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:148px}
+    body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+
+    #header-top{height:72px;position:sticky;top:0;z-index:3000;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#FFFCF5,#F4EBD8);border-bottom:1px solid #D9BE79;box-shadow:0 2px 10px #174a3221}
+    .site-brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap;color:var(--deep);letter-spacing:.03em}
+    .brand-parent{font-size:18px;font-weight:500}.brand-main{font-size:25px;font-weight:800;letter-spacing:.1em}.brand-english{font:600 16px/1.3 Georgia,serif;letter-spacing:.15em}
+    #hamburger{position:absolute;left:18px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--green);font-size:29px;line-height:1;cursor:pointer;padding:8px;display:none}
+    #menu-titles{position:sticky;top:72px;z-index:2900;background:linear-gradient(90deg,#0B5B3D,#06482F 65%,#115A3D);border-bottom:2px solid #D3AB4A}
+    .menu-inner{max-width:1330px;margin:auto;display:flex;justify-content:center;align-items:center;gap:7px;padding:0 14px}
+    .menu-item{position:relative;display:flex;align-items:center;white-space:nowrap}
+    .menu-title{display:block;color:#F1D47A;font-size:16px;font-weight:600;padding:12px 14px;transition:background .2s,color .2s}
+    .menu-title:hover,.menu-title:focus-visible,.menu-title[aria-current="page"]{background:#d5b2532a;color:#FFF3C9}
+    .submenu-list{list-style:none;position:absolute;top:100%;left:0;margin:0;padding:6px 0;min-width:200px;background:#0C5137;box-shadow:0 16px 28px #092d1e35;border:1px solid #bd9a4c6b;border-top:0;border-radius:0 0 10px 10px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.23s ease;z-index:3100}
+    .menu-item:hover>.submenu-list,.menu-item:focus-within>.submenu-list{opacity:1;visibility:visible;transform:translateY(0)}
+    .submenu-list a{display:block;color:#F1D47A;padding:10px 16px;font-size:15px;white-space:nowrap}
+    .submenu-list a:hover,.submenu-list a:focus-visible{background:#c6a04725;color:#FFF8DB}
+    .submenu-toggle{display:none}
+
+    footer{text-align:center;padding:28px 20px;background:#F8F2E5;color:#0C5238;border-top:2px solid #D3AB4A;font-size:14px}
+    .to-top{position:fixed;bottom:24px;right:23px;background:#0B5139;color:#E8D098;border:1px solid #e3c474;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;cursor:pointer;font-size:20px;box-shadow:0 8px 22px #0b513940;z-index:100;opacity:0;visibility:hidden;transition:.2s}
+    .to-top.visible{opacity:1;visibility:visible}
+
+    @media (max-width:992px){
+      #header-top{height:64px} #hamburger{display:block}
+      #menu-titles{top:64px}
+      .menu-inner{display:none;flex-direction:column;align-items:stretch;gap:0;padding:0;max-height:calc(100vh - 66px);overflow-y:auto}
+      #menu-titles.active .menu-inner{display:flex}
+      .menu-item{display:flex;flex-wrap:wrap;width:100%;border-top:1px solid #ffffff20}
+      .menu-title{flex:1;padding:12px 22px}
+      .submenu-toggle{display:flex;align-items:center;justify-content:center;width:54px;min-width:54px;background:transparent;border:0;border-left:1px solid #ffffff24;color:#F1D47A;font-size:20px;cursor:pointer}
+      .submenu-list{position:static;order:3;width:100%;min-width:unset;padding:0;border:0;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none;display:none;background:#073b2d}
+      .menu-item.open>.submenu-list{display:block}
+      .submenu-list li a{padding:11px 34px}
+      .hero-inner{grid-template-columns:1fr;gap:18px;padding:58px 24px 78px}
+      .hero-copy{text-align:center}.eyebrow{justify-content:center}.hero-text{margin-left:auto;margin-right:auto}.hero-tags,.hero-actions{justify-content:center}
+    }
+@media(max-width:720px){html{scroll-padding-top:132px}.site-brand{gap:4px}.brand-parent{font-size:13px}.brand-main{font-size:19px}.brand-english{font-size:11px;letter-spacing:.06em}#hamburger{left:5px;font-size:25px;padding:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}
+.news-wrapper{width:100%;max-width:1100px;margin:0 auto;padding:55px 24px 74px}
+.news-heading{text-align:center;margin:0 auto 37px}.news-heading .kicker{font-size:13px;letter-spacing:.2em;color:#9C7B31;font-weight:800}.news-heading h1{font-size:clamp(32px,4vw,44px);line-height:1.4;letter-spacing:.08em;margin:7px 0;color:var(--deep)}.thin-rule{width:88px;height:3px;margin:16px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.news-list{display:flex;flex-direction:column;gap:24px}.news-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:center}.news-card.text-only{grid-template-columns:1fr}
+.news-image-box{width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--cream-2);cursor:zoom-in;display:block;line-height:0}.news-image-box img{width:100%;height:auto;display:block;transition:transform .25s ease}.news-image-box:hover img{transform:scale(1.025)}.news-image-box:focus-visible,.modal-close:focus-visible,.retry:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.news-content{min-width:0;text-align:left}.news-date{font-size:16px;color:#8b6a30;font-weight:700;letter-spacing:.06em;margin:0 0 12px}.news-text{font-size:19px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}.news-inner-title{font-size:24px;font-weight:800;line-height:1.5;margin:0 0 12px;color:var(--deep);white-space:pre-wrap;overflow-wrap:anywhere}
+.empty-news{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:58px 20px;text-align:center;color:var(--muted);font-size:22px;letter-spacing:.04em}.retry{display:block;margin:18px auto 0;padding:8px 22px;border-radius:999px;border:1px solid var(--gold);color:var(--deep);background:var(--cream-2);cursor:pointer;font-size:16px}
+.image-modal{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;overflow:hidden}.image-modal::backdrop{background:rgba(0,0,0,.86)}.image-modal[open]{display:flex;justify-content:center;align-items:center;padding:55px 22px 22px}.image-modal img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px #0005;background:#fff}.modal-close{position:absolute;right:22px;top:10px;border:0;background:transparent;color:white;font-size:44px;cursor:pointer;line-height:1.2;padding:3px 10px}
+@media(max-width:992px){.news-wrapper{padding:34px 16px 50px}.news-card{grid-template-columns:1fr;gap:18px;padding:20px}.news-image-box{max-width:550px;margin:auto}.news-text{font-size:17px}.news-inner-title{font-size:21px}.empty-news{font-size:20px;padding:42px 15px}}
+</style></head><body>
+<header id="header-top">
+<button aria-controls="menu-inner" aria-expanded="false" aria-label="開啟導覽選單" id="hamburger">☰</button>
+<a aria-label="鼎珍國際｜莘安 SHIN AN 首頁" class="site-brand" href="index.html">
+<span class="brand-parent">鼎珍國際｜</span><strong class="brand-main">莘安</strong><span class="brand-english">SHIN AN</span>
+</a>
+</header>
+<nav aria-label="主選單" id="menu-titles">
+<div class="menu-inner" id="menu-inner">
+<div class="menu-item"><a class="menu-title" href="about.html">關於公司</a><button aria-expanded="false" aria-label="展開關於公司選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="about.html#philosophy">▶企業理念</a></li><li><a href="about.html#vision">▶品牌願景</a></li><li><a href="about.html#social">▶社會回饋</a></li></ul></div>
+<div class="menu-item"><a class="menu-title" href="product.html">產品介紹</a><button aria-expanded="false" aria-label="展開產品介紹選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="product.html#features">▶產品特色</a></li><li><a href="product.html#details">▶詳細說明</a></li><li><a href="product.html#target">▶適用對象</a></li><li><a href="product.html#faq">▶常見問題</a></li></ul></div>
+<div class="menu-item"><a class="menu-title" href="research.html">技術研究</a><button aria-expanded="false" aria-label="展開技術研究選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="research.html#literature">▶學術文獻</a></li><li><a href="research.html#process">▶專業製程</a></li><li><a href="research.html#patents">▶發明專利</a></li><li><a href="research.html#quality">▶品質檢測</a></li></ul></div>
+<div class="menu-item"><a aria-current="page" class="menu-title" href="news.html">最新公告</a></div>
+<div class="menu-item"><a class="menu-title" href="contact.html">聯絡我們</a></div>
+<div class="menu-item"><a class="menu-title" href="payment.html">合作金流</a></div>
+<div class="menu-item"><a class="menu-title" href="return.html">退換貨政策</a></div>
+<div class="menu-item"><a class="menu-title" href="shop.html">購物商城</a></div>
+</div>
+</nav>
+<main class="news-wrapper"><div class="news-heading"><div class="kicker">NEWS · ANNOUNCEMENTS</div><h1>最新公告</h1><div class="thin-rule"></div></div><div id="newsList" class="news-list" aria-live="polite" aria-busy="true"><div class="empty-news">公告載入中…</div></div></main>
+<dialog id="imageModal" class="image-modal" aria-label="公告圖片放大"><button type="button" class="modal-close" aria-label="關閉圖片">×</button><img id="modalImage" alt="公告圖片"></dialog>
+<footer>© 2026 鼎珍國際｜莘安 SHIN AN 版權所有</footer>
+<button aria-label="返回頁首" class="to-top" title="返回頁首">↑</button>
+<script>
+  const hamburger=document.getElementById('hamburger');
+  const menu=document.getElementById('menu-titles');
+  const navToggleButtons=document.querySelectorAll('.submenu-toggle');
+  function closeNav(){menu.classList.remove('active');hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label','開啟導覽選單');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false')})}
+  hamburger.addEventListener('click',()=>{let open=menu.classList.toggle('active');hamburger.setAttribute('aria-expanded',String(open));hamburger.setAttribute('aria-label',open?'關閉導覽選單':'開啟導覽選單')});
+  navToggleButtons.forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.menu-item');const next=!item.classList.contains('open');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false')});item.classList.toggle('open',next);button.setAttribute('aria-expanded',String(next))}));
+  menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{closeNav()}));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNav()});
+  window.addEventListener('resize',()=>{if(window.innerWidth>992)closeNav()});
+  const topButton=document.querySelector('.to-top');
+  window.addEventListener('scroll',()=>topButton.classList.toggle('visible',window.scrollY>450),{passive:true});
+  topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+
+const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbz-0vFplWbFuupUOFF3op-D2kGADcT2LnLhWVrRw-fAlsZfVLhrF3lMIy53wf3MqDZ4BA/exec';
+const newsList = document.getElementById('newsList');
+const modal = document.getElementById('imageModal');
+const modalImage = document.getElementById('modalImage');
+function showStatus(message, retry=false) {
+  const box = document.createElement('div'); box.className='empty-news'; box.textContent=message;
+  if(retry){const button=document.createElement('button');button.type='button';button.className='retry';button.textContent='重新載入';button.addEventListener('click',loadNews);box.append(button);}
+  newsList.replaceChildren(box);
+}
+function formatNewsContent(container, value) {
+  const lines=String(value??'').replace(/\r\n?/g,'\n').split('\n');
+  let textLines=[];
+  function flush(){if(!textLines.length)return;const part=document.createElement('div');part.className='news-text';part.textContent=textLines.join('\n');container.append(part);textLines=[];}
+  for(const line of lines){if(line.startsWith('【標題】')){flush();const title=document.createElement('h2');title.className='news-inner-title';title.textContent=line.slice('【標題】'.length).trim();container.append(title);}else{textLines.push(line);}}
+  flush();
+}
+function getImageId(value){const raw=String(value??'').trim();if(/^[A-Za-z0-9_-]+$/.test(raw))return raw;try{const url=new URL(raw);if(!['drive.google.com','lh3.googleusercontent.com'].includes(url.hostname))return '';const id=url.searchParams.get('id')||url.pathname.match(/\/d\/([A-Za-z0-9_-]+)/)?.[1]||'';return /^[A-Za-z0-9_-]+$/.test(id)?id:'';}catch{return '';}}
+function renderNews(item){
+  const card=document.createElement('article');card.className='news-card';
+  const imageId=getImageId(item.imageId);
+  if(imageId){const url='https://lh3.googleusercontent.com/d/'+imageId+'=s1200';const button=document.createElement('button');button.type='button';button.className='news-image-box';button.setAttribute('aria-label','放大公告圖片');const img=document.createElement('img');img.src=url;img.alt='公告圖片';img.loading='lazy';img.addEventListener('error',()=>{button.remove();card.classList.add('text-only');});button.append(img);button.addEventListener('click',()=>openImageModal(url));card.append(button);}else{card.classList.add('text-only');}
+  const content=document.createElement('div');content.className='news-content';const date=document.createElement('div');date.className='news-date';date.textContent=String(item.date??'');content.append(date);formatNewsContent(content,item.content);card.append(content);return card;
+}
+async function loadNews(){
+  showStatus('公告載入中…');newsList.setAttribute('aria-busy','true');
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);
+  try{const response=await fetch(GAS_API_URL+'?action=getNews',{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('HTTP '+response.status);const result=await response.json();if(!result.success||!Array.isArray(result.data))throw new Error(result.message||'無效回應');if(!result.data.length){showStatus('目前沒有公告');return;}newsList.replaceChildren(...result.data.map(renderNews));}
+  catch(error){console.error('公告載入失敗',error);showStatus('公告載入失敗，請稍後再試。',true);}
+  finally{clearTimeout(timer);newsList.setAttribute('aria-busy','false');}
+}
+function openImageModal(url){modalImage.src=url;modal.showModal();}
+function closeImageModal(){modal.close();}
+modal.querySelector('.modal-close').addEventListener('click',closeImageModal);
+modal.addEventListener('click',event=>{if(event.target===modal)closeImageModal();});
+modal.addEventListener('close',()=>modalImage.removeAttribute('src'));
+window.addEventListener('DOMContentLoaded',loadNews);
+</script></body></html>
