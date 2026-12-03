@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#0B5139" name="theme-color"/>
+<meta content="鼎珍國際｜莘安 SHIN AN 技術研究。認識橡膠樹種子油、植物甾醇及稀有三七人蔘皂苷的研究文獻、製程原理、專利資料與品質檢測項目。" name="description"/>
+<title>技術研究｜鼎珍國際｜莘安 SHIN AN</title>
+<link href="images/logo.png" rel="icon" type="image/png"/>
+<style>
+    :root{
+      --green:#0B5139;--green-2:#146447;--deep:#073B2D;--gold:#C6A047;--gold-2:#E1C676;--gold-soft:#F2E4BD;
+      --cream:#FBF8EF;--cream-2:#FFFDF8;--paper:#FFFFFF;--ink:#19382C;--muted:#65756A;--line:#E7DCC2;
+      --shadow:0 16px 36px rgba(20,72,52,.10);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:148px}
+    body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+
+    #header-top{height:72px;position:sticky;top:0;z-index:3000;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#FFFCF5,#F4EBD8);border-bottom:1px solid #D9BE79;box-shadow:0 2px 10px #174a3221}
+    .site-brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap;color:var(--deep);letter-spacing:.03em}
+    .brand-parent{font-size:18px;font-weight:500}.brand-main{font-size:25px;font-weight:800;letter-spacing:.1em}.brand-english{font:600 16px/1.3 Georgia,serif;letter-spacing:.15em}
+    #hamburger{position:absolute;left:18px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--green);font-size:29px;line-height:1;cursor:pointer;padding:8px;display:none}
+    #menu-titles{position:sticky;top:72px;z-index:2900;background:linear-gradient(90deg,#0B5B3D,#06482F 65%,#115A3D);border-bottom:2px solid #D3AB4A}
+    .menu-inner{max-width:1330px;margin:auto;display:flex;justify-content:center;align-items:center;gap:7px;padding:0 14px}
+    .menu-item{position:relative;display:flex;align-items:center;white-space:nowrap}
+    .menu-title{display:block;color:#F1D47A;font-size:16px;font-weight:600;padding:12px 14px;transition:background .2s,color .2s}
+    .menu-title:hover,.menu-title:focus-visible,.menu-title[aria-current="page"]{background:#d5b2532a;color:#FFF3C9}
+    .submenu-list{list-style:none;position:absolute;top:100%;left:0;margin:0;padding:6px 0;min-width:200px;background:#0C5137;box-shadow:0 16px 28px #092d1e35;border:1px solid #bd9a4c6b;border-top:0;border-radius:0 0 10px 10px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.23s ease;z-index:3100}
+    .menu-item:hover>.submenu-list,.menu-item:focus-within>.submenu-list{opacity:1;visibility:visible;transform:translateY(0)}
+    .submenu-list a{display:block;color:#F1D47A;padding:10px 16px;font-size:15px;white-space:nowrap}
+    .submenu-list a:hover,.submenu-list a:focus-visible{background:#c6a04725;color:#FFF8DB}
+    .submenu-toggle{display:none}
+
+    .hero{position:relative;overflow:hidden;background:
+      radial-gradient(ellipse at 85% 15%, #dff0c0 0, #eef5dd 22%, transparent 50%),
+      radial-gradient(circle at 15% 12%, rgba(198,160,71,.13) 0, rgba(198,160,71,0) 26%),
+      linear-gradient(115deg,#fffdf7 5%,#f8f2e1 60%,#eef3db 100%);
+      min-height:590px;display:flex;align-items:center}
+    .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:
+      radial-gradient(circle at 8% 15%, #ffffff 0 10px, transparent 18px),
+      radial-gradient(circle at 92% 18%, #ffffff 0 13px, transparent 30px),
+      radial-gradient(circle at 76% 80%, rgba(255,255,255,.9) 0 14px, transparent 32px);
+      background-repeat:no-repeat}
+    .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:120px;background:linear-gradient(180deg,transparent,#fbf8ef 88%)}
+    .hero-inner{max-width:1220px;width:100%;margin:auto;padding:70px 34px 88px;display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:#9c7b31;font-weight:800;font-size:14px;letter-spacing:.15em}
+    .eyebrow::before{content:"";width:42px;height:1px;background:#be9740;display:block}
+    .hero h1{font-size:clamp(40px,4.6vw,74px);line-height:1.18;margin:12px 0 12px;color:var(--deep);letter-spacing:.05em}
+    .hero-sub{font-size:clamp(19px,2vw,28px);font-weight:700;color:#8b6a30;margin:0 0 14px;letter-spacing:.05em}
+    .hero-text{font-size:17px;color:#5c6d61;max-width:590px;line-height:1.95;margin:0 0 24px}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px;padding:0;list-style:none}
+    .hero-tags li{padding:8px 16px;border-radius:999px;border:1px solid #e0c98f;background:#fffdf7;color:#3a5e4a;font-size:14px;font-weight:700;box-shadow:0 8px 18px rgba(18,70,50,.07)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-width:140px;padding:11px 22px;border-radius:999px;font-size:15px;font-weight:700;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 18px rgba(21,72,51,.12)}
+    .btn-primary{background:var(--green);color:#F6E5B4;border:1px solid var(--green)}
+    .btn-outline{background:rgba(255,255,255,.72);border:1px solid #c9a44b;color:var(--deep)}
+    .hero-figure{position:relative}
+    .hero-figure::before{content:"";position:absolute;inset:auto 8% 6% 8%;height:24px;background:radial-gradient(ellipse at center, rgba(30,67,49,.24) 0, rgba(30,67,49,0) 70%);filter:blur(9px);z-index:-1}
+    .hero-card{position:relative;border-radius:34px;padding:18px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(251,248,239,.88));border:1px solid rgba(229,214,167,.9);box-shadow:0 18px 40px rgba(24,76,54,.12)}
+    .hero-card img{width:100%;border-radius:24px;aspect-ratio:4/3;object-fit:cover}
+    .hero-badge{position:absolute;right:18px;top:18px;background:linear-gradient(135deg,#0D6545,#0B5139);color:#f9e3a2;border:1px solid #e2c780;padding:10px 16px;border-radius:18px;box-shadow:0 8px 18px rgba(6,61,43,.24);font-size:13px;font-weight:800;letter-spacing:.08em}
+
+    .section{padding:96px 24px}
+    .section.alt{background:linear-gradient(180deg,#fffef8,#f8f3e7)}
+    .inner{max-width:1160px;margin:0 auto}
+    .section-head{text-align:center;max-width:820px;margin:0 auto 42px}
+    .section-head .kicker{font-size:13px;letter-spacing:.2em;color:#b39045;font-weight:800}
+    .section-head h2{font-size:clamp(29px,3vw,43px);line-height:1.35;color:var(--deep);margin:8px 0 14px;letter-spacing:.06em}
+    .section-head p{font-size:16px;color:var(--muted);margin:0}
+    .thin-rule{width:88px;height:3px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .feature-card{background:var(--paper);border:1px solid #e8dec4;border-radius:24px;padding:28px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .feature-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#0C6344,#DFC67E)}
+    .feature-no{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F0E0B5,#C89F42);color:#fff;font-weight:800;margin-bottom:14px}
+    .feature-card h3{margin:0 0 10px;font-size:22px;color:#0F543B}
+    .feature-card p{margin:0;color:#5b6b61;font-size:15px;line-height:1.9}
+    .feature-card small{display:block;margin-top:14px;color:#a28342;font-weight:700;letter-spacing:.06em}
+
+    .detail-stack{display:grid;gap:28px}
+    .detail-row{display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;align-items:center;background:var(--paper);border:1px solid #e7dcc2;border-radius:28px;padding:18px;box-shadow:var(--shadow)}
+    .detail-row.reverse{grid-template-columns:1.08fr .92fr}
+    .detail-row.reverse .detail-media{order:2}
+    .detail-row.reverse .detail-copy{order:1}
+    .detail-media{position:relative;min-height:320px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#f8fbef,#eef2db 55%,#faf7ef)}
+    .detail-media img{width:100%;height:100%;object-fit:cover;min-height:320px}
+    .detail-label{position:absolute;left:18px;top:18px;padding:8px 14px;border-radius:999px;background:rgba(11,81,57,.90);color:#F7E7B9;border:1px solid #e4c983;font-size:13px;font-weight:800;letter-spacing:.08em}
+    .detail-copy{padding:12px 12px 12px 6px}
+    .detail-copy h3{font-size:30px;line-height:1.35;color:var(--deep);margin:0 0 12px}
+    .detail-copy p{font-size:16px;color:#596b60;margin:0 0 14px;line-height:2}
+    .bullet-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .bullet-list li{display:flex;gap:10px;align-items:flex-start;color:#365745;font-weight:600}
+    .bullet-list li::before{content:"•";color:#b18838;font-size:25px;line-height:1;transform:translateY(-2px)}
+
+    .target-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+    .target-panel{background:var(--paper);border:1px solid #e7dcc2;border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+    .target-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .target-card{border:1px solid #ebdfc2;border-radius:20px;padding:20px;background:linear-gradient(180deg,#fffefb,#faf6eb)}
+    .target-card h3{margin:0 0 8px;font-size:20px;color:#0F533B}
+    .target-card p{margin:0;color:#5b6b61;font-size:14px;line-height:1.9}
+    .target-panel.notice{background:linear-gradient(135deg,#0B5139,#13583E 68%,#0D704C);color:#fff;position:relative;overflow:hidden}
+    .target-panel.notice::before{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border:1px solid rgba(255,231,171,.28);border-radius:50%;box-shadow:0 0 0 40px rgba(255,255,255,.05),0 0 0 90px rgba(255,255,255,.03)}
+    .target-panel.notice h3{margin:0 0 14px;font-size:28px;color:#ffe6a0}
+    .target-panel.notice p{margin:0 0 12px;color:#edf3ef;line-height:2}
+    .check-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+    .check-list li{display:flex;gap:10px;align-items:flex-start;color:#f0f5f2}
+    .check-list li::before{content:"✓";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid #e7cf88;color:#f5dc95;flex:none;margin-top:3px}
+
+    .faq-grid{display:grid;gap:16px;max-width:980px;margin:0 auto}
+    .faq-item{background:var(--paper);border:1px solid #e7dcc2;border-radius:18px;padding:0 22px;box-shadow:0 12px 28px rgba(28,71,52,.08)}
+    .faq-item summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;font-size:18px;font-weight:800;color:var(--deep)}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:"＋";font-size:24px;color:#b48e3d;line-height:1;transition:transform .2s}
+    .faq-item[open] summary::after{content:"－"}
+    .faq-answer{padding:0 0 20px;color:#5b6b61;font-size:15px;line-height:1.95}
+    .faq-note{margin-top:30px;padding:18px 20px;border:1px solid #e2cb8b;border-radius:16px;background:linear-gradient(95deg,#f7efd8,#fffefa,#eef2df);text-align:center;color:#46614f;font-size:15px}
+
+    .cta{padding:58px 24px 64px;background:#f2ecd9;border-top:1px solid #e5d6ac;text-align:center}
+    .cta h2{margin:0 0 8px;font-size:30px;color:var(--deep)}
+    .cta p{margin:0 0 20px;color:#607265;font-size:15px}
+
+    footer{text-align:center;padding:28px 20px;background:#F8F2E5;color:#0C5238;border-top:2px solid #D3AB4A;font-size:14px}
+    .to-top{position:fixed;bottom:24px;right:23px;background:#0B5139;color:#E8D098;border:1px solid #e3c474;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;cursor:pointer;font-size:20px;box-shadow:0 8px 22px #0b513940;z-index:100;opacity:0;visibility:hidden;transition:.2s}
+    .to-top.visible{opacity:1;visibility:visible}
+
+    @media (max-width:1100px){
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .detail-row,.detail-row.reverse{grid-template-columns:1fr}
+      .detail-row.reverse .detail-media,.detail-row.reverse .detail-copy{order:unset}
+      .target-wrap{grid-template-columns:1fr}
+    }
+    @media (max-width:992px){
+      #header-top{height:64px} #hamburger{display:block}
+      #menu-titles{top:64px}
+      .menu-inner{display:none;flex-direction:column;align-items:stretch;gap:0;padding:0;max-height:calc(100vh - 66px);overflow-y:auto}
+      #menu-titles.active .menu-inner{display:flex}
+      .menu-item{display:flex;flex-wrap:wrap;width:100%;border-top:1px solid #ffffff20}
+      .menu-title{flex:1;padding:12px 22px}
+      .submenu-toggle{display:flex;align-items:center;justify-content:center;width:54px;min-width:54px;background:transparent;border:0;border-left:1px solid #ffffff24;color:#F1D47A;font-size:20px;cursor:pointer}
+      .submenu-list{position:static;order:3;width:100%;min-width:unset;padding:0;border:0;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none;display:none;background:#073b2d}
+      .menu-item.open>.submenu-list{display:block}
+      .submenu-list li a{padding:11px 34px}
+      .hero-inner{grid-template-columns:1fr;gap:18px;padding:58px 24px 78px}
+      .hero-copy{text-align:center}.eyebrow{justify-content:center}.hero-text{margin-left:auto;margin-right:auto}.hero-tags,.hero-actions{justify-content:center}
+    }
+    @media (max-width:720px){
+      html{scroll-padding-top:132px}
+      .site-brand{gap:4px}.brand-parent{font-size:13px}.brand-main{font-size:19px}.brand-english{font-size:11px;letter-spacing:.06em}
+      #hamburger{left:5px;font-size:25px;padding:9px}
+      .hero h1{font-size:44px}.hero-sub{font-size:20px}.hero-text{font-size:15px}
+      .section{padding:68px 17px}.feature-grid{grid-template-columns:1fr}.detail-copy h3{font-size:25px}.target-list{grid-template-columns:1fr}
+      .target-panel{padding:24px 20px}.hero-card{padding:14px}.hero-card img{aspect-ratio:1/1}.hero-badge{right:14px;top:14px;padding:8px 12px;font-size:12px}
+      .faq-item summary{font-size:17px}.cta h2{font-size:24px}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+    /* 技術研究專屬視覺；頂部選單與產品介紹頁共用原規格 */
+    .research-hero{min-height:565px}
+    .research-hero .hero-card{background:linear-gradient(135deg,#fafcf3,#ebf2da);padding:15px}
+    .research-hero .hero-card img{aspect-ratio:4/3}
+    .hero-micro{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 24px}
+    .micro-tag{font-size:13px;font-weight:800;color:#2a5a43;background:#fff9e8;border:1px solid #deca91;padding:7px 14px;border-radius:50px}
+    .research-section{scroll-margin-top:148px}
+    .research-note{background:#fff9e7;border-left:4px solid #ca9f42;padding:18px 23px;border-radius:0 15px 15px 0;color:#6a593e;font-size:14px;line-height:1.85;margin-top:24px}
+    .research-note strong{color:#284f3b}
+    .visual-tile{position:relative;overflow:hidden;min-height:320px;border-radius:24px;background:radial-gradient(circle at 30% 20%,#f8f7df,#dbeacc 55%,#c3d8af);border:1px solid #deca91;box-shadow:var(--shadow)}
+    .visual-tile::after{content:"";position:absolute;inset:14px;border:1px solid rgba(215,182,96,.62);border-radius:16px;pointer-events:none}
+    .visual-tile img{width:100%;height:100%;min-height:320px;object-fit:cover;position:relative;z-index:1}
+    .visual-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;color:#2c6549}
+    .visual-fallback .glyph{font-size:72px;line-height:1;filter:sepia(.12)}
+    .visual-fallback .caption{font-weight:800;font-size:21px;letter-spacing:.06em}
+    .visual-fallback .filename{font:600 14px Georgia,serif;color:#ae8744}
+    .research-hero .visual-tile{min-height:365px}
+    .research-hero .visual-tile img{aspect-ratio:4/3;min-height:365px}
+    .papers-intro{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:center;margin-bottom:30px}
+    .papers-intro .paper-copy{padding:12px 8px}
+    .papers-intro h3{font-size:29px;color:var(--deep);line-height:1.4;margin:0 0 13px}
+    .papers-intro p{margin:0 0 12px;color:#607366;font-size:16px}
+    .filter-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 24px}
+    .filter-btn{border:1px solid #d8bd7c;background:#fffefa;color:#365f49;padding:9px 19px;border-radius:50px;cursor:pointer;font-size:14px;font-weight:800;transition:.2s}
+    .filter-btn.active,.filter-btn:hover,.filter-btn:focus-visible{background:#0b5139;color:#f3dd9d;border-color:#0b5139}
+    .papers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+    .paper-card{display:flex;flex-direction:column;min-height:276px;background:#fffefa;border:1px solid #e7dcc2;border-radius:20px;padding:25px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .paper-card::before{content:"";height:5px;background:linear-gradient(90deg,#0b5139,#dfc174);position:absolute;top:0;left:0;right:0}
+    .paper-card[hidden]{display:none!important}
+    .paper-type{display:inline-block;align-self:flex-start;font-size:12px;letter-spacing:.08em;background:#edf3e6;border:1px solid #d7e0c6;color:#286246;padding:5px 11px;border-radius:50px;font-weight:800;margin-bottom:14px}
+    .paper-card h3{font-size:19px;color:#124c37;line-height:1.45;margin:0 0 9px}
+    .paper-card p{margin:0 0 10px;color:#617166;font-size:14px;line-height:1.8;flex:1}
+    .paper-id{color:#90713b;font-size:13px;font-weight:800;margin-top:4px}
+    .paper-link{display:inline-flex;gap:8px;align-items:center;align-self:flex-start;color:#0b5139;border-bottom:1px solid #b89346;font-size:14px;font-weight:800;padding-bottom:3px;margin-top:10px}
+    .paper-link:hover{color:#a67a26}
+    .process-intro{display:grid;grid-template-columns:.95fr 1.05fr;gap:38px;align-items:center;margin-bottom:40px}
+    .process-intro h3{font-size:30px;margin:0 0 14px;color:var(--deep)}
+    .process-intro p{margin:0 0 12px;color:#5d6e62}
+    .process-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .process-card{background:#fffefa;border:1px solid #e9dec4;padding:26px;border-radius:23px;box-shadow:var(--shadow)}
+    .process-card h3{font-size:23px;line-height:1.4;color:#0d5139;margin:0 0 8px}
+    .process-card>p{font-size:14px;color:#69766b;margin:0 0 20px}
+    .steps{display:grid;gap:0;list-style:none;margin:0;padding:0}
+    .steps li{display:grid;grid-template-columns:43px 1fr;gap:14px;position:relative;padding-bottom:20px}
+    .steps li:not(:last-child)::before{content:"";position:absolute;left:21px;top:39px;height:calc(100% - 35px);width:2px;background:#e3ce94}
+    .step-num{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,#0d6345,#0b5139);color:#f8e8b2;border:1px solid #d8bc75;font-weight:800;font-size:14px}
+    .steps h4{font-size:16px;color:#1e533e;margin:0 0 2px}
+    .steps p{font-size:14px;color:#647267;margin:0;line-height:1.75}
+    .science-banner{margin-top:24px;background:linear-gradient(90deg,#0b4f38,#116349);color:#f7ebce;border-radius:18px;padding:22px 27px;display:flex;align-items:center;gap:20px}
+    .science-banner strong{font-size:18px;color:#f9df91;flex:none}
+    .science-banner p{margin:0;font-size:14px;line-height:1.9}
+    .patent-section{background:linear-gradient(130deg,#0a4a35,#12654a 65%,#0b4431);color:#fff;position:relative;overflow:hidden}
+    .patent-section::before{content:"";position:absolute;inset:auto -120px -180px auto;width:590px;height:590px;border:1px solid rgba(237,214,150,.23);border-radius:50%;box-shadow:0 0 0 60px rgba(255,255,255,.03),0 0 0 130px rgba(242,220,160,.06)}
+    .patent-section .section-head h2{color:#fff}
+    .patent-section .section-head p{color:#deece3}
+    .patent-section .section-head .kicker{color:#edcf7b}
+    .patent-layout{position:relative;display:grid;grid-template-columns:.88fr 1.12fr;gap:30px;align-items:center}
+    .patent-section .visual-tile{background:#e7ebd9}
+    .patent-copy{padding:12px 0}
+    .patent-copy h3{font-size:29px;line-height:1.4;color:#f7e3a2;margin:0 0 12px}
+    .patent-copy p{color:#e4efe7;font-size:15px;margin:0 0 18px;line-height:1.95}
+    .patent-meta{border:1px solid rgba(237,214,151,.38);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.07)}
+    .patent-meta div{display:grid;grid-template-columns:118px 1fr;gap:15px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
+    .patent-meta div:last-child{border-bottom:0}
+    .patent-meta dt{font-weight:800;color:#f3d990}
+    .patent-meta dd{margin:0;color:#f4f7f2}
+    .patent-button{display:inline-flex;background:#f4dfab;color:#164533;font-weight:800;font-size:14px;padding:11px 21px;border-radius:50px;margin-top:20px}
+    .patent-button:hover{background:#fff0c8}
+    .patent-note{font-size:13px!important;color:#f0e7cf!important;margin-top:13px!important}
+    .quality-intro{display:grid;grid-template-columns:1.07fr .93fr;gap:32px;align-items:center;margin-bottom:33px}
+    .quality-intro h3{font-size:30px;color:var(--deep);margin:0 0 10px}
+    .quality-intro p{font-size:16px;color:#5d7062;margin:0 0 15px}
+    .quality-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .quality-card{background:#fffefb;border:1px solid #e7dcc2;border-radius:18px;padding:22px;box-shadow:0 12px 27px rgba(29,77,52,.08)}
+    .quality-card .quality-icon{font-size:27px;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#f3e5b9,#fff);border:1px solid #e3ce95;margin-bottom:12px}
+    .quality-card h4{font-size:18px;color:#0f553c;margin:0 0 7px}
+    .quality-card p{font-size:14px;color:#647368;line-height:1.9;margin:0}
+    .docbox{border:1px dashed #c6a65d;border-radius:17px;background:linear-gradient(90deg,#f9f1dc,#fffcf5,#eaf0dd);margin-top:26px;padding:23px 28px;display:flex;gap:26px;align-items:center;justify-content:space-between}
+    .docbox h3{margin:0 0 4px;font-size:20px;color:var(--deep)}
+    .docbox p{margin:0;font-size:14px;color:#576b5f;line-height:1.9}
+    .doc-status{white-space:nowrap;flex:none;font-size:13px;font-weight:800;border:1px solid #c8ad68;border-radius:100px;padding:7px 15px;color:#7f662d;background:#fffdf4}
+    @media (max-width:1000px){.papers-intro,.process-intro,.patent-layout,.quality-intro{grid-template-columns:1fr}.quality-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:800px){.papers-grid,.process-grid{grid-template-columns:1fr}}
+    @media (max-width:720px){.quality-grid{grid-template-columns:1fr}.paper-card{min-height:unset}.visual-tile{min-height:240px}.visual-tile img{min-height:240px}.research-hero .visual-tile,.research-hero .visual-tile img{min-height:275px}.docbox{flex-direction:column;align-items:flex-start;gap:12px}.science-banner{display:block}.science-banner p{margin-top:7px}.patent-meta div{grid-template-columns:84px 1fr;padding:10px 12px}.research-section{scroll-margin-top:130px}}
+
+  
+/* 技術研究頁面專屬組件 */
+.source-ribbon{padding:16px 24px;background:#f4ecd4;border-top:1px solid #dac484;border-bottom:1px solid #e9d9af;color:#655838;text-align:center;font-size:14px;line-height:1.85}
+.source-ribbon strong{color:#0a533a}
+.source-tag{display:inline-flex;align-items:center;gap:6px;background:#eaf2df;border:1px solid #d6deba;border-radius:999px;padding:5px 12px;color:#286247;font-weight:800;font-size:12px;letter-spacing:.03em;margin-top:6px}
+.source-ref{font-size:12px!important;font-weight:750!important;color:#a18543!important;margin:12px 0 0!important;letter-spacing:.02em}
+.research-hero .hero-sub{max-width:620px}
+.research-hero .hero-text{max-width:610px}
+.paper-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.paper-meta span{border-radius:30px;background:#f5f1e5;border:1px solid #e7dac0;color:#7e6b43;font-size:12px;padding:3px 10px}
+.paper-card{min-height:300px}
+.paper-card h3{font-size:19px}
+.data-study{margin-top:36px;background:linear-gradient(125deg,#f4f0dd,#fffefa);border:1px solid #dbca9c;border-radius:26px;padding:30px;box-shadow:var(--shadow)}
+.data-study-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.data-study-head h3{font-size:24px;line-height:1.4;color:#0a5039;margin:0 0 8px}
+.data-study-head p{color:#647167;margin:0;font-size:14px;max-width:690px}
+.data-study .study-pill{border:1px solid #d7bb78;border-radius:99px;background:#fff4d5;color:#80621f;font-size:12px;font-weight:800;padding:8px 13px;white-space:nowrap}
+.study-design{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.study-design>div{background:#fff;border:1px solid #e4d4aa;border-radius:16px;padding:15px 17px}
+.study-design b{display:block;color:#0b5139;font-size:23px;line-height:1.4}
+.study-design small{display:block;color:#6b7469;font-size:13px}
+.study-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.study-result{background:#fff;border:1px solid #e9ddbd;border-radius:18px;padding:21px}
+.study-result h4{color:#184f3b;font-size:16px;margin:0 0 10px}
+.result-bar{height:14px;background:#e6e9dc;border-radius:50px;overflow:hidden;margin:10px 0 6px}
+.result-bar>span{height:100%;display:block;border-radius:50px;background:linear-gradient(90deg,#0c6146,#cfb468)}
+.result-bar.alt>span{background:linear-gradient(90deg,#af9d69,#d7b675)}
+.study-result strong{color:#0b5139;font-size:26px}
+.study-result p{margin:3px 0 0;color:#69766b;font-size:13px}
+.study-limits{background:#fff6e4;border-radius:14px;border-left:4px solid #c3983f;color:#795a32;font-size:13px;padding:14px 18px;margin-top:20px;line-height:1.85}
+.process-meta{color:#a17e3a;font-size:12px;font-weight:800;margin-top:12px}
+.pathways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:23px}
+.pathway{border:1px solid #dbc48e;border-radius:15px;padding:16px 12px;background:#fffdf7;text-align:center}
+.pathway b{display:block;color:#1d6244;margin-bottom:5px}
+.pathway span{font-size:12px;color:#667468}
+.patent-intro{margin-bottom:24px}
+.patent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:25px;position:relative}
+.patent-card{background:rgba(255,255,255,.09);border:1px solid rgba(241,218,156,.38);border-radius:17px;padding:22px}
+.patent-card h4{font-size:18px;color:#f9e3a2;margin:0 0 9px;line-height:1.45}
+.patent-card .pat-no{font:700 16px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#fff9e5;word-break:break-all}
+.patent-card p{color:#dcece3;margin:9px 0 0;font-size:14px;line-height:1.8}
+.patent-card .source-ref{color:#ecd493!important}
+.patent-extra{position:relative;margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(241,218,156,.27);border-radius:17px;padding:8px 19px}
+.patent-extra summary{font-weight:800;color:#f4e2aa;padding:12px 0;cursor:pointer}
+.patent-extra ul{list-style:none;padding:0 0 8px;margin:0;display:grid;gap:10px}
+.patent-extra li{color:#e0ebe4;padding:10px 0;border-top:1px solid #ffffff25;font-size:14px}
+.patent-extra em{color:#f4d68d;font-style:normal}
+.patent-disclaimer{padding:18px 22px;border-radius:14px;background:rgba(255,244,201,.14);color:#ffebba;font-size:14px;margin-top:23px;position:relative;border-left:4px solid #ecd18a;line-height:1.85}
+.quality-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.quality-track .quality-card{border-top:4px solid #c2a04b}
+.quality-track .quality-card .source-ref{margin-top:11px!important}
+.info-disclosure{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.info-disclosure>div{background:#fffefa;border:1px solid #e5d6b7;border-radius:18px;padding:19px 22px}
+.info-disclosure h4{font-size:17px;color:#164f3a;margin:0 0 8px}
+.info-disclosure p{font-size:14px;color:#607264;margin:0;line-height:1.9}
+.pdf-facts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+.pdf-facts span{display:inline-block;border:1px solid #dfca93;padding:8px 13px;border-radius:99px;color:#365f49;background:#fffaf0;font-weight:700;font-size:13px}
+@media(max-width:1000px){.study-design{grid-template-columns:1fr 1fr}.pathways{grid-template-columns:1fr 1fr}.quality-track{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.study-design,.study-results,.patent-grid,.quality-track,.info-disclosure{grid-template-columns:1fr}.data-study{padding:20px 16px}.paper-card{min-height:0}.pathways{grid-template-columns:1fr 1fr}.source-ribbon{font-size:13px;padding:13px 17px}.hero-sub{font-size:20px}}
+
+</style>
+<style>
+.international-heading{margin:36px 0 16px}.international-heading h3{font-size:clamp(22px,3vw,30px);margin:7px 0;color:var(--green-deep,#234e39)}.international-heading p{color:#53665a;margin:0}.paper-author{font-size:13px;line-height:1.65;overflow-wrap:anywhere}.research-link{display:inline-block;margin-top:12px;color:#386a4c;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}.core-patents{grid-template-columns:repeat(3,minmax(0,1fr))}.core-patents .patent-card{border-top:4px solid #b99c5c}.pat-date{font-size:13px;color:#766340}.international-grid .paper-card h3{font-size:17px;line-height:1.55;overflow-wrap:anywhere}@media(max-width:900px){.core-patents{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header id="header-top">
+<button aria-controls="menu-inner" aria-expanded="false" aria-label="開啟導覽選單" id="hamburger">☰</button>
+<a aria-label="鼎珍國際｜莘安 SHIN AN 首頁" class="site-brand" href="index.html">
+<span class="brand-parent">鼎珍國際｜</span><strong class="brand-main">莘安</strong><span class="brand-english">SHIN AN</span>
+</a>
+</header>
+<nav aria-label="主選單" id="menu-titles">
+<div class="menu-inner" id="menu-inner">
+<div class="menu-item"><a class="menu-title" href="about.html">關於公司</a><button aria-expanded="false" aria-label="展開關於公司選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="about.html#philosophy">▶企業理念</a></li><li><a href="about.html#vision">▶品牌願景</a></li><li><a href="about.html#social">▶社會回饋</a></li></ul></div>
+<div class="menu-item"><a class="menu-title" href="product.html">產品介紹</a><button aria-expanded="false" aria-label="展開產品介紹選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="product.html#features">▶產品特色</a></li><li><a href="product.html#details">▶詳細說明</a></li><li><a href="product.html#target">▶適用對象</a></li><li><a href="product.html#faq">▶常見問題</a></li></ul></div>
+<div class="menu-item"><a aria-current="page" class="menu-title" href="research.html">技術研究</a><button aria-expanded="false" aria-label="展開技術研究選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="research.html#literature">▶學術文獻</a></li><li><a href="research.html#process">▶專業製程</a></li><li><a href="research.html#patents">▶發明專利</a></li><li><a href="research.html#quality">▶品質檢測</a></li></ul></div>
+<div class="menu-item"><a class="menu-title" href="news.html">最新公告</a></div>
+<div class="menu-item"><a class="menu-title" href="contact.html">聯絡我們</a></div>
+<div class="menu-item"><a class="menu-title" href="payment.html">合作金流</a></div>
+<div class="menu-item"><a class="menu-title" href="return.html">退換貨政策</a></div>
+<div class="menu-item"><a class="menu-title" href="shop.html">購物商城</a></div>
+</div>
+</nav>
+<main>
+<!-- 技術研究主視覺 -->
+<section aria-labelledby="research-heading" class="hero research-hero">
+<div class="hero-inner">
+<div class="hero-copy">
+<div class="eyebrow">SCIENCE · RESEARCH · DOCUMENTS</div>
+<h1 id="research-heading">技術研究</h1>
+<p class="hero-sub">從植物原料出發，探索成分與製程科學</p>
+<p class="hero-text">從橡膠樹種子油的歷史研究，到稀有人蔘皂苷的轉化技術，莘安整理研究文獻、加工方法、專利資料與品質檢測架構，讓專業資訊以清楚、可追溯的方式呈現。</p>
+<div class="hero-micro"><span class="micro-tag">橡膠樹種子油</span><span class="micro-tag">稀有人蔘皂苷</span><span class="micro-tag">文獻與專利</span><span class="micro-tag">品質管理</span></div>
+<div class="hero-actions"><a class="btn btn-primary" href="#literature">學術文獻</a><a class="btn btn-outline" href="#process">專業製程</a><a class="btn btn-outline" href="#patents">發明專利</a><a class="btn btn-outline" href="#quality">品質檢測</a></div>
+</div>
+<div class="hero-figure"><div class="hero-card"><div class="visual-tile"><div aria-hidden="true" class="visual-fallback"><div class="glyph">🔬</div><div class="caption">植物科學與研究</div></div><img alt="植物原料、實驗室與顯微鏡研究情境示意圖" loading="eager" onerror="this.style.display='none'" src="images/research-1.png"/></div></div></div>
+</div>
+</section>
+<!-- 01 學術文獻 -->
+<section aria-labelledby="literature-heading" class="section research-section" id="literature">
+<div class="inner">
+<div class="section-head"><div class="kicker">01 · ACADEMIC LITERATURE</div><h2 id="literature-heading">學術文獻</h2><div class="thin-rule"></div><p>依研究主題與發表時序，介紹動物研究、人群調查、臨床報告與文獻綜述。</p></div>
+<div class="papers-intro">
+<div class="visual-tile"><div aria-hidden="true" class="visual-fallback"><div class="glyph">📚</div><div class="caption">研究文獻與原料科學</div></div><img alt="植物化學研究、學術文獻與科學資料桌景示意" loading="lazy" onerror="this.style.display='none'" src="images/research-2.png"/></div>
+<div class="paper-copy"><span class="source-tag">植物油脂研究 · 人蔘皂苷文獻</span><h3>跨越國界的植物科學研究</h3><p>從早期橡膠樹種子油的人群觀察與動物研究，到各國對油脂組成、萃取技術及稀有人蔘皂苷轉化的探討，累積了多元的植物科學知識。</p><p>本區依研究主題介紹相關學術文獻，並提供公開論文的閱讀連結。</p></div>
+</div>
+<div aria-label="篩選研究文獻" class="filter-bar" role="group">
+<button aria-pressed="true" class="filter-btn active" data-filter="all" type="button">全部研究</button>
+<button aria-pressed="false" class="filter-btn" data-filter="oil" type="button">橡膠種子油</button>
+<button aria-pressed="false" class="filter-btn" data-filter="clinical" type="button">人群／臨床</button>
+<button aria-pressed="false" class="filter-btn" data-filter="ginsenosides" type="button">人蔘皂苷</button>
+</div>
+<div class="papers-grid"><article class="paper-card" data-topic="clinical"><span class="paper-type">人群調查 · 中國 · 1977</span><h3>《長期食用橡膠種子油對預防高脂血症冠心病的初步調查報告》</h3><p class="paper-author"><strong>作者／研究團隊：</strong>昆明醫學院、雲南省熱帶作物科學研究所</p><p>以農墾職工的長期食用情況進行人群觀察及組間比較。</p><div class="paper-meta"><span>人群觀察</span></div></article><article class="paper-card" data-topic="oil"><span class="paper-type">動物研究 · 中國</span><h3>《橡膠種子油降血脂作用的進一步研究》</h3><p class="paper-author"><strong>作者／研究團隊：</strong>劉超然、楊良、陳國珍等</p><p>運用家兔及恆河猴動物模型，研究血脂相關指標。</p><div class="paper-meta"><span>動物研究</span></div></article><article class="paper-card" data-topic="oil"><span class="paper-type">動物研究 · 中國 · 1991</span><h3>《橡膠種子油對猴動脈粥樣硬化造型過程中血脂及心功能改變的影響》</h3><p class="paper-author"><strong>作者／研究團隊：</strong>劉超然、李運珊、陳國珍等</p><p>《海南大學學報（自然科學版）》，1991年9月。探討動物模型的血脂與心功能指標。</p><div class="paper-meta"><span>動物研究</span></div></article><article class="paper-card" data-topic="clinical"><span class="paper-type">臨床報告 · 中國 · 1994</span><h3>《橡膠種子油治療220例高脂血症患者的療效分析》</h3><p class="paper-author"><strong>作者／研究團隊：</strong>李運珊、劉超然、陳國珍等</p><p>《臨床心血管病雜誌》，1994年第10卷第1期。研究收錄220例患者的觀察資料。</p><div class="paper-meta"><span>臨床研究</span></div></article><article class="paper-card" data-topic="clinical"><span class="paper-type">人群普查 · 中國</span><h3>《橡膠種子油降血脂作用的人群普查與臨床觀察》</h3><p class="paper-author"><strong>作者／研究團隊：</strong>李運珊、劉超然、王明英</p><p>比較橡膠種子油與花生油食用者，並進行五年追蹤觀察。</p><div class="paper-meta"><span>人群比較</span></div></article><article class="paper-card" data-topic="ginsenosides"><span class="paper-type">研究綜述 · 中國 · 2024</span><h3>《稀有人參皂苷的應用基礎與開發利用研究進展》</h3><p class="paper-author"><strong>作者／研究團隊：</strong>郭佳龍、劉暢、王瑤、袁成福、袁丁、何毓敏等</p><p>《中國中藥雜誌》，2024年第49卷第2期。探討稀有皂苷的結構、轉化方法與研究進展。</p><div class="paper-meta"><span>文獻綜述</span></div></article></div><div class="international-heading"><div class="kicker">GLOBAL RESEARCH</div><h3>國際學術研究</h3><p>歐美與亞洲各國研究團隊的橡膠籽油及人蔘皂苷相關文獻。</p></div><div class="papers-grid international-grid"><article class="paper-card" data-topic="oil"><span class="paper-type">印尼 · 2003</span><h3>Identifikasi Asam Lemak Penyusun Minyak Biji Karet (Hevea Brasiliensis) Menggunakan GC-MS</h3><p class="paper-author"><strong>作者／研究團隊：</strong>Ismiyarto Ismiyarto、Nor Basid Adiwibawa Prasetya、Pratama Jujur Wibawa</p><p>印尼迪波內哥羅大學研究團隊運用氣相層析質譜分析橡膠籽油的脂肪酸組成。</p><div class="paper-meta"><span>脂肪酸分析</span></div><a class="research-link" href="https://ejournal.undip.ac.id/index.php/ksa/article/view/18813" rel="noopener noreferrer" target="_blank">閱讀原文 ↗</a></article><article class="paper-card" data-topic="oil"><span class="paper-type">荷蘭／印尼 · 2014</span><h3>Biorefinery methods for separation of protein and oil fractions from rubber seed kernel</h3><p class="paper-author"><strong>作者／研究團隊：</strong>Widyarani、Enny Ratnaningsih、Johan P. M. Sanders、Marieke E. Bruins</p><p>荷蘭瓦赫寧恩大學等研究團隊比較橡膠種仁的油脂與蛋白質分離技術及回收效率。</p><div class="paper-meta"><span>萃取製程</span></div><a class="research-link" href="https://research.wur.nl/en/publications/biorefinery-methods-for-separation-of-protein-and-oil-fractions-f/" rel="noopener noreferrer" target="_blank">閱讀原文 ↗</a></article><article class="paper-card" data-topic="oil"><span class="paper-type">泰國 · 2024</span><h3>Decelerated skin aging effect of rubber (Hevea brasiliensis) seed oil in cell culture assays</h3><p class="paper-author"><strong>作者／研究團隊：</strong>Puxvadee Chaikul、Nattaya Lourith、Mayuree Kanlayavattanakul</p><p>《Scientific Reports》發表的細胞培養研究，分析橡膠籽油的脂肪酸組成與細胞層級的生物活性。</p><div class="paper-meta"><span>細胞研究</span></div><a class="research-link" href="https://www.nature.com/articles/s41598-024-81035-4" rel="noopener noreferrer" target="_blank">閱讀原文 ↗</a></article><article class="paper-card" data-topic="ginsenosides"><span class="paper-type">德國 · 2003</span><h3>Degradation of ginsenosides in humans after oral administration</h3><p class="paper-author"><strong>作者／研究團隊：</strong>M. A. Tawab、U. Bahr、M. Karas、M. Wurglics、M. Schubert-Zsilavecz</p><p>法蘭克福歌德大學研究團隊以質譜技術分析口服人蔘後的代謝產物，於人體樣本中辨識 Compound K。</p><div class="paper-meta"><span>人體代謝研究</span></div><a class="research-link" href="https://pubmed.ncbi.nlm.nih.gov/12867496/" rel="noopener noreferrer" target="_blank">閱讀原文 ↗</a></article><article class="paper-card" data-topic="ginsenosides"><span class="paper-type">美國／中國 · 2016</span><h3>Determination of American ginseng saponins and their metabolites in human plasma, urine and feces samples by liquid chromatography coupled with quadrupole time-of-flight mass spectrometry</h3><p class="paper-author"><strong>作者／研究團隊：</strong>J. Y. Wan、C. Z. Wang、Z. Liu、Q. H. Zhang、M. W. Musch、M. Bissonnette、E. B. Chang、P. Li、L. W. Qi、C. S. Yuan</p><p>芝加哥大學與中國研究團隊以液相層析質譜分析人體樣本中的西洋參皂苷及其代謝產物。</p><div class="paper-meta"><span>成分代謝分析</span></div><a class="research-link" href="https://doi.org/10.1016/j.jchromb.2016.02.008" rel="noopener noreferrer" target="_blank">閱讀原文 ↗</a></article><article class="paper-card" data-topic="ginsenosides"><span class="paper-type">韓國 · 2024</span><h3>Bioconversion, Pharmacokinetics, and Therapeutic Mechanisms of Ginsenoside Compound K and Its Analogues for Treating Metabolic Diseases</h3><p class="paper-author"><strong>作者／研究團隊：</strong>Md. Niaj Morshed、Reshmi Akter、Md. Rezaul Karim、Safia Iqbal、Se Chan Kang、Deok Chun Yang</p><p>韓國慶熙大學研究團隊綜整 Compound K 的生物轉化、藥物動力學及相關機制研究。</p><div class="paper-meta"><span>研究綜述</span></div><a class="research-link" href="https://doi.org/10.3390/cimb46030148" rel="noopener noreferrer" target="_blank">閱讀原文 ↗</a></article></div>
+<div class="data-study">
+<div class="data-study-head"><div><h3>橡膠樹種子油相關臨床研究</h3><p>雲南大學附屬醫院於2021年1月至2022年6月進行單中心、隨機、開放、平行對照研究，觀察不同研究組別的頸動脈相關指標。</p></div></div>
+<div class="study-design"><div><b>120 人</b><small>研究摘要記載總收案人數</small></div><div><b>60＋60 人</b><small>觀察組與對照組</small></div><div><b>3、6 個月</b><small>研究追蹤時間點</small></div></div>
+
+
+
+</div>
+
+</div>
+</section>
+<!-- 02 專業製程 -->
+<section aria-labelledby="process-heading" class="section alt research-section" id="process">
+<div class="inner">
+<div class="section-head"><div class="kicker">02 · PROCESS &amp; TRANSFORMATION</div><h2 id="process-heading">專業製程</h2><div class="thin-rule"></div><p>從橡膠籽原料處理、油脂萃取與精製，到稀有皂苷製備的技術環節。</p></div>
+<div class="process-intro"><div class="visual-tile"><div aria-hidden="true" class="visual-fallback"><div class="glyph">⚗️</div><div class="caption">植物原料 · 製程技術</div></div><img alt="橡膠樹種子處理與三七皂苷加工技術示意圖" loading="lazy" onerror="this.style.display='none'" src="images/research-3.png"/></div>
+<div><span class="source-tag">植物油萃取 · 稀有皂苷轉化</span><h3>從原料處理到精製，<br/>理解不同技術環節</h3><p>相關技術資料介紹橡膠樹種子油的前處理、萃取與精製步驟，以及稀有人蔘皂苷的酸降解、鹼降解、酵素轉化及異源合成等技術。</p></div>
+</div>
+<div class="process-grid"><article class="process-card"><h3>橡膠樹種子油｜加工技術概述</h3><p>從原料前處理、油脂取得到精製的技術流程</p><ol class="steps">
+<li><span class="step-num">01</span><div><h4>原料選取與前處理</h4><p>加工技術包括種仁的烘乾、破殼與脫殼，為後續油脂萃取準備原料。</p></div></li>
+<li><span class="step-num">02</span><div><h4>油脂提取</h4><p>植物油脂的提取技術包括物理壓榨及亞臨界低溫萃取。</p></div></li>
+<li><span class="step-num">03</span><div><h4>精製與純化</h4><p>透過脫膠、脫酸、脫色與脫臭等精製工序，改善油脂品質。</p></div></li>
+<li><span class="step-num">04</span><div><h4>規格與批次確認</h4><p>以原料規格、製程參數與批次管理建立油脂品質管理架構。</p></div></li>
+</ol><div class="process-meta">技術領域：植物油脂萃取與精製</div></article>
+<article class="process-card"><h3>稀有人蔘皂苷｜來源與轉化途徑</h3><p>介紹原型皂苷經不同技術轉化為稀有皂苷的研究概念</p><ol class="steps">
+<li><span class="step-num">01</span><div><h4>原型皂苷來源</h4><p>人蔘屬（Panax）植物含有原型皂苷，如 Rb1、Rg1 等。</p></div></li>
+<li><span class="step-num">02</span><div><h4>不同轉化方法</h4><p>化學、生物及酵素轉化方法可改變分子結構，以取得特定稀有皂苷。</p></div></li>
+<li><span class="step-num">03</span><div><h4>目標成分的研究</h4><p>稀有皂苷研究涵蓋 Rg3、Rh2、Rg5 等成分的分子結構與生物活性。</p></div></li>
+<li><span class="step-num">04</span><div><h4>產品配方與含量確認</h4><p>利用成分分析與定量技術建立原料規格與批次管理。</p></div></li>
+</ol><div class="process-meta">技術領域：稀有人蔘皂苷轉化與成分分析</div></article></div>
+<div aria-label="四種稀有皂苷轉化研究方法" class="pathways">
+<div class="pathway"><b>酸降解</b><span>以酸性條件轉化原型皂苷</span></div>
+<div class="pathway"><b>鹼降解</b><span>以鹼性條件進行轉化</span></div>
+<div class="pathway"><b>體外酵素法</b><span>利用酵素作用於糖苷鍵</span></div>
+<div class="pathway"><b>異源合成</b><span>合成生物學的研究方向</span></div>
+</div>
+<div class="science-banner"><strong>精細製程與品質管理</strong><p>以原料特性為基礎，將油脂萃取、精製與成分分析串聯，建立系統化的植物原料加工技術。</p></div>
+</div>
+</section>
+<!-- 03 專利 -->
+<section aria-labelledby="patents-heading" class="section patent-section research-section" id="patents">
+<div class="inner"><div class="section-head"><div class="kicker">03 · PATENT RECORDS</div><h2 id="patents-heading">發明專利</h2><div class="thin-rule"></div><p>從相關專利名稱與編號，了解橡膠籽加工與人蔘皂苷的技術發展。</p></div>
+<div class="patent-layout patent-intro"><div class="visual-tile"><div aria-hidden="true" class="visual-fallback"><div class="glyph">📜</div><div class="caption">專利文件與技術研究</div></div><img alt="專利技術與智慧財產文件示意圖" loading="lazy" onerror="this.style.display='none'" src="images/research-4.png"/></div>
+<div class="patent-copy"><span class="source-tag">技術專利 · 智慧財產</span><h3>從原料處理到油脂精製的技術發展</h3><p>橡膠籽加工相關發明涵蓋乾燥脫殼、壓榨取油及油脂精製三大技術環節。以下呈現專利名稱、編號與技術內容。</p><a class="research-link" href="https://pss-system.cponline.cnipa.gov.cn/" rel="noopener noreferrer" target="_blank">中國國家知識產權局專利檢索 ↗</a></div>
+</div>
+<div class="international-heading"><div class="kicker">THREE PATENT TECHNOLOGIES</div><h3>三項橡膠籽油加工發明專利</h3></div><div class="patent-grid core-patents"><article class="patent-card"><h4>一種新鮮橡膠籽烘乾、脫殼方法</h4><div class="pat-no">ZL200910094032.1</div><p class="pat-date">授權公告日：2011年11月2日</p><p>將乾燥與脫殼結合為連續加工環節，於兩輪乾燥之間進行脫殼，提升原料處理效率。</p><a class="research-link" href="https://patents.google.com/patent/CN101473875B/zh" rel="noopener noreferrer" target="_blank">專利公開資料 ↗</a></article><article class="patent-card"><h4>橡膠籽的壓榨取油方法</h4><div class="pat-no">ZL200910094033.6</div><p class="pat-date">授權公告日：2012年7月25日</p><p>針對新鮮橡膠籽的破碎、烘乾、蒸炒調質及壓榨取油建立加工方法，以改善油脂取得與品質。</p><a class="research-link" href="https://patents.google.com/patent/CN101475872B/zh" rel="noopener noreferrer" target="_blank">專利公開資料 ↗</a></article><article class="patent-card"><h4>橡膠籽油脫酸脫膠的方法與裝置</h4><div class="pat-no">ZL200910094024.0</div><p class="pat-date">授權公告日：2011年2月9日</p><p>針對油脂精製過程中的脫酸與脫膠環節，建立相應的加工方法與裝置。</p></article></div><div class="international-heading"><div class="kicker">GINSENOSIDE RESEARCH</div><h3>人蔘皂苷相關專利</h3></div><div class="patent-grid"><article class="patent-card"><h4>人蔘皂苷 Compound K 相關應用</h4><div class="pat-no">ZL200810233470.7</div><p>人蔘皂苷 Compound K 的藥物用途研究；專利資料列示權利人為昆明諾唯金參生物工程有限責任公司。</p></article><article class="patent-card"><h4>一種舒緩修護作用的水解人蔘皂苷類組合物的製備方法、組合物和應用</h4><div class="pat-no">ZL202310001156.0</div><p class="pat-date">授權公告日：2023年3月28日</p><p>涵蓋水解人蔘皂苷組合物的製備與應用；專利權人為北京國科本草生物科技有限公司。</p></article></div>
+<details class="patent-extra"><summary>查看更多加工設備相關專利</summary><ul><li><em>橡膠籽堆場通風乾燥裝置</em>｜實用新型專利 ZL200920110826.3。</li><li><em>一種橡膠籽脫殼設備</em>｜發明專利 ZL201110067029.7；實用新型專利 ZL201120074026.2。</li></ul></details>
+
+</div>
+</section>
+<!-- 04 品質檢測 -->
+<section aria-labelledby="quality-heading" class="section research-section" id="quality"><div class="inner">
+<div class="section-head"><div class="kicker">04 · QUALITY CONTROL</div><h2 id="quality-heading">品質檢測</h2><div class="thin-rule"></div><p>從原料、製造與成品三個關卡，了解品質管理的核心流程。</p></div>
+<div class="quality-intro"><div><span class="source-tag">原料管理 · 製程管控 · 品質檢驗</span><h3>品質不是一句口號，<br/>而是能被追溯的程序</h3><p>品質管理涵蓋原料入廠、製造過程與成品出廠等階段，並以標準化作業、設備控制及批次追溯建立品質管理架構。</p></div>
+<div class="visual-tile"><div aria-hidden="true" class="visual-fallback"><div class="glyph">🧪</div><div class="caption">分析儀器 · 品質檢測</div></div><img alt="植物原料品質檢測研究場景示意圖" loading="lazy" onerror="this.style.display='none'" src="images/research-5.png"/></div>
+</div>
+<div class="quality-track">
+<article class="quality-card"><span aria-hidden="true" class="quality-icon">🌱</span><h4>01｜原料入廠檢驗</h4><p>原料入廠檢驗可涵蓋感官、理化與微生物等項目，作為來源與品質控管的第一道程序。</p></article>
+<article class="quality-card"><span aria-hidden="true" class="quality-icon">⚙️</span><h4>02｜製造過程管控</h4><p>製程管理包括巡檢、設備控制、標準化作業，以及批次資料追蹤等環節。</p></article>
+<article class="quality-card"><span aria-hidden="true" class="quality-icon">🔬</span><h4>03｜成品出廠檢驗</h4><p>成品檢驗著重成品規格、理化特性、穩定性與安全指標等品質管理項目。</p></article>
+</div>
+
+
+
+</div></section>
+<section class="cta"><h2>從研究出發，更理解成分與品質</h2><p>探索植物原料、成分研究與製程技術，進一步認識莘安。</p><a class="btn btn-primary" href="product.html">返回產品介紹</a></section>
+</main>
+<footer>© 2026 鼎珍國際｜莘安 SHIN AN 版權所有</footer>
+<button aria-label="返回頁首" class="to-top" title="返回頁首">↑</button>
+<script>
+  const hamburger=document.getElementById('hamburger');
+  const menu=document.getElementById('menu-titles');
+  const navToggleButtons=document.querySelectorAll('.submenu-toggle');
+  function closeNav(){menu.classList.remove('active');hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label','開啟導覽選單');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false')})}
+  hamburger.addEventListener('click',()=>{let open=menu.classList.toggle('active');hamburger.setAttribute('aria-expanded',String(open));hamburger.setAttribute('aria-label',open?'關閉導覽選單':'開啟導覽選單')});
+  navToggleButtons.forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.menu-item');const next=!item.classList.contains('open');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false')});item.classList.toggle('open',next);button.setAttribute('aria-expanded',String(next))}));
+  menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{if(link.getAttribute('href')?.startsWith('research.html#'))closeNav()}));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNav()});
+  window.addEventListener('resize',()=>{if(window.innerWidth>992)closeNav()});
+  const filterButtons=document.querySelectorAll('.filter-btn');
+  const paperCards=document.querySelectorAll('.paper-card');
+  filterButtons.forEach(button=>button.addEventListener('click',()=>{
+    const category=button.dataset.filter;
+    filterButtons.forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});
+    paperCards.forEach(card=>{card.hidden=category!=='all'&&card.dataset.topic!==category});
+  }));
+  const topButton=document.querySelector('.to-top');
+  window.addEventListener('scroll',()=>topButton.classList.toggle('visible',window.scrollY>450),{passive:true});
+  topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+</script>
+</body>
+</html>
