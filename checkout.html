@@ -930,7 +930,7 @@ try {
 } catch {}
 
 const DRAFT_KEY = 'shinann.checkout.draft.v2';
-
+const REAUTH_KEY = 'shinann.checkout.reauth.v1';
 
 const $ = id => document.getElementById(id);
 
@@ -994,6 +994,30 @@ function payment() {
   )?.value || '';
 }
 
+function isTokenExpired() {
+  try {
+    const token = liff.getIDToken();
+    if (!token) return true;
+    const exp = liff.getDecodedIDToken()?.exp;
+    // 預留 60 秒緩衝避免剛送出就過期
+    return !exp || exp <= Math.floor(Date.now() / 1000) + 60;
+  } catch {
+    return true;
+  }
+}
+
+function restartLineLogin() {
+  saveDraft();
+  if (window.liff && liff.isLoggedIn()) {
+    try {
+      liff.logout();
+    } catch {}
+  }
+  liff.login({
+    redirectUri: location.origin + location.pathname
+  });
+}
+
 /* =========================
    讀取購物車
 ========================= */
@@ -1035,7 +1059,6 @@ function saveCart(cart) {
 function updateButton() {
   const button = $('submit');
 
-
   button.disabled =
     finished ||
     busy ||
@@ -1052,8 +1075,6 @@ function updateButton() {
 
 function hold(on) {
   busy = on;
-
-
   updateButton();
 }
 
@@ -1938,18 +1959,32 @@ async function api(action, key) {
     );
 
     if (!response.ok) {
-      throw new Error();
+      throw new Error('伺服器回應異常（HTTP ' + response.status + '），請稍後再試。');
     }
 
-    const result = await response.json();
+    const rawText = await response.text();
+    let result;
+    try {
+      result = JSON.parse(rawText);
+    } catch {
+      throw new Error('伺服器回傳格式異常，請先核對 LINE 購買清單或聯絡客服。');
+    }
 
     if (typeof result.success !== 'boolean') {
-      throw new Error();
+      throw new Error('伺服器回傳資料不完整，請先核對 LINE 購買清單或聯絡客服。');
     }
 
     return result;
 
-  } catch {
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      throw new Error(
+        '連線逾時，訂單可能已成立。請先核對 LINE 購買清單或聯絡客服。'
+      );
+    }
+    if (err?.message && !/^(Failed to fetch|Load failed|NetworkError)/i.test(err.message)) {
+      throw err;
+    }
     throw new Error(
       '未收到伺服器回覆，訂單可能已成立。請先核對 LINE 購買清單或聯絡客服。'
     );
@@ -1973,6 +2008,7 @@ function completeOrder(result, sentCart) {
   }
 
   sessionStorage.removeItem(DRAFT_KEY);
+  sessionStorage.removeItem(REAUTH_KEY);
 
   clearSignature();
 
@@ -2050,20 +2086,16 @@ async function checkout(resume = false) {
   try {
     await initLine();
 
-    if (!liff.isLoggedIn()) {
+    if (!liff.isLoggedIn() || isTokenExpired()) {
       if (resume || liff.isInClient()) {
         throw new Error(
-          '尚未完成 LINE 授權，請重新確認結帳。'
+          liff.isLoggedIn()
+            ? 'LINE 登入憑證已過期，請重新開啟結帳頁。'
+            : '尚未完成 LINE 授權，請重新確認結帳。'
         );
       }
 
-      saveDraft();
-
-      liff.login({
-        redirectUri:
-          location.origin + location.pathname
-      });
-
+      restartLineLogin();
       return;
     }
 
@@ -2081,17 +2113,25 @@ async function checkout(resume = false) {
     if (!validate()) return;
     message('正在建立訂單，請勿關閉頁面…');
     const result = await api('checkout', crypto.randomUUID());
+
     if (!result.success) {
+      const msg = result.message || '暫時無法完成結帳。';
+      const tokenInvalid = /LINE 登入憑證失效|LINE 身分驗證失敗/.test(msg);
+
+      if (tokenInvalid && !resume && !liff.isInClient() && !sessionStorage.getItem(REAUTH_KEY)) {
+        sessionStorage.setItem(REAUTH_KEY, '1');
+        restartLineLogin();
+        return;
+      }
+
       if (result.rolledBack) {
-        if (clickedCart === JSON.stringify(readCart())) saveCart([]);
-        sessionStorage.removeItem(DRAFT_KEY);
         clearSignature();
         $('agree').checked = false;
-        ['name','phone','recipient','tel','address'].forEach(id => $(id).value = '');
-        render();
       }
-      throw new Error(result.message || '暫時無法完成結帳。');
+      throw new Error(msg);
     }
+
+    sessionStorage.removeItem(REAUTH_KEY);
 
     if (result.needsMember) {
 
@@ -2109,14 +2149,12 @@ async function checkout(resume = false) {
       $('member-hint').textContent =
         '此 LINE 尚未完成綁定，請輸入姓名及手機號碼。';
 
-
       message('請完成首次會員綁定。');
 
       focusField('name');
 
       return;
     }
-
 
     if (!result.found || !result.id) {
       throw new Error(
