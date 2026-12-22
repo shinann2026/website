@@ -48,7 +48,7 @@
       text-decoration:none;
     }
 
-    button,input{
+    button,input,select{
       font:inherit;
     }
 
@@ -315,7 +315,8 @@
       color:var(--deep);
     }
 
-    .field input{
+    .field input,
+    .field select{
       display:block;
       width:100%;
       min-width:0;
@@ -329,7 +330,7 @@
       font-weight:400;
     }
 
-    input:focus{
+    input:focus,select:focus{
       outline:2px solid var(--gold);
       outline-offset:2px;
     }
@@ -822,6 +823,16 @@
 
           <div id="pickup" hidden>
 
+            <label class="field" style="margin-top:16px">
+              經手人（收款人）
+              <select id="handler">
+                <option value="">請選擇經手人</option>
+                <option value="林立綸">林立綸</option>
+                <option value="朱逸驊">朱逸驊</option>
+                <option value="陳品全">陳品全</option>
+              </select>
+            </label>
+
             <div class="signature-title">
 
               <strong>現場取貨電子簽名</strong>
@@ -920,7 +931,7 @@ const MEMBER_API =
 const PRODUCT_API =
   'https://script.google.com/macros/s/AKfycbzABWe3Gr1IJqWLg9EgEyUku5YPUrBr3PS11pH_pp3R3zttmzzA5LkgjHSsAYRZnrdRDA/exec';
 
-const LIFF_ID = '2013333162-8N0sEZQB';
+const LIFF_ID = '2013333162-eWO5cJjA';
 
 const CART_KEY = 'shinann.shop.cart.v1';
 
@@ -1724,6 +1735,13 @@ function validate() {
   }
 
   if (payment() === '現金付款') {
+    if (!get('handler')) {
+      return error(
+        'handler',
+        '請選擇經手人。'
+      );
+    }
+
     if (
       !strokes.length ||
       pointCount < 5
@@ -1818,6 +1836,11 @@ function saveDraft() {
         ? get('address')
         : '',
 
+    handler:
+      payment() === '現金付款'
+        ? get('handler')
+        : '',
+
     strokes:
       payment() === '現金付款'
         ? strokes
@@ -1871,6 +1894,7 @@ function restoreDraft() {
       method.checked = true;
     }
 
+    if ($('handler')) $('handler').value = data.handler || '';
     $('agree').checked = data.consent;
 
     memberNeeded = !!data.memberNeeded;
@@ -1926,6 +1950,7 @@ async function api(action, key) {
     });
 
     if (payment() === '現金付款') {
+      data.handler = get('handler');
       data.strokes = strokes;
     } else {
       data.recipient = get('recipient');
@@ -2017,9 +2042,10 @@ function completeOrder(result, sentCart) {
     'phone',
     'recipient',
     'tel',
-    'address'
+    'address',
+    'handler'
   ].forEach(id => {
-    $(id).value = '';
+    if ($(id)) $(id).value = '';
   });
 
   $('agree').checked = false;
