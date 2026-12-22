@@ -212,7 +212,18 @@
 <div class="menu-item"><a class="menu-title" href="return.html">退換貨政策</a></div>
 <div class="menu-item"><a class="menu-title" href="shop.html" aria-current="page">購物商城</a></div>
 </div>
-</nav><main class="shop-shell"><div class="shop-heading"><div class="kicker">SHIN AN · SHOPPING CART</div><h1>購物車</h1><div class="thin-rule"></div><p>確認購買商品及數量</p></div><div class="toolbar"><a class="shop-button secondary" href="shop.html">← 繼續購物</a><button id="reload" type="button" class="shop-button secondary">重新核對商品</button></div><p class="shop-status" id="cart-status" role="status"></p><div class="cart-layout"><div><div class="cart-list" id="cart-list"></div><div class="empty-state" id="cart-empty" hidden><p>購物車目前沒有商品。</p><a class="shop-button" href="shop.html">前往商城</a></div></div><aside class="cart-summary"><h2>購物明細</h2><div class="summary-line summary-total"><span>商品合計</span><span id="total">—</span></div><div class="summary-line"><span>最高可折抵BV</span><span id="bv-max">—</span></div><div class="summary-line"><span>商品PV合計</span><span id="pv-total">—</span></div><p class="notice">售價已含運費。實際BV折抵以登入會員後的可用餘額及各商品限制為準。PV僅為商品業績試算，正式業績以訂單為準。</p><div class="cart-actions"><a class="shop-button" href="checkout.html">前往結帳</a><a class="shop-button secondary" href="shop.html">繼續購物</a></div></aside></div></main><footer>© 2026 鼎珍國際｜莘安 SHIN AN 版權所有</footer><button aria-label="返回頁首" class="to-top" title="返回頁首">↑</button><div id="toast" class="toast" role="status" hidden></div><script>
+</nav><main class="shop-shell"><div class="shop-heading"><div class="kicker">SHIN AN · SHOPPING CART</div><h1>購物車</h1><div class="thin-rule"></div><p>確認購買商品及數量</p></div><div class="toolbar"><a class="shop-button secondary" href="shop.html">← 繼續購物</a><button id="reload" type="button" class="shop-button secondary">重新核對商品</button></div><p class="shop-status" id="cart-status" role="status"></p><div class="cart-layout"><div><div class="cart-list" id="cart-list"></div><div class="empty-state" id="cart-empty" hidden><p>購物車目前沒有商品。</p><a class="shop-button" href="shop.html">前往商城</a></div></div><aside class="cart-summary"><h2>購物明細</h2><div class="summary-line summary-total"><span>商品合計</span><span id="total">—</span></div><div class="summary-line"><span>最高可折抵BV</span><span id="bv-max">—</span></div><div class="summary-line"><span>商品PV合計</span><span id="pv-total">—</span></div><p class="notice">售價已含運費。實際BV折抵以登入會員後的可用餘額及各商品限制為準。PV僅為商品業績試算，正式業績以訂單為準。</p>
+    
+<div class="cart-actions">
+  <button class="shop-button" id="go-checkout" type="button" disabled>
+    前往結帳
+  </button>
+  <a class="shop-button secondary" href="shop.html">
+    繼續購物
+  </a>
+</div>
+
+</aside></div></main><footer>© 2026 鼎珍國際｜莘安 SHIN AN 版權所有</footer><button aria-label="返回頁首" class="to-top" title="返回頁首">↑</button><div id="toast" class="toast" role="status" hidden></div><script>
   const hamburger=document.getElementById('hamburger');
   const menu=document.getElementById('menu-titles');
   const navToggleButtons=document.querySelectorAll('.submenu-toggle');
