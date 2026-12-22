@@ -1,3 +1,5 @@
+```html
+<!-- 檔案：checkout.html｜版本：V2.6（LIFF_ID: 2013333162-8N0sEZQB｜經手人下拉選單｜LINE 回跳自動接續送單｜保留購物車） -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -2262,11 +2264,12 @@ window.addEventListener('pageshow', event => {
 
   if (hasDraft) {
     const restored = restoreDraft();
+    const returnedFromLine = callback || query.has('liff.state');
 
     if (
-      callback &&
       restored &&
-      !query.has('error')
+      !query.has('error') &&
+      (returnedFromLine || (window.liff && liff.isLoggedIn()))
     ) {
       await checkout(true);
     } else {
@@ -2283,3 +2286,5 @@ window.addEventListener('pageshow', event => {
 
 </body>
 </html>
+
+```
