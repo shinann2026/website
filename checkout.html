@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B5139"><title>結帳｜鼎珍國際｜莘安 SHIN AN</title><link rel="icon" href="images/logo.png" type="image/png"><script defer src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script><style>
+
+    :root{
+      --green:#0B5139;--green-2:#146447;--deep:#073B2D;--gold:#C6A047;--gold-2:#E1C676;--gold-soft:#F2E4BD;
+      --cream:#FBF8EF;--cream-2:#FFFDF8;--paper:#FFFFFF;--ink:#19382C;--muted:#65756A;--line:#E7DCC2;
+      --shadow:0 16px 36px rgba(20,72,52,.10);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:148px}
+    body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+
+    #header-top{height:72px;position:sticky;top:0;z-index:3000;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#FFFCF5,#F4EBD8);border-bottom:1px solid #D9BE79;box-shadow:0 2px 10px #174a3221}
+    .site-brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap;color:var(--deep);letter-spacing:.03em}
+    .brand-parent{font-size:18px;font-weight:500}.brand-main{font-size:25px;font-weight:800;letter-spacing:.1em}.brand-english{font:600 16px/1.3 Georgia,serif;letter-spacing:.15em}
+    #hamburger{position:absolute;left:18px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--green);font-size:29px;line-height:1;cursor:pointer;padding:8px;display:none}
+    #menu-titles{position:sticky;top:72px;z-index:2900;background:linear-gradient(90deg,#0B5B3D,#06482F 65%,#115A3D);border-bottom:2px solid #D3AB4A}
+    .menu-inner{max-width:1330px;margin:auto;display:flex;justify-content:center;align-items:center;gap:7px;padding:0 14px}
+    .menu-item{position:relative;display:flex;align-items:center;white-space:nowrap}
+    .menu-title{display:block;color:#F1D47A;font-size:16px;font-weight:600;padding:12px 14px;transition:background .2s,color .2s}
+    .menu-title:hover,.menu-title:focus-visible,.menu-title[aria-current="page"]{background:#d5b2532a;color:#FFF3C9}
+    .submenu-list{list-style:none;position:absolute;top:100%;left:0;margin:0;padding:6px 0;min-width:200px;background:#0C5137;box-shadow:0 16px 28px #092d1e35;border:1px solid #bd9a4c6b;border-top:0;border-radius:0 0 10px 10px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.23s ease;z-index:3100}
+    .menu-item:hover>.submenu-list,.menu-item:focus-within>.submenu-list{opacity:1;visibility:visible;transform:translateY(0)}
+    .submenu-list a{display:block;color:#F1D47A;padding:10px 16px;font-size:15px;white-space:nowrap}
+    .submenu-list a:hover,.submenu-list a:focus-visible{background:#c6a04725;color:#FFF8DB}
+    .submenu-toggle{display:none}
+
+    .hero{position:relative;overflow:hidden;background:
+      radial-gradient(ellipse at 85% 15%, #dff0c0 0, #eef5dd 22%, transparent 50%),
+      radial-gradient(circle at 15% 12%, rgba(198,160,71,.13) 0, rgba(198,160,71,0) 26%),
+      linear-gradient(115deg,#fffdf7 5%,#f8f2e1 60%,#eef3db 100%);
+      min-height:590px;display:flex;align-items:center}
+    .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:
+      radial-gradient(circle at 8% 15%, #ffffff 0 10px, transparent 18px),
+      radial-gradient(circle at 92% 18%, #ffffff 0 13px, transparent 30px),
+      radial-gradient(circle at 76% 80%, rgba(255,255,255,.9) 0 14px, transparent 32px);
+      background-repeat:no-repeat}
+    .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:120px;background:linear-gradient(180deg,transparent,#fbf8ef 88%)}
+    .hero-inner{max-width:1220px;width:100%;margin:auto;padding:70px 34px 88px;display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:#9c7b31;font-weight:800;font-size:14px;letter-spacing:.15em}
+    .eyebrow::before{content:"";width:42px;height:1px;background:#be9740;display:block}
+    .hero h1{font-size:clamp(40px,4.6vw,74px);line-height:1.18;margin:12px 0 12px;color:var(--deep);letter-spacing:.05em}
+    .hero-sub{font-size:clamp(19px,2vw,28px);font-weight:700;color:#8b6a30;margin:0 0 14px;letter-spacing:.05em}
+    .hero-text{font-size:17px;color:#5c6d61;max-width:590px;line-height:1.95;margin:0 0 24px}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px;padding:0;list-style:none}
+    .hero-tags li{padding:8px 16px;border-radius:999px;border:1px solid #e0c98f;background:#fffdf7;color:#3a5e4a;font-size:14px;font-weight:700;box-shadow:0 8px 18px rgba(18,70,50,.07)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-width:140px;padding:11px 22px;border-radius:999px;font-size:15px;font-weight:700;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 18px rgba(21,72,51,.12)}
+    .btn-primary{background:var(--green);color:#F6E5B4;border:1px solid var(--green)}
+    .btn-outline{background:rgba(255,255,255,.72);border:1px solid #c9a44b;color:var(--deep)}
+    .hero-figure{position:relative}
+    .hero-figure::before{content:"";position:absolute;inset:auto 8% 6% 8%;height:24px;background:radial-gradient(ellipse at center, rgba(30,67,49,.24) 0, rgba(30,67,49,0) 70%);filter:blur(9px);z-index:-1}
+    .hero-card{position:relative;border-radius:34px;padding:18px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(251,248,239,.88));border:1px solid rgba(229,214,167,.9);box-shadow:0 18px 40px rgba(24,76,54,.12)}
+    .hero-card img{width:100%;border-radius:24px;aspect-ratio:4/3;object-fit:cover}
+    .hero-badge{position:absolute;right:18px;top:18px;background:linear-gradient(135deg,#0D6545,#0B5139);color:#f9e3a2;border:1px solid #e2c780;padding:10px 16px;border-radius:18px;box-shadow:0 8px 18px rgba(6,61,43,.24);font-size:13px;font-weight:800;letter-spacing:.08em}
+
+    .section{padding:96px 24px}
+    .section.alt{background:linear-gradient(180deg,#fffef8,#f8f3e7)}
+    .inner{max-width:1160px;margin:0 auto}
+    .section-head{text-align:center;max-width:820px;margin:0 auto 42px}
+    .section-head .kicker{font-size:13px;letter-spacing:.2em;color:#b39045;font-weight:800}
+    .section-head h2{font-size:clamp(29px,3vw,43px);line-height:1.35;color:var(--deep);margin:8px 0 14px;letter-spacing:.06em}
+    .section-head p{font-size:16px;color:var(--muted);margin:0}
+    .thin-rule{width:88px;height:3px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .feature-card{background:var(--paper);border:1px solid #e8dec4;border-radius:24px;padding:28px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .feature-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#0C6344,#DFC67E)}
+    .feature-no{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F0E0B5,#C89F42);color:#fff;font-weight:800;margin-bottom:14px}
+    .feature-card h3{margin:0 0 10px;font-size:22px;color:#0F543B}
+    .feature-card p{margin:0;color:#5b6b61;font-size:15px;line-height:1.9}
+    .feature-card small{display:block;margin-top:14px;color:#a28342;font-weight:700;letter-spacing:.06em}
+
+    .detail-stack{display:grid;gap:28px}
+    .detail-row{display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;align-items:center;background:var(--paper);border:1px solid #e7dcc2;border-radius:28px;padding:18px;box-shadow:var(--shadow)}
+    .detail-row.reverse{grid-template-columns:1.08fr .92fr}
+    .detail-row.reverse .detail-media{order:2}
+    .detail-row.reverse .detail-copy{order:1}
+    .detail-media{position:relative;min-height:320px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#f8fbef,#eef2db 55%,#faf7ef)}
+    .detail-media img{width:100%;height:100%;object-fit:cover;min-height:320px}
+    .detail-label{position:absolute;left:18px;top:18px;padding:8px 14px;border-radius:999px;background:rgba(11,81,57,.90);color:#F7E7B9;border:1px solid #e4c983;font-size:13px;font-weight:800;letter-spacing:.08em}
+    .detail-copy{padding:12px 12px 12px 6px}
+    .detail-copy h3{font-size:30px;line-height:1.35;color:var(--deep);margin:0 0 12px}
+    .detail-copy p{font-size:16px;color:#596b60;margin:0 0 14px;line-height:2}
+    .bullet-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .bullet-list li{display:flex;gap:10px;align-items:flex-start;color:#365745;font-weight:600}
+    .bullet-list li::before{content:"•";color:#b18838;font-size:25px;line-height:1;transform:translateY(-2px)}
+
+    .target-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+    .target-panel{background:var(--paper);border:1px solid #e7dcc2;border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+    .target-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .target-card{border:1px solid #ebdfc2;border-radius:20px;padding:20px;background:linear-gradient(180deg,#fffefb,#faf6eb)}
+    .target-card h3{margin:0 0 8px;font-size:20px;color:#0F533B}
+    .target-card p{margin:0;color:#5b6b61;font-size:14px;line-height:1.9}
+    .target-panel.notice{background:linear-gradient(135deg,#0B5139,#13583E 68%,#0D704C);color:#fff;position:relative;overflow:hidden}
+    .target-panel.notice::before{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border:1px solid rgba(255,231,171,.28);border-radius:50%;box-shadow:0 0 0 40px rgba(255,255,255,.05),0 0 0 90px rgba(255,255,255,.03)}
+    .target-panel.notice h3{margin:0 0 14px;font-size:28px;color:#ffe6a0}
+    .target-panel.notice p{margin:0 0 12px;color:#edf3ef;line-height:2}
+    .check-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+    .check-list li{display:flex;gap:10px;align-items:flex-start;color:#f0f5f2}
+    .check-list li::before{content:"✓";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid #e7cf88;color:#f5dc95;flex:none;margin-top:3px}
+
+    .faq-grid{display:grid;gap:16px;max-width:980px;margin:0 auto}
+    .faq-item{background:var(--paper);border:1px solid #e7dcc2;border-radius:18px;padding:0 22px;box-shadow:0 12px 28px rgba(28,71,52,.08)}
+    .faq-item summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;font-size:18px;font-weight:800;color:var(--deep)}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:"＋";font-size:24px;color:#b48e3d;line-height:1;transition:transform .2s}
+    .faq-item[open] summary::after{content:"－"}
+    .faq-answer{padding:0 0 20px;color:#5b6b61;font-size:15px;line-height:1.95}
+    .faq-note{margin-top:30px;padding:18px 20px;border:1px solid #e2cb8b;border-radius:16px;background:linear-gradient(95deg,#f7efd8,#fffefa,#eef2df);text-align:center;color:#46614f;font-size:15px}
+
+    .cta{padding:58px 24px 64px;background:#f2ecd9;border-top:1px solid #e5d6ac;text-align:center}
+    .cta h2{margin:0 0 8px;font-size:30px;color:var(--deep)}
+    .cta p{margin:0 0 20px;color:#607265;font-size:15px}
+
+    footer{text-align:center;padding:28px 20px;background:#F8F2E5;color:#0C5238;border-top:2px solid #D3AB4A;font-size:14px}
+    .to-top{position:fixed;bottom:24px;right:23px;background:#0B5139;color:#E8D098;border:1px solid #e3c474;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;cursor:pointer;font-size:20px;box-shadow:0 8px 22px #0b513940;z-index:100;opacity:0;visibility:hidden;transition:.2s}
+    .to-top.visible{opacity:1;visibility:visible}
+
+    @media (max-width:1100px){
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .detail-row,.detail-row.reverse{grid-template-columns:1fr}
+      .detail-row.reverse .detail-media,.detail-row.reverse .detail-copy{order:unset}
+      .target-wrap{grid-template-columns:1fr}
+    }
+    @media (max-width:992px){
+      #header-top{height:64px} #hamburger{display:block}
+      #menu-titles{top:64px}
+      .menu-inner{display:none;flex-direction:column;align-items:stretch;gap:0;padding:0;max-height:calc(100vh - 66px);overflow-y:auto}
+      #menu-titles.active .menu-inner{display:flex}
+      .menu-item{display:flex;flex-wrap:wrap;width:100%;border-top:1px solid #ffffff20}
+      .menu-title{flex:1;padding:12px 22px}
+      .submenu-toggle{display:flex;align-items:center;justify-content:center;width:54px;min-width:54px;background:transparent;border:0;border-left:1px solid #ffffff24;color:#F1D47A;font-size:20px;cursor:pointer}
+      .submenu-list{position:static;order:3;width:100%;min-width:unset;padding:0;border:0;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none;display:none;background:#073b2d}
+      .menu-item.open>.submenu-list{display:block}
+      .submenu-list li a{padding:11px 34px}
+      .hero-inner{grid-template-columns:1fr;gap:18px;padding:58px 24px 78px}
+      .hero-copy{text-align:center}.eyebrow{justify-content:center}.hero-text{margin-left:auto;margin-right:auto}.hero-tags,.hero-actions{justify-content:center}
+    }
+    @media (max-width:720px){
+      html{scroll-padding-top:132px}
+      .site-brand{gap:4px}.brand-parent{font-size:13px}.brand-main{font-size:19px}.brand-english{font-size:11px;letter-spacing:.06em}
+      #hamburger{left:5px;font-size:25px;padding:9px}
+      .hero h1{font-size:44px}.hero-sub{font-size:20px}.hero-text{font-size:15px}
+      .section{padding:68px 17px}.feature-grid{grid-template-columns:1fr}.detail-copy h3{font-size:25px}.target-list{grid-template-columns:1fr}
+      .target-panel{padding:24px 20px}.hero-card{padding:14px}.hero-card img{aspect-ratio:1/1}.hero-badge{right:14px;top:14px;padding:8px 12px;font-size:12px}
+      .faq-item summary{font-size:17px}.cta h2{font-size:24px}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+    
+.product-hero h1{font-size:clamp(35px,4.1vw,57px);letter-spacing:.015em}.product-hero .hero-card img{aspect-ratio:auto;object-fit:contain;border-radius:18px}.product-hero .hero-card{padding:12px}.photo-caption{text-align:center;color:#6e705d;font-size:13px;padding:9px 0 0;margin:0}.section{scroll-margin-top:12px}.product-hero .hero-sub{font-size:clamp(17px,1.8vw,23px)}.hero-wide{margin-top:26px;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}.hero-wide img{width:100%;display:block;aspect-ratio:1617/973;object-fit:cover}.hero-wide-caption{padding:12px 18px;text-align:center;color:#6e705d;font-size:13px;background:#fffdf6}.image-banner{margin:0 0 28px;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:#fff}.image-banner img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}.detail-media img{min-height:0;height:auto;aspect-ratio:4/3}.detail-media{min-height:0}.detail-row.reverse{grid-template-columns:1.08fr .92fr}.detail-row .detail-copy{padding:22px}.research-callout{margin-top:26px;padding:26px;border-radius:22px;border:1px solid #d8c38a;background:#fffdf4;display:flex;justify-content:space-between;align-items:center;gap:20px}.research-callout h3{margin:0 0 5px;color:var(--deep);font-size:22px}.research-callout p{margin:0;color:var(--muted)}.research-callout .btn{flex:none}.nutrition-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:start}.info-panel{padding:24px 28px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);min-width:0}.info-panel h3{font-size:24px;color:var(--deep);margin:0 0 15px}.spec-table,.nutrition-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}.spec-table th,.spec-table td,.nutrition-table th,.nutrition-table td{padding:12px 10px;vertical-align:top;border-bottom:1px solid #e9e0cb}.spec-table th{text-align:left;width:105px;color:var(--green);font-weight:700}.spec-table td{overflow-wrap:anywhere}.nutrition-table th{background:#0b5139;color:#fff1cb;text-align:right}.nutrition-table th:first-child,.nutrition-table td:first-child{text-align:left}.nutrition-table td{text-align:right;font-variant-numeric:tabular-nums}.nutrition-table tr:nth-child(even){background:#faf7ee}.nutrition-table tbody tr:last-child td,.spec-table tr:last-child>*{border-bottom:0}.nutrition-meta{font-size:14px;color:#627264;margin:0 0 14px}.usage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}.usage-step{padding:24px 16px;border:1px solid #e2d1a0;border-radius:18px;text-align:center;background:#fffdf6}.usage-step b{display:block;font-size:clamp(23px,3vw,36px);color:var(--deep);line-height:1.3;margin-bottom:7px}.usage-step span{font-size:14px;color:#726b54}.target-panel img{border-radius:16px;width:100%;margin-bottom:20px}.safety-note{font-size:14px;margin-top:20px;color:#5d695c}.section-head p{line-height:1.85}.ingredient-list{font-size:14px;line-height:1.8;color:#5b6b61}.brand-rd{padding:20px 25px;background:#0b5139;color:#f8eac3;border-radius:20px;margin:25px 0;display:flex;align-items:center;gap:20px}.brand-rd strong{font-size:20px;line-height:1.6}.brand-rd .rd-label{font-size:12px;letter-spacing:.14em;color:#e7ce8b;white-space:nowrap}.spec-badge{display:inline-block;color:#8b6a30;font-weight:700;font-size:15px;margin-bottom:10px}.nutrition-table th,.nutrition-table td{white-space:nowrap}.detail-media .detail-label{z-index:1}.formula-note{font-size:14px;color:#637368;margin:18px 0 0}
+@media(max-width:1100px){.detail-row.reverse{grid-template-columns:1fr}.detail-row.reverse .detail-media,.detail-row.reverse .detail-copy{order:unset}.nutrition-layout{grid-template-columns:1fr}.detail-media img{max-height:520px;object-fit:cover}}@media(max-width:720px){.product-hero .hero-card img{aspect-ratio:auto}.product-hero h1{font-size:36px}.hero-wide{margin-top:18px;border-radius:20px}.hero-wide img{aspect-ratio:auto}.image-banner img{aspect-ratio:auto}.brand-rd{display:block;padding:20px}.brand-rd .rd-label{display:block;margin-bottom:6px}.brand-rd strong{font-size:17px}.detail-row .detail-copy{padding:12px 8px}.info-panel{padding:17px 14px}.spec-table,.nutrition-table{font-size:14px}.nutrition-table th,.nutrition-table td{padding:11px 5px}.spec-table th{width:88px;padding:11px 5px}.spec-table td{padding:11px 6px}.usage-grid{gap:8px}.usage-step{padding:17px 5px}.usage-step b{font-size:23px}.usage-step span{font-size:13px}.research-callout{flex-direction:column;align-items:flex-start}.detail-media img{aspect-ratio:auto}.hero-inner{padding-top:36px}.section-head{margin-bottom:26px}}
+
+/* Full-width product photo, with no frame or caption. */
+.product-hero{display:block;min-height:0;padding:0;background:linear-gradient(115deg,#fffdf7,#f8f2e1);overflow:visible}
+.product-hero::before,.product-hero::after{display:none}
+.product-title-block{text-align:center;padding:44px 20px 26px;max-width:1220px;margin:0 auto}
+.product-title-block .eyebrow{justify-content:center}
+.product-title-block h1{margin:12px 0 10px}
+.product-title-block .hero-sub{margin:0}
+.product-full-image{display:block;width:100%;max-width:none;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
+.product-summary-block{max-width:1160px;margin:0 auto;padding:30px 24px 44px;text-align:center}
+.product-summary-block .hero-text{max-width:840px;margin:0 auto 20px}
+.product-summary-block .hero-tags,.product-summary-block .hero-actions{justify-content:center}
+.feature-original-image{display:block;width:100%;height:auto;margin:0 0 28px;border-radius:20px}
+#target .target-wrap{display:block}
+#target .target-panel{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+#target .target-panel img{width:100%;height:auto;margin:0}
+#target .safety-note{margin:18px 0 0}
+@media(max-width:720px){.product-title-block{padding:30px 15px 20px}.product-title-block h1{font-size:clamp(27px,7vw,36px)}.product-summary-block{padding:24px 17px 32px}#target .target-panel{grid-template-columns:1fr;gap:20px}}
+
+/* ===== 產品常見問題：搜尋與分類 ===== */
+#faq .faq-tools{max-width:980px;margin:0 auto 22px;padding:24px;background:#fffdf7;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+#faq .faq-search-label{display:block;font-weight:800;color:var(--deep);margin-bottom:8px}
+#faq .faq-search-row{display:flex;gap:10px;align-items:stretch}
+#faq .faq-search-row input{flex:1;min-width:0;width:100%;font:inherit;font-size:16px;border:1px solid #c9b77d;border-radius:12px;padding:12px 15px;color:var(--deep);background:#fff}
+#faq .faq-tools button,#faq #product-faq-reset{cursor:pointer;border:1px solid #d9c48d;border-radius:999px;background:#fff;color:var(--deep);padding:7px 14px;font-size:14px;font-weight:700;line-height:1.5}
+#faq .faq-tools button:hover,#faq #product-faq-reset:hover{background:#f2e4bd}
+#faq .faq-tools button:focus-visible,#faq input:focus-visible,#faq summary:focus-visible,#faq #product-faq-reset:focus-visible{outline:3px solid #b48e3d;outline-offset:3px}
+#faq .faq-quick,#faq .faq-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+#faq .faq-quick span{font-size:14px;color:var(--muted)}
+#faq .faq-filters{padding-top:14px;border-top:1px solid var(--line)}
+#faq .faq-filters button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#f7e7b9}
+#faq .faq-results{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:14px}
+#faq .faq-results div{display:flex;gap:8px;flex-wrap:wrap}
+#faq [hidden]{display:none!important}
+#faq #product-faq-empty{text-align:center;margin:0 auto;padding:28px;color:var(--muted);max-width:980px;border:1px dashed #d9c48d;border-radius:18px;background:#fffdf7}
+#faq .faq-answer a{color:var(--green);text-decoration:underline;font-weight:700}
+#faq .faq-answer p{margin:0}
+@media(max-width:720px){#faq .faq-tools{padding:16px}#faq .faq-tools button{padding:7px 11px}#faq .faq-search-row input{padding:10px}}
+
+
+
+.shop-shell{max-width:1280px;margin:auto;padding:34px 22px 65px;min-height:65vh}.shop-heading{text-align:center;padding:14px 0 26px}.shop-heading h1{font-size:clamp(29px,4vw,44px);line-height:1.35;margin:6px 0;color:var(--deep);letter-spacing:.08em}.shop-heading p{margin:0;color:var(--muted)}.shop-heading .kicker{color:#9c7b31;letter-spacing:.2em;font-size:13px;font-weight:800}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 16px}.searchbox{flex:1;min-width:190px;max-width:550px;padding:11px 15px;border:1px solid #c9b77d;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}.shop-button,.cart-link{border:1px solid var(--green);border-radius:10px;background:var(--green);color:#faeac0;padding:9px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.shop-button:disabled{opacity:.45;cursor:not-allowed}.shop-button.secondary{background:white;color:var(--green);border-color:#d7c28b}.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.categories button{border:1px solid #d9c48d;border-radius:999px;background:#fffdf8;color:var(--deep);padding:7px 17px;cursor:pointer;font-weight:700}.categories button[aria-pressed=true]{background:var(--green);color:#f5e2a9;border-color:var(--green)}.shop-status{color:var(--muted);font-size:14px;margin:10px 0 18px}.shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}.product-card{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}.photo-wrap{position:relative;background:#f3efe3;aspect-ratio:1;overflow:hidden;display:grid;place-items:center}.photo-wrap img{width:100%;height:100%;object-fit:contain}.photo-placeholder{color:var(--muted);font-size:14px;padding:20px;text-align:center}.photo-nav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:38px;background:#fffef5e8;border:1px solid #e1d5b5;color:var(--green);border-radius:6px;cursor:pointer}.photo-nav.prev{left:5px}.photo-nav.next{right:5px}.photo-index{position:absolute;bottom:7px;right:8px;border-radius:20px;padding:2px 9px;background:#073b2de0;color:#fff;font-size:12px}.card-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:8px}.category-label{font-size:12px;font-weight:700;color:#937437}.product-name{font-size:18px;line-height:1.5;margin:0;color:var(--deep);overflow-wrap:anywhere}.price{font-size:24px;line-height:1.25;font-weight:800;color:var(--green)}.old-price{font-size:13px;color:#777;text-decoration:line-through;min-height:1.3em}.meta{font-size:12px;color:var(--muted);line-height:1.5}.spec-field{display:grid;gap:4px;font-size:13px}.spec-field select,.cart-qty{width:100%;min-width:0;border:1px solid #d6c9a7;border-radius:8px;background:#fff;color:var(--ink);padding:7px;font:inherit}.qty{display:flex;align-items:center;gap:5px}.qty button{flex:none;width:36px;height:36px;border:1px solid #d6c9a7;background:#faf7ef;border-radius:7px;color:var(--green);cursor:pointer;font-weight:800}.qty input{width:100%;min-width:0;height:36px;text-align:center;border:1px solid #d6c9a7;border-radius:7px;font:inherit}.qty button:disabled{opacity:.4;cursor:not-allowed}.card-bottom{margin-top:auto;display:grid;gap:8px}.detail-bar{border:0;border-top:1px solid #dfcfaa;background:#f0e6ce;color:#594828;width:100%;padding:12px;cursor:pointer;font-weight:800;letter-spacing:.08em}.detail-bar:hover{background:#e8d7ae}.empty-state{padding:44px 18px;border:1px dashed #d6c59a;border-radius:15px;text-align:center;background:#fffdf8;color:var(--muted)}.empty-state p{margin:0 0 12px}.modal{padding:0;border:1px solid #d5bc79;border-radius:14px;width:min(760px,94vw);max-height:90dvh;box-shadow:0 20px 80px #0005;overflow:hidden;background:#fff}.modal::backdrop{background:#051b14b8}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--green);color:#f7e9bf}.modal-head h2{font-size:17px;margin:0;line-height:1.4}.modal-head button{font-size:27px;line-height:1;border:0;background:transparent;color:#fff;cursor:pointer;padding:5px}.modal iframe{width:100%;height:min(72dvh,780px);display:block;border:0}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);z-index:3200;max-width:90vw;width:max-content;padding:10px 18px;border-radius:10px;background:var(--deep);color:#fff;box-shadow:0 5px 20px #0004;text-align:center}.cart-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}.cart-list{display:grid;gap:12px}.cart-row{display:grid;grid-template-columns:105px minmax(0,1fr) 110px;gap:15px;padding:15px;background:#fff;border:1px solid var(--line);border-radius:14px;align-items:start}.cart-row img{width:105px;aspect-ratio:1;object-fit:contain;background:#f6f1e6;border-radius:8px}.cart-row h2{font-size:17px;line-height:1.45;margin:0;color:var(--deep);overflow-wrap:anywhere}.cart-row .price{font-size:18px}.cart-summary{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}.cart-summary h2{font-size:21px;margin:0 0 14px}.summary-line{display:flex;justify-content:space-between;gap:10px;margin:8px 0}.summary-total{border-top:1px solid var(--line);padding-top:12px;font-size:20px;font-weight:800;color:var(--green)}.remove{background:none;border:0;text-decoration:underline;color:#8e4b39;cursor:pointer;padding:2px 0;font-size:13px}.warning{color:#9a4634;font-size:13px}.cart-actions{display:grid;gap:10px;margin-top:18px}.cart-actions .shop-button{width:100%}.notice{font-size:13px;color:var(--muted);line-height:1.7}.cart-row .qty button{width:27px}.cart-row .qty input{height:36px}.cart-row .qty{gap:3px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b48e3d;outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:1050px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.cart-layout{grid-template-columns:1fr}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-shell{padding:22px 13px 45px}.shop-grid{gap:12px}.card-body{padding:11px}.product-name{font-size:16px}.price{font-size:21px}.categories{gap:6px}.categories button{font-size:13px;padding:7px 12px}.shop-button{font-size:14px;padding:9px 10px}}@media(max-width:420px){.cart-row{grid-template-columns:72px minmax(0,1fr);gap:10px}.cart-row img{width:72px}.cart-row .cart-controls{grid-column:2}.product-card .qty button{width:30px}.shop-grid{gap:9px}.card-body{padding:9px}.product-card .meta{font-size:11px}}
+
+.checkout-grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
+.checkout-main{min-width:0}.checkout-panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:25px 27px;margin-bottom:18px}
+.checkout-panel h2{font-size:23px;color:var(--deep);line-height:1.4;margin:0 0 10px}.checkout-panel p{margin:0 0 15px}
+.checkout-panel label:not(.consent):not(.inline-check){display:block;margin:14px 0 5px;font-weight:700;color:var(--deep)}
+.checkout-panel input:not([type=checkbox]):not([type=radio]),.checkout-panel textarea{width:100%;padding:11px 13px;border:1px solid #cbb98a;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px;min-width:0}
+.checkout-panel textarea{resize:vertical}.checkout-panel small{font-size:13px;color:var(--muted);display:block}
+.checkout-panel .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.checkout-panel .form-grid>div{min-width:0}
+.checkout-panel .consent,.checkout-panel .inline-check{display:flex;align-items:flex-start;gap:10px;margin:17px 0 11px;font-weight:500;line-height:1.6}.checkout-panel .consent input,.checkout-panel .inline-check input{margin-top:6px;flex:none;accent-color:#0b5139}
+.checkout-panel .shop-button{min-height:45px}.checkout-panel .shop-button.full{width:100%;margin-top:14px}
+.step-list{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px auto 22px;flex-wrap:wrap}
+.step-item{display:flex;align-items:center;gap:7px;font-size:14px;color:#7b7c70;font-weight:700;padding:7px 12px;border:1px solid #ddcfaa;border-radius:999px;background:#fffcf3}
+.step-item.active{background:var(--green);border-color:var(--green);color:#f4e0a8}.step-item.done{background:#e8f0e5;color:var(--green)}
+.step-num{display:grid;place-items:center;min-width:23px;height:23px;background:#d8d5bf;border-radius:50%;font-size:13px}.step-item.active .step-num{background:#d7b758;color:#133e2d}
+.form-message{background:#f7f1df;border:1px solid #e2d2a3;color:#49624d;border-radius:10px;padding:11px 13px;margin:12px 0!important;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.form-message.error{background:#fff5f1;border-color:#e2aca0;color:#9a4033}.form-message.success{background:#eff5ea;border-color:#b4ceb1;color:#27613b}
+.helpnote{background:#faf7ee;border-left:3px solid var(--gold);padding:13px 15px;font-size:14px;line-height:1.8;color:#56695a;margin:14px 0}
+.choice-list{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}.choice-card{cursor:pointer;display:flex;align-items:center;gap:9px;border:1px solid #d6c49a;border-radius:14px;padding:16px;background:#fffdfa;color:var(--deep);font-weight:700}.choice-card:has(input:checked){border-color:#0b5139;background:#eff5ed}.choice-card input{accent-color:#0b5139;width:18px;height:18px}
+.checkout-actions{display:flex;gap:12px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:19px}.checkout-actions .shop-button{min-width:140px}
+#items-small{display:grid;gap:10px;border-bottom:1px solid var(--line);margin-bottom:13px;padding-bottom:13px}.small-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;font-size:14px}.small-row strong{color:var(--deep);font-weight:700}.small-row span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.review-list{margin:14px 0 0}.review-line{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #eee7d6;padding:9px 0}.review-line span:first-child{color:var(--muted)}.review-line span:last-child{text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
+.member-ok{display:flex;align-items:center;gap:13px;background:#f2f6ee;border:1px solid #c5d6bb;padding:14px;border-radius:13px}.member-ok img{width:62px;height:62px;object-fit:cover;border-radius:50%}.member-ok strong{display:block;font-size:20px}.member-ok small{display:block;color:#527157}
+.page-notice{font-size:14px;color:var(--muted)}
+.checkout-summary{position:sticky;top:149px}
+.checkout-hidden{display:none!important}
+@media(max-width:850px){.checkout-grid{grid-template-columns:1fr}.checkout-summary{position:static}.checkout-panel{padding:19px 17px}}
+@media(max-width:540px){.checkout-panel .form-grid,.choice-list{grid-template-columns:1fr}.step-item{font-size:12px;padding:6px 8px}.step-list{gap:5px}.checkout-actions .shop-button{flex:1}.checkout-panel h2{font-size:21px}}
+
+</style></head><body><header id="header-top">
+<button aria-controls="menu-inner" aria-expanded="false" aria-label="開啟導覽選單" id="hamburger">☰</button>
+<a aria-label="鼎珍國際｜莘安 SHIN AN 首頁" class="site-brand" href="index.html">
+<span class="brand-parent">鼎珍國際｜</span><strong class="brand-main">莘安</strong><span class="brand-english">SHIN AN</span>
+</a>
+</header>
+<nav aria-label="主選單" id="menu-titles">
+<div class="menu-inner" id="menu-inner">
+<div class="menu-item"><a class="menu-title" href="about.html">關於公司</a><button aria-expanded="false" aria-label="展開關於公司選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="about.html#philosophy">▶企業理念</a></li><li><a href="about.html#vision">▶品牌願景</a></li><li><a href="about.html#social">▶社會回饋</a></li></ul></div>
+<div class="menu-item"><a class="menu-title" href="product.html">產品介紹</a><button aria-expanded="false" aria-label="展開產品介紹選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="product.html#features">▶產品特色</a></li><li><a href="product.html#details">▶詳細說明</a></li><li><a href="product.html#target">▶適用對象</a></li><li><a href="product.html#faq">▶常見問題</a></li></ul></div>
+<div class="menu-item"><a class="menu-title" href="research.html">技術研究</a><button aria-expanded="false" aria-label="展開技術研究選單" class="submenu-toggle">⌄</button><ul class="submenu-list"><li><a href="research.html#literature">▶學術文獻</a></li><li><a href="research.html#process">▶專業製程</a></li><li><a href="research.html#patents">▶發明專利</a></li><li><a href="research.html#quality">▶品質檢測</a></li></ul></div>
+<div class="menu-item"><a class="menu-title" href="news.html">最新公告</a></div>
+<div class="menu-item"><a class="menu-title" href="contact.html">聯絡我們</a></div>
+<div class="menu-item"><a class="menu-title" href="payment.html">合作金流</a></div>
+<div class="menu-item"><a class="menu-title" href="return.html">退換貨政策</a></div>
+<div class="menu-item"><a class="menu-title" href="shop.html" aria-current="page">購物商城</a></div>
+</div>
+</nav>
+<main class="shop-shell"><div class="shop-heading"><div class="kicker">SHIN AN · SECURE CHECKOUT</div><h1>結帳</h1><div class="thin-rule"></div><p>確認會員資料、付款及收件方式</p></div>
+<div class="step-list" aria-label="結帳進度"><div class="step-item active" data-progress="1"><span class="step-num">1</span>會員資料</div><div class="step-item" data-progress="2"><span class="step-num">2</span>購買方式</div><div class="step-item" data-progress="3"><span class="step-num">3</span>確認訂單</div></div>
+<div class="checkout-grid"><div class="checkout-main">
+<section class="checkout-panel" id="step1"><h2>會員登入／註冊</h2><p class="page-notice">輸入姓名及手機號碼後，按下同一個按鈕；系統會透過 LINE 自動判定會員身分。無須先加入官方帳號好友。</p>
+<form id="member-form" novalidate><div class="form-grid"><div><label for="realName">真實姓名</label><input id="realName" name="realName" autocomplete="name" maxlength="50" required placeholder="請輸入姓名"></div><div><label for="phone">手機號碼</label><input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" required placeholder="09xxxxxxxx"></div></div>
+<div class="helpnote">姓名、手機號碼及經授權的 LINE 資料僅供會員建立、身分辨識及訂單聯繫。手機未完成驗證者，會員資格仍依系統規則處理。</div>
+<label class="consent"><input type="checkbox" id="consent" required><span>我同意提供姓名、手機及 LINE 授權資料供莘安辦理會員註冊、帳號綁定與訂單服務。</span></label>
+<p class="form-message" id="member-message" role="status" aria-live="polite">請先確認購物車商品資料。</p><button type="submit" id="member-submit" class="shop-button full" disabled>登入／註冊</button></form>
+<div id="member-card" class="member-ok" hidden><img id="member-avatar" alt="LINE 大頭貼" hidden><div><strong id="member-name"></strong><small id="member-phone"></small><small id="member-status"></small></div></div></section>
+<section class="checkout-panel" id="step2" hidden><h2>購買方式與收件資料</h2><p class="page-notice">售價已含運費。商品與數量仍以購物車內容為準。</p>
+<form id="delivery-form" novalidate><h3>付款／取貨方式</h3><div class="choice-list"><label class="choice-card"><input type="radio" name="method" value="cod" required>貨到付款（宅配）</label><label class="choice-card"><input type="radio" name="method" value="pickup" required>現場購買（現場付款、取貨）</label></div>
+<div id="delivery-fields" hidden><label class="inline-check"><input type="checkbox" id="same-recipient" checked>收件人同訂購會員</label><div class="form-grid"><div><label for="recipient">收件人姓名</label><input id="recipient" maxlength="50" autocomplete="shipping name" required></div><div><label for="recipient-phone">收件人手機</label><input id="recipient-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="shipping tel" required></div></div><label for="address">完整宅配地址</label><textarea id="address" rows="2" maxlength="200" autocomplete="shipping street-address" required placeholder="請輸入縣市、區域、道路、門牌及樓層"></textarea></div>
+<p class="helpnote" id="pickup-message" hidden>選擇現場付款取貨，領取地點及時間須依公司實際通知為準。</p>
+<h3>消費積分（BV）折抵</h3><p class="page-notice" id="bv-message">目前會員 API 尚未提供可核實的 BV 餘額，暫不啟用折抵。</p><div class="form-grid"><div><label for="bv-input">本次折抵 BV</label><input id="bv-input" type="number" min="0" step="1" value="0" disabled></div><div><label>本次最高可折抵</label><div id="bv-cap" class="form-message">—</div></div></div>
+<label for="memo">訂單備註（選填）</label><textarea id="memo" rows="3" maxlength="300" placeholder="例如：希望收件時段"></textarea>
+<p class="form-message" id="delivery-message" role="status" aria-live="polite">請選擇付款／取貨方式。</p>
+<div class="checkout-actions"><button type="button" class="shop-button secondary" id="back-step1">返回會員資料</button><button type="submit" class="shop-button">確認購買資料</button></div></form></section>
+<section class="checkout-panel" id="step3" hidden><h2>確認訂單資料</h2><div id="review-list" class="review-list"></div><div class="helpnote">目前尚未取得訂單寫入 API，為避免產生沒有訂單編號、無法追蹤的訂單，正式送單功能暫不開放。這裡不會扣款或預扣 BV。</div>
+<div class="checkout-actions"><button type="button" class="shop-button secondary" id="back-step2">返回修改</button><button type="button" id="send-order" class="shop-button" disabled>正式送出訂單（尚未開通）</button></div></section>
+</div><aside class="cart-summary checkout-summary"><h2>購物明細</h2><div id="items-small"></div><div class="summary-line"><span>商品合計</span><strong id="subtotal">—</strong></div><div class="summary-line"><span>最高可折抵 BV</span><span id="max-bv">—</span></div><div class="summary-line"><span>商品 PV 合計</span><span id="sum-pv">—</span></div><div class="summary-line"><span>運費</span><span>已含</span></div><div class="summary-line"><span>本次 BV 折抵</span><span id="used-bv">0</span></div><div class="summary-line summary-total"><span>應付金額</span><span id="grand-total">—</span></div><p class="notice" id="cart-status" role="status">正在核對商品最新售價及庫存……</p><div class="cart-actions"><a class="shop-button secondary" href="cart.html">返回購物車</a><a class="shop-button secondary" href="shop.html">繼續購物</a></div></aside></div></main>
+<footer>© 2026 鼎珍國際｜莘安 SHIN AN 版權所有</footer><button aria-label="返回頁首" class="to-top" title="返回頁首">↑</button><div id="toast" class="toast" role="status" hidden></div>
+<script>
+ 'use strict';
+const PRODUCT_API='https://script.google.com/macros/s/AKfycbzABWe3Gr1IJqWLg9EgEyUku5YPUrBr3PS11pH_pp3R3zttmzzA5LkgjHSsAYRZnrdRDA/exec';
+const MEMBER_API='https://script.google.com/macros/s/AKfycbzPsZjl0QdcUXmhs8vCQfmNTJ27PW18cniQ2n-Td1EgEZV9XhiF-BVDrjZWE0BjFtXtuA/exec';
+const LIFF_ID='2013333162-eWO5cJjA';
+const CART_KEY='shinann.shop.cart.v1';
+const PENDING_KEY='shinann.checkout.line.pending.v1';
+const $=id=>document.getElementById(id);
+const money=n=>'NT$ '+Number(n).toLocaleString('zh-TW',{maximumFractionDigits:2});
+const phoneNorm=s=>String(s||'').replace(/[\s()+-]/g,'').replace(/^886(?=9\d{8}$)/,'0');
+const goodPhone=s=>/^09\d{8}$/.test(phoneNorm(s));
+let goods=[], products=[], order=null, member=null, busy=false, step=1, method='', usage=0;
+const status=(id,msg,error=false)=>{const x=$(id);x.textContent=msg;x.classList.toggle('error',error);x.classList.toggle('success',!error&&id==='member-message'&&!!member);};
+const toast=msg=>{const x=$('toast');x.textContent=msg;x.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>x.hidden=true,3600);};
+function readCart(){try{const a=JSON.parse(localStorage.getItem(CART_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.id==='string'&&typeof x.sku==='string'&&Number.isSafeInteger(x.qty)&&x.qty>0):[];}catch{return [];}}
+async function request(url,opts={},timeout=25000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{...opts,signal:c.signal,credentials:'omit',redirect:'follow',cache:'no-store'});if(!r.ok)throw Error('伺服器回應 HTTP '+r.status);try{return await r.json();}catch{throw Error('API 回傳內容不是 JSON，請確認 GAS 部署及權限。');}}catch(e){if(e.name==='AbortError')throw Error('連線逾時，請稍後重試。');if(e instanceof TypeError)throw Error('無法連線至 API，請檢查網路或 GAS 跨來源存取。');throw e;}finally{clearTimeout(timer);}}
+async function fetchProducts(){const j=await request(PRODUCT_API+'?action=getProducts&_='+Date.now());if(!j||j.success!==true||!Array.isArray(j.data))throw Error(j?.message||'商品 API 資料格式錯誤');return j.data;}
+function itemLimit(v){return Math.max(0,Math.floor(Math.min(Number(v.stock)||0,v.maxPerMember>0?v.maxPerMember:Infinity)));}
+function rebuild(){const a=readCart();if(!a.length)throw Error('購物車目前沒有商品，請先選購。');let total=0,pv=0,bv=0;const lines=[];for(const i of a){const p=products.find(p=>p.id===i.id),v=p?.variants?.find(v=>v.sku===i.sku);if(!p||!v)throw Error('購物車含已下架商品，請返回購物車調整。');if(i.qty>itemLimit(v))throw Error(p.name+'：數量超出目前庫存或限購上限。');const price=Number(v.price),point=Number(v.pv)||0,rate=Number(p.bvRate)||0;if(!Number.isFinite(price)||price<0)throw Error('商品價格無效。');total+=price*i.qty;pv+=point*i.qty;bv+=p.bvAllowed?Math.floor(price*i.qty*rate+1e-8):0;lines.push({id:i.id,sku:i.sku,qty:i.qty,name:p.name,specs:Array.isArray(v.specs)?v.specs.map(s=>[s.name,s.value].filter(Boolean).join('：')).join('／'):'',price,amount:price*i.qty,delivery:Array.isArray(p.delivery)?p.delivery:[]});}return {lines,total,pv,bv};}
+function paint(){const box=$('items-small');box.replaceChildren();for(const i of order.lines){const div=document.createElement('div');div.className='small-row';const left=document.createElement('strong'),right=document.createElement('span');left.textContent=i.name+' × '+i.qty+(i.specs?'\n'+i.specs:'');left.style.whiteSpace='pre-line';right.textContent=money(i.amount);div.append(left,right);box.append(div);}$('subtotal').textContent=money(order.total);$('max-bv').textContent=String(order.bv);$('sum-pv').textContent=String(order.pv);$('bv-cap').textContent=String(order.bv)+' BV';updateTotal();$('cart-status').textContent='已依目前商品資料核對價格、庫存及最高可折抵 BV。';}
+function updateTotal(){if(!order)return;$('used-bv').textContent=String(usage);$('grand-total').textContent=money(order.total-usage);}
+async function load(){try{products=await fetchProducts();order=rebuild();paint();$('member-submit').disabled=false;status('member-message','請輸入姓名及手機號碼，按「登入／註冊」完成 LINE 身分確認。');const saved=getPending();if(saved){$('realName').value=saved.name;$('phone').value=saved.phone;$('consent').checked=true;await bind(saved,true);}}catch(e){status('member-message',e.message,true);$('cart-status').textContent=e.message;$('member-submit').disabled=true;}}
+function stage(n){step=n;for(let i=1;i<=3;i++){$('step'+i).hidden=i!==n;const item=document.querySelector('[data-progress="'+i+'"]');item.classList.toggle('active',i===n);item.classList.toggle('done',i<n);}window.scrollTo({top:0,behavior:'smooth'});}
+function getPending(){try{const s=JSON.parse(sessionStorage.getItem(PENDING_KEY)||'null');return s&&Date.now()-s.time<10*60*1000&&s.name&&s.phone?s:null;}catch{return null;}}
+function clearPending(){sessionStorage.removeItem(PENDING_KEY);}
+async function initLine(){if(!window.liff)throw Error('LINE SDK 載入失敗，請重新整理網頁。');await Promise.race([liff.init({liffId:LIFF_ID,withLoginOnExternalBrowser:false}),new Promise((_,reject)=>setTimeout(()=>reject(Error('LINE 初始化逾時，請確認 LIFF Endpoint URL 已設定為結帳頁。')),16000))]);}
+async function memberApi(action,detail){if(!liff.isLoggedIn())throw Error('LINE 尚未登入。');const idToken=liff.getIDToken();if(!idToken)throw Error('無法取得 LINE 身分憑證，請檢查 openid 授權。');const j=await request(MEMBER_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,idToken,accessToken:liff.getAccessToken(),...detail})},30000);if(j?.success!==true)throw Error(j?.message||'會員 API 處理失敗');return j;}
+function showMember(m){member=m;clearPending();$('member-form').hidden=true;$('member-card').hidden=false;$('member-name').textContent=m.realName||m.lineDisplayName||'會員';$('member-phone').textContent='會員手機：'+(m.phone||'未提供');$('member-status').textContent=m.phoneVerified?'手機驗證完成':'手機尚未驗證';const img=$('member-avatar');img.hidden=true;if(typeof m.linePictureUrl==='string'&&/^https:\/\//.test(m.linePictureUrl)){img.src=m.linePictureUrl;img.hidden=false;}$('recipient').value=m.realName||'';$('recipient-phone').value=m.phone||'';status('member-message','LINE 會員身分已確認。');setupBV(m);stage(2);}
+function setupBV(m){const bal=Number(m.availableBV);const hasBalance=m.availableBV!==undefined&&m.availableBV!==null&&Number.isSafeInteger(bal)&&bal>=0;const max=hasBalance?Math.min(bal,order.bv):0;const x=$('bv-input');x.disabled=!hasBalance||max===0;x.max=String(max);x.value='0';usage=0;$('bv-message').textContent=hasBalance?'會員可用 '+bal+' BV；本次上限 '+max+' BV。實際折抵仍須由訂單後端核算。':'會員 API 尚未提供可核實的 BV 餘額，本次不使用 BV 折抵。';updateTotal();}
+async function bind(intent,resume=false){if(busy)return;busy=true;$('member-submit').disabled=true;try{if(!order)throw Error('商品資訊尚未完成核對。');if(!resume)sessionStorage.setItem(PENDING_KEY,JSON.stringify(intent));status('member-message','正在確認 LINE 會員身分……');await initLine();if(!liff.isLoggedIn()){status('member-message','正在開啟 LINE 身分授權……');liff.login({redirectUri:location.origin+'/checkout.html'});return;}
+const found=await memberApi('lineLogin',{});if(found.bound){if(!found.member)throw Error('會員 API 未回傳已綁定會員資料。');if(String(found.member.realName||'').trim()!==intent.name||phoneNorm(found.member.phone)!==phoneNorm(intent.phone))throw Error('輸入的姓名或手機與已綁定會員資料不一致。請確認後重新送出。');showMember(found.member);return;}
+status('member-message','正在建立會員資料並綁定 LINE……');const created=await memberApi('bindLine',{realName:intent.name,phone:phoneNorm(intent.phone),consent:true,privacyVersion:'1.0',termsVersion:'1.0'});if(!created.member)throw Error('會員 API 未回傳新增會員資料，無法確認綁定完成。');showMember(created.member);
+}catch(e){clearPending();status('member-message',e.message||'會員處理失敗',true);}finally{busy=false;$('member-submit').disabled=!order;}}
+$('member-form').addEventListener('submit',e=>{e.preventDefault();const name=$('realName').value.trim(),phone=$('phone').value.trim();if(name.length<2){status('member-message','請輸入至少兩個字的真實姓名。',true);$('realName').focus();return;}if(!goodPhone(phone)){status('member-message','請輸入有效的臺灣手機號碼（09 開頭共 10 碼）。',true);$('phone').focus();return;}if(!$('consent').checked){status('member-message','請先勾選會員資料使用及 LINE 綁定同意。',true);$('consent').focus();return;}bind({name,phone:phoneNorm(phone),time:Date.now()},false);});
+function deliveryChanged(){method=document.querySelector('input[name="method"]:checked')?.value||'';$('delivery-fields').hidden=method!=='cod';$('pickup-message').hidden=method!=='pickup';for(const id of ['recipient','recipient-phone','address'])$(id).required=method==='cod';}
+document.querySelectorAll('input[name="method"]').forEach(x=>x.addEventListener('change',deliveryChanged));
+$('same-recipient').onchange=()=>{if($('same-recipient').checked&&member){$('recipient').value=member.realName||'';$('recipient-phone').value=member.phone||'';}};
+$('bv-input').oninput=()=>{const max=Number($('bv-input').max)||0;usage=Math.max(0,Math.min(max,Math.floor(Number($('bv-input').value)||0)));updateTotal();};
+$('back-step1').onclick=()=>stage(1);
+$('delivery-form').onsubmit=async e=>{e.preventDefault();if(!member){stage(1);return;}if(!method){status('delivery-message','請選擇「貨到付款」或「現場購買」。',true);return;}if(method==='cod'){if(!$('recipient').value.trim()||!goodPhone($('recipient-phone').value)||!$('address').value.trim()){status('delivery-message','請填寫正確收件人姓名、手機號碼及完整宅配地址。',true);return;}}try{products=await fetchProducts();order=rebuild();paint();const cap=Number($('bv-input').max)||0;if(usage>Math.min(cap,order.bv))usage=0;updateTotal();}catch(err){status('delivery-message','購物車商品內容需要重新核對：'+err.message,true);return;}status('delivery-message','購買資料已整理完成。');review();stage(3);};
+function review(){const box=$('review-list');box.replaceChildren();const entries=[['訂購人',member.realName||''],['會員手機',member.phone||''],['購買方式',method==='cod'?'貨到付款（宅配）':'現場購買／付款取貨']];if(method==='cod'){entries.push(['收件人',$('recipient').value.trim()],['收件手機',phoneNorm($('recipient-phone').value)],['宅配地址',$('address').value.trim()]);}if($('memo').value.trim())entries.push(['訂單備註',$('memo').value.trim()]);entries.push(['商品金額',money(order.total)],['BV 折抵',String(usage)+' BV'],['應付金額',money(order.total-usage)]);for(const [label,value]of entries){const row=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');row.className='review-line';a.textContent=label;b.textContent=value;row.append(a,b);box.append(row);}}
+$('back-step2').onclick=()=>stage(2);
+const hamburger=document.getElementById('hamburger'),menu=document.getElementById('menu-titles'),navToggleButtons=document.querySelectorAll('.submenu-toggle');
+function closeNav(){menu.classList.remove('active');hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label','開啟導覽選單');navToggleButtons.forEach(b=>{b.closest('.menu-item').classList.remove('open');b.setAttribute('aria-expanded','false');});}
+hamburger.addEventListener('click',()=>{const open=menu.classList.toggle('active');hamburger.setAttribute('aria-expanded',String(open));hamburger.setAttribute('aria-label',open?'關閉導覽選單':'開啟導覽選單');});
+navToggleButtons.forEach(b=>b.addEventListener('click',()=>{const i=b.closest('.menu-item'),next=!i.classList.contains('open');navToggleButtons.forEach(x=>{x.closest('.menu-item').classList.remove('open');x.setAttribute('aria-expanded','false');});i.classList.toggle('open',next);b.setAttribute('aria-expanded',String(next));}));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav();});window.addEventListener('resize',()=>{if(innerWidth>992)closeNav();});
+const topButton=document.querySelector('.to-top');window.addEventListener('scroll',()=>topButton.classList.toggle('visible',scrollY>450),{passive:true});topButton.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('storage',e=>{if(e.key===CART_KEY)location.reload();});
+deliveryChanged();load();
+
+</script></body></html>
