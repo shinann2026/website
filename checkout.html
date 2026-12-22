@@ -1,854 +1,2299 @@
-
-<!doctype html>
-<html lang="zh-Hant-TW">
+<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>結帳｜鼎珍國際｜莘安 SHIN AN</title>
-<link rel="icon" href="images/logo.png">
-<script defer src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-<style>
-:root{
-  --g:#0B5139;--dark:#073B2D;--gold:#C6A047;
-  --cream:#FBF8EF;--line:#E7DCC2;--muted:#65756A
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--cream);color:var(--dark);
-  font:16px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif
-}
-a{color:var(--g)}
-main{max-width:1180px;padding:24px 16px 65px;margin:auto}
-h1{text-align:center;font-size:36px;margin:8px 0 2px}
-h1:after{
-  content:"";display:block;background:var(--gold);
-  height:2px;width:80px;margin:14px auto 20px
-}
-h2{font-size:21px;margin:0 0 14px}
-h3{font-size:17px;margin:18px 0 6px}
-.layout{
-  display:grid;grid-template-columns:minmax(0,1fr) 330px;
-  gap:20px;align-items:start
-}
-.panel{
-  padding:22px;background:#fff;border:1px solid var(--line);
-  border-radius:15px;margin-bottom:18px;
-  box-shadow:0 12px 25px #143f2810
-}
-.items{display:grid;gap:14px}
-.item{
-  display:grid;grid-template-columns:78px 1fr auto;
-  gap:14px;border-bottom:1px solid var(--line);padding:0 0 14px
-}
-.item:last-child{border-bottom:0;padding-bottom:0}
-.item img{
-  width:78px;height:78px;object-fit:contain;
-  background:#fbf8ef;border-radius:8px
-}
-.name{font-weight:800}
-.sub{font-size:13px;color:var(--muted)}
-.price{font-size:17px;font-weight:800;color:var(--g)}
-.controls{
-  display:flex;align-items:center;gap:6px;
-  justify-content:flex-end
-}
-.controls button{
-  min-width:30px;height:32px;border:1px solid #d4c6a3;
-  border-radius:7px;background:#fff;color:var(--g);cursor:pointer
-}
-.controls input{
-  width:53px;height:32px;text-align:center;
-  border:1px solid #d4c6a3;border-radius:7px
-}
-.remove{
-  font-size:12px;border:0;background:none;
-  color:#9a4634;text-decoration:underline;cursor:pointer
-}
-.field{display:grid;gap:5px;margin:13px 0}
-.field label{font-weight:700}
-.field input,.field textarea,.field select{
-  width:100%;min-width:0;padding:11px;
-  border:1px solid #c7b581;border-radius:9px;
-  background:#fff;color:var(--dark);font:inherit;font-size:16px
-}
-.twocol{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.choice{display:flex;gap:10px;flex-wrap:wrap}
-.choice label{
-  display:flex;align-items:center;gap:6px;padding:10px 13px;
-  border:1px solid #d9c797;border-radius:10px;cursor:pointer
-}
-.choice input{accent-color:var(--g)}
-.summary{position:sticky;top:18px}
-.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0}
-.total{
-  border-top:1px solid var(--line);margin-top:10px;padding-top:13px;
-  color:var(--g);font-size:22px;font-weight:800
-}
-button.primary,.secondary{
-  padding:12px 18px;border-radius:9px;
-  font-family:inherit;font-size:16px;font-weight:700;cursor:pointer
-}
-button.primary{
-  background:var(--g);border:1px solid var(--g);color:#f6e5b4;
-  width:100%;font-size:17px;font-weight:800
-}
-button.primary:disabled{opacity:.5;cursor:wait}
-.secondary{
-  border:1px solid var(--gold);background:#fff;
-  color:var(--g);text-decoration:none
-}
-.note{color:var(--muted);font-size:13px;margin:9px 0}
-.status{
-  white-space:pre-wrap;background:#f5f0e1;
-  border:1px solid #dfcd9f;border-radius:9px;
-  padding:10px 13px;margin:12px 0;color:#475c4b
-}
-.status.error{
-  background:#fff1ed;border-color:#e1aea2;color:#913c2d
-}
-.check{
-  display:flex;align-items:flex-start;gap:9px;
-  font-size:14px;margin:12px 0
-}
-.check input{margin-top:7px}
-.success{
-  background:#edf5ed;border:1px solid #bdd4be;
-  padding:18px;border-radius:12px
-}
-.success h2{margin:0 0 8px}
-.success a{display:inline-block;margin-top:12px;font-weight:800}
-footer{
-  text-align:center;padding:25px;background:#f8f2e5;
-  border-top:2px solid var(--gold)
-}
-[hidden]{display:none!important}
-#header-top{
-  height:72px;position:sticky;top:0;z-index:3000;
-  display:flex;justify-content:center;align-items:center;
-  background:linear-gradient(180deg,#FFFCF5,#F4EBD8);
-  border-bottom:1px solid #D9BE79;box-shadow:0 2px 10px #174a3221
-}
-#header-top .site-brand{
-  display:flex;align-items:baseline;gap:8px;white-space:nowrap;
-  color:var(--dark);letter-spacing:.03em;text-decoration:none
-}
-.brand-parent{font-size:18px;font-weight:500}
-.brand-main{font-size:25px;font-weight:800;letter-spacing:.1em}
-.brand-english{
-  font:600 16px/1.3 Georgia,serif;letter-spacing:.15em
-}
-#hamburger{
-  position:absolute;left:18px;top:50%;transform:translateY(-50%);
-  border:0;background:transparent;color:var(--g);
-  font-size:29px;line-height:1;cursor:pointer;padding:8px;display:none
-}
-#menu-titles{
-  position:sticky;top:72px;z-index:2900;
-  background:linear-gradient(90deg,#0B5B3D,#06482F 65%,#115A3D);
-  border-bottom:2px solid #D3AB4A;padding:0
-}
-.menu-inner{
-  max-width:1330px;margin:auto;display:flex;
-  justify-content:center;align-items:center;gap:7px;padding:0 14px
-}
-.menu-item{
-  position:relative;display:flex;align-items:center;white-space:nowrap
-}
-.menu-title{
-  display:block;color:#F1D47A;font-size:16px;font-weight:600;
-  padding:12px 14px;text-decoration:none
-}
-.menu-title:hover{background:#d5b2532a;color:#FFF3C9}
-.submenu-list{
-  list-style:none;position:absolute;top:100%;left:0;
-  margin:0;padding:6px 0;min-width:200px;background:#0C5137;
-  box-shadow:0 16px 28px #092d1e35;
-  border:1px solid #bd9a4c6b;border-top:0;
-  border-radius:0 0 10px 10px;opacity:0;visibility:hidden;
-  transform:translateY(10px);transition:.23s ease;z-index:3100
-}
-.menu-item:hover>.submenu-list,
-.menu-item:focus-within>.submenu-list{
-  opacity:1;visibility:visible;transform:translateY(0)
-}
-.submenu-list a{
-  display:block;color:#F1D47A;padding:10px 16px;
-  font-size:15px;text-decoration:none
-}
-.submenu-list a:hover{background:#c6a04725;color:#FFF8DB}
-.submenu-toggle{display:none}
-@media(max-width:992px){
-  #header-top{height:64px}
-  #hamburger{display:block}
-  #menu-titles{top:64px}
-  .menu-inner{
-    display:none;flex-direction:column;align-items:stretch;gap:0;
-    padding:0;max-height:calc(100vh - 66px);overflow-y:auto
-  }
-  #menu-titles.active .menu-inner{display:flex}
-  .menu-item{
-    display:flex;flex-wrap:wrap;width:100%;
-    border-top:1px solid #ffffff20
-  }
-  .menu-title{flex:1;padding:12px 22px}
-  .submenu-toggle{
-    display:flex;align-items:center;justify-content:center;
-    width:54px;min-width:54px;background:transparent;border:0;
-    border-left:1px solid #ffffff24;color:#F1D47A;
-    font-size:20px;cursor:pointer
-  }
-  .submenu-list{
-    position:static;order:3;width:100%;min-width:unset;padding:0;
-    border:0;border-radius:0;box-shadow:none;opacity:1;
-    visibility:visible;transform:none;display:none;background:#073b2d
-  }
-  .menu-item.open>.submenu-list{display:block}
-  .submenu-list li a{padding:11px 34px}
-}
-@media(max-width:800px){
-  .layout{grid-template-columns:1fr}
-  .summary{position:static}
-  .twocol{grid-template-columns:1fr}
-  .item{grid-template-columns:62px 1fr;gap:9px}
-  .item img{width:62px;height:62px}
-  .item .right{grid-column:2;text-align:left}
-  .controls{justify-content:flex-start}
-}
-@media(max-width:720px){
-  .site-brand{gap:4px!important}
-  .brand-parent{font-size:13px}
-  .brand-main{font-size:19px}
-  .brand-english{font-size:11px;letter-spacing:.06em}
-  #hamburger{left:5px;font-size:25px;padding:9px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B5139">
+  <meta name="referrer" content="no-referrer">
+
+  <title>結帳｜鼎珍國際｜莘安 SHIN AN</title>
+
+  <link rel="icon"
+        href="images/logo.png"
+        type="image/png">
+
+  <style>
+    :root{
+      --green:#0B5139;
+      --deep:#073B2D;
+      --gold:#C6A047;
+      --cream:#FBF8EF;
+      --paper:#FFFFFF;
+      --ink:#19382C;
+      --muted:#65756A;
+      --line:#E7DCC2;
+      --shadow:0 8px 24px rgba(20,72,52,.08);
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    [hidden]{
+      display:none!important;
+    }
+
+    body{
+      margin:0;
+      background:var(--cream);
+      color:var(--ink);
+      font-family:"Noto Sans TC","PingFang TC",
+        "Microsoft JhengHei",sans-serif;
+      line-height:1.75;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button,input{
+      font:inherit;
+    }
+
+    button{
+      cursor:pointer;
+    }
+
+    button:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    header{
+      height:72px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:linear-gradient(
+        180deg,#FFFCF5,#F4EBD8
+      );
+      border-bottom:1px solid var(--line);
+    }
+
+    .brand{
+      display:flex;
+      align-items:baseline;
+      gap:8px;
+      color:var(--deep);
+    }
+
+    .brand-parent{
+      font-size:18px;
+    }
+
+    .brand-main{
+      font-size:25px;
+      letter-spacing:.1em;
+    }
+
+    .brand-en{
+      font:600 16px Georgia,serif;
+      letter-spacing:.15em;
+    }
+
+    #hamburger{
+      display:none;
+      position:absolute;
+      left:12px;
+      background:none;
+      border:0;
+      color:var(--green);
+      font-size:27px;
+    }
+
+    nav{
+      background:linear-gradient(
+        90deg,#0B5B3D,#06482F,#115A3D
+      );
+      border-bottom:2px solid #D3AB4A;
+      position:sticky;
+      top:72px;
+      z-index:90;
+    }
+
+    .menu{
+      max-width:1330px;
+      margin:auto;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .menu a{
+      padding:12px 17px;
+      color:#F1D47A;
+      font-weight:600;
+    }
+
+    .menu a:hover,
+    .menu a.active{
+      background:#d5b2532a;
+      color:#FFF3C9;
+    }
+
+    main{
+      max-width:1150px;
+      margin:auto;
+      padding:26px 22px 70px;
+      min-height:70vh;
+    }
+
+    .heading{
+      text-align:center;
+      margin-bottom:26px;
+    }
+
+    .kicker{
+      color:#9c7b31;
+      letter-spacing:.2em;
+      font-size:13px;
+      font-weight:800;
+    }
+
+    h1{
+      font-size:clamp(29px,4vw,42px);
+      margin:5px 0;
+      color:var(--deep);
+      letter-spacing:.1em;
+    }
+
+    .rule{
+      width:88px;
+      height:3px;
+      margin:12px auto;
+      background:linear-gradient(
+        90deg,transparent,var(--gold),transparent
+      );
+    }
+
+    .toolbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .toolbar a{
+      color:var(--green);
+      font-weight:600;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 340px;
+      gap:22px;
+      align-items:start;
+    }
+
+    .layout>div{
+      min-width:0;
+    }
+
+    .panel{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:22px;
+      margin-bottom:18px;
+      box-shadow:var(--shadow);
+    }
+
+    h2{
+      margin:0 0 15px;
+      color:var(--deep);
+      font-size:21px;
+    }
+
+    h3{
+      margin:0 0 7px;
+      font-size:17px;
+      line-height:1.5;
+      overflow-wrap:anywhere;
+    }
+
+    .hint{
+      font-size:14px;
+      color:var(--muted);
+      margin:8px 0 14px;
+    }
+
+    .cart-item{
+      display:grid;
+      grid-template-columns:90px minmax(0,1fr) 135px;
+      gap:15px;
+      align-items:center;
+      padding:17px 0;
+      border-bottom:1px solid #eee5d1;
+    }
+
+    .cart-item:last-child{
+      border-bottom:0;
+    }
+
+    .product-image{
+      width:90px;
+      height:90px;
+      object-fit:contain;
+      border-radius:10px;
+      background:#f9f6ed;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .price{
+      font-size:19px;
+      color:var(--green);
+      font-weight:800;
+      margin-top:5px;
+    }
+
+    .controls{
+      display:grid;
+      gap:8px;
+      justify-items:end;
+    }
+
+    .qty{
+      display:flex;
+      gap:4px;
+      align-items:center;
+    }
+
+    .qty button{
+      width:36px;
+      height:38px;
+      border:1px solid #d6c9a7;
+      background:#faf7ef;
+      border-radius:7px;
+      color:var(--green);
+      font-weight:800;
+    }
+
+    .qty input{
+      width:54px;
+      height:38px;
+      text-align:center;
+      border:1px solid #d6c9a7;
+      border-radius:7px;
+      appearance:textfield;
+      font-size:16px;
+    }
+
+    .qty input::-webkit-inner-spin-button,
+    .qty input::-webkit-outer-spin-button{
+      appearance:none;
+      margin:0;
+    }
+
+    .remove{
+      background:none;
+      border:0;
+      color:#994834;
+      font-size:13px;
+      text-decoration:underline;
+    }
+
+    .pair{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+
+    .field{
+      display:block;
+      font-size:15px;
+      font-weight:600;
+      color:var(--deep);
+    }
+
+    .field input{
+      display:block;
+      width:100%;
+      min-width:0;
+      border:1px solid #d8ccb1;
+      border-radius:9px;
+      background:#fffdf9;
+      font-size:16px;
+      padding:10px 12px;
+      margin:5px 0 14px;
+      color:var(--ink);
+      font-weight:400;
+    }
+
+    input:focus{
+      outline:2px solid var(--gold);
+      outline-offset:2px;
+    }
+
+    input[type=checkbox],
+    input[type=radio]{
+      width:19px;
+      height:19px;
+      flex:none;
+      accent-color:var(--green);
+    }
+
+    .consent{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      font-size:14px;
+      cursor:pointer;
+      margin-top:8px;
+    }
+
+    .method{
+      display:flex;
+      align-items:center;
+      gap:11px;
+      padding:17px 14px;
+      border:1px solid #d8ccb1;
+      border-radius:12px;
+      cursor:pointer;
+      color:var(--deep);
+      font-weight:700;
+    }
+
+    .method:has(:checked){
+      background:#f0f7f2;
+      border-color:var(--green);
+      box-shadow:0 0 0 1px var(--green);
+    }
+
+    .method:has(:disabled){
+      opacity:.4;
+      cursor:not-allowed;
+    }
+
+    small{
+      display:block;
+      color:var(--muted);
+      font-weight:400;
+      font-size:13px;
+    }
+
+    .signature-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:20px;
+    }
+
+    #pad{
+      display:block;
+      width:100%;
+      aspect-ratio:8/3;
+      touch-action:none;
+      background:white;
+      border:1px dashed #ac915a;
+      border-radius:10px;
+      cursor:crosshair;
+      margin:12px 0;
+    }
+
+    #received{
+      white-space:pre-line;
+      background:#f7f5ec;
+      padding:14px;
+      border-radius:9px;
+      overflow-wrap:anywhere;
+    }
+
+    .summary{
+      position:sticky;
+      top:145px;
+      border-top:4px solid var(--gold);
+    }
+
+    .summary-line{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      margin:12px 0;
+    }
+
+    .total{
+      border-top:1px solid var(--line);
+      padding-top:14px;
+      margin-top:18px;
+      color:var(--green);
+      font-size:20px;
+      font-weight:800;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--green);
+      color:#faeac0;
+      background:var(--green);
+      border-radius:10px;
+      padding:11px 18px;
+      font-weight:700;
+    }
+
+    .secondary{
+      background:white;
+      color:var(--green);
+      border-color:#d7c28b;
+    }
+
+    #submit{
+      width:100%;
+      font-size:18px;
+      min-height:53px;
+      margin-top:12px;
+    }
+
+    #message{
+      margin-top:12px;
+      white-space:pre-line;
+      font-size:14px;
+    }
+
+    .error{
+      color:#a33c27;
+    }
+
+    #done{
+      max-width:620px;
+      margin:35px auto;
+      text-align:center;
+    }
+
+    #receipt{
+      white-space:pre-line;
+      font-size:17px;
+      overflow-wrap:anywhere;
+    }
+
+    .success-icon{
+      width:65px;
+      height:65px;
+      border-radius:50%;
+      margin:10px auto 16px;
+      background:#e7f4e9;
+      color:var(--green);
+      font-size:38px;
+    }
+
+    #empty{
+      text-align:center;
+      padding:40px 15px;
+    }
+
+    footer{
+      text-align:center;
+      background:#f8f2e5;
+      border-top:2px solid #d3ab4a;
+      padding:26px 15px;
+      color:var(--deep);
+      font-size:14px;
+    }
+
+    @media(max-width:950px){
+      .layout{
+        grid-template-columns:minmax(0,1fr);
+      }
+
+      .summary{
+        position:static;
+      }
+
+      #hamburger{
+        display:block;
+      }
+
+      .menu{
+        display:none;
+        flex-direction:column;
+      }
+
+      nav.open .menu{
+        display:flex;
+      }
+
+      .menu a{
+        padding:12px 22px;
+        border-bottom:1px solid #ffffff20;
+      }
+    }
+
+    @media(max-width:600px){
+      header{
+        height:64px;
+      }
+
+      nav{
+        top:64px;
+      }
+
+      .brand{
+        gap:4px;
+      }
+
+      .brand-parent{
+        font-size:13px;
+      }
+
+      .brand-main{
+        font-size:20px;
+      }
+
+      .brand-en{
+        font-size:11px;
+      }
+
+      main{
+        padding:20px 13px 45px;
+      }
+
+      .panel{
+        padding:16px;
+      }
+
+      .cart-item{
+        grid-template-columns:70px minmax(0,1fr);
+        gap:12px;
+      }
+
+      .product-image{
+        width:70px;
+        height:70px;
+      }
+
+      .controls{
+        grid-column:1/-1;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+      }
+
+      #identity .pair,
+      #shipping .pair{
+        display:block;
+      }
+
+      .pair{
+        gap:10px;
+      }
+
+      .method{
+        font-size:15px;
+        gap:6px;
+        padding:12px 7px;
+      }
+
+      h2{
+        font-size:19px;
+      }
+
+      .toolbar .btn{
+        padding:8px 12px;
+        font-size:14px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header id="header-top">
-  <button aria-controls="menu-inner" aria-expanded="false"
-          aria-label="開啟導覽選單" id="hamburger">☰</button>
-  <a aria-label="鼎珍國際｜莘安 SHIN AN 首頁"
-     class="site-brand" href="index.html">
+
+<header>
+  <button id="hamburger"
+          type="button"
+          aria-label="開啟選單">☰</button>
+
+  <a href="index.html" class="brand">
     <span class="brand-parent">鼎珍國際｜</span>
     <strong class="brand-main">莘安</strong>
-    <span class="brand-english">SHIN AN</span>
+    <span class="brand-en">SHIN AN</span>
   </a>
 </header>
-<nav aria-label="主選單" id="menu-titles">
-<div class="menu-inner" id="menu-inner">
-  <div class="menu-item">
-    <a class="menu-title" href="about.html">關於公司</a>
-    <button aria-expanded="false" aria-label="展開關於公司選單"
-            class="submenu-toggle">⌄</button>
-    <ul class="submenu-list">
-      <li><a href="about.html#philosophy">▶企業理念</a></li>
-      <li><a href="about.html#vision">▶品牌願景</a></li>
-      <li><a href="about.html#social">▶社會回饋</a></li>
-    </ul>
+
+<nav id="nav">
+  <div class="menu">
+    <a href="about.html">關於公司</a>
+    <a href="product.html">產品介紹</a>
+    <a href="research.html">技術研究</a>
+    <a href="news.html">最新公告</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="payment.html">合作金流</a>
+    <a href="return.html">退換貨政策</a>
+    <a href="shop.html" class="active">購物商城</a>
   </div>
-  <div class="menu-item">
-    <a class="menu-title" href="product.html">產品介紹</a>
-    <button aria-expanded="false" aria-label="展開產品介紹選單"
-            class="submenu-toggle">⌄</button>
-    <ul class="submenu-list">
-      <li><a href="product.html#features">▶產品特色</a></li>
-      <li><a href="product.html#details">▶詳細說明</a></li>
-      <li><a href="product.html#target">▶適用對象</a></li>
-      <li><a href="product.html#faq">▶常見問題</a></li>
-    </ul>
-  </div>
-  <div class="menu-item">
-    <a class="menu-title" href="research.html">技術研究</a>
-    <button aria-expanded="false" aria-label="展開技術研究選單"
-            class="submenu-toggle">⌄</button>
-    <ul class="submenu-list">
-      <li><a href="research.html#literature">▶學術文獻</a></li>
-      <li><a href="research.html#process">▶專業製程</a></li>
-      <li><a href="research.html#patents">▶發明專利</a></li>
-      <li><a href="research.html#quality">▶品質檢測</a></li>
-    </ul>
-  </div>
-  <div class="menu-item"><a class="menu-title" href="news.html">最新公告</a></div>
-  <div class="menu-item"><a class="menu-title" href="contact.html">聯絡我們</a></div>
-  <div class="menu-item"><a class="menu-title" href="payment.html">合作金流</a></div>
-  <div class="menu-item"><a class="menu-title" href="return.html">退換貨政策</a></div>
-  <div class="menu-item"><a class="menu-title" href="shop.html">購物商城</a></div>
-</div>
 </nav>
 
 <main>
-<h1>確認結帳</h1>
-<div class="layout">
-<div>
-<section class="panel">
-  <h2>購買商品 <a class="sub" href="shop.html">繼續購物</a></h2>
-  <div id="items" class="items"></div>
-  <p id="catalogStatus" class="note"></p>
-</section>
 
-<form id="checkoutForm">
-<section class="panel">
-  <h2>配送與付款</h2>
-  <h3>配送方式</h3>
-  <div class="choice">
-    <label><input type="radio" name="delivery"
-                  value="宅配出貨" checked>宅配出貨</label>
-    <label><input type="radio" name="delivery"
-                  value="現場提貨">現場提貨</label>
+  <div class="heading">
+    <div class="kicker">SHIN AN · CHECKOUT</div>
+    <h1>結帳</h1>
+    <div class="rule"></div>
   </div>
 
-  <div class="twocol">
-    <div class="field">
-      <label for="recipient">收件人／取貨人姓名</label>
-      <input id="recipient" autocomplete="name" maxlength="40" required>
+  <section id="done"
+           class="panel"
+           tabindex="-1"
+           hidden>
+
+    <div class="success-icon">✓</div>
+
+    <h2>訂單已成立</h2>
+
+    <p id="receipt"></p>
+
+    <p id="line-result" class="hint"></p>
+
+    <a id="chat" class="btn">
+      開啟官方 LINE
+    </a>
+
+  </section>
+
+  <div id="work">
+
+    <div class="toolbar">
+
+      <a href="cart.html">← 回購物車</a>
+
+      <button id="reload"
+              type="button"
+              class="btn secondary">
+        重新核對商品
+      </button>
+
     </div>
-    <div class="field">
-      <label for="mobile">聯絡手機</label>
-      <input id="mobile" type="tel" inputmode="numeric"
-             autocomplete="tel-national" placeholder="09xxxxxxxx" required>
+
+    <p id="cart-status"
+       class="hint"
+       role="status"></p>
+
+    <div class="layout">
+
+      <div>
+
+        <section class="panel">
+
+          <h2>購買商品</h2>
+
+          <div id="cart-list"></div>
+
+          <div id="empty" hidden>
+
+            <p>購物車目前沒有商品。</p>
+
+            <a class="btn" href="shop.html">
+              前往商城
+            </a>
+
+          </div>
+
+        </section>
+
+        <section id="identity" class="panel">
+
+          <h2>訂購人資料</h2>
+
+          <p id="member-hint" class="hint">
+            首次購物請填寫真實姓名及手機號碼。
+            已完成 LINE 綁定的會員可直接結帳。
+          </p>
+
+          <div class="pair">
+
+            <label class="field">
+              真實姓名
+              <input id="name"
+                     autocomplete="name"
+                     maxlength="50"
+                     placeholder="請輸入真實姓名">
+            </label>
+
+            <label class="field">
+              手機號碼
+              <input id="phone"
+                     type="tel"
+                     autocomplete="tel"
+                     maxlength="18"
+                     placeholder="請輸入手機號碼">
+            </label>
+
+          </div>
+
+          <label class="consent">
+
+            <input id="agree" type="checkbox">
+
+            <span>
+              首次綁定時，我同意鼎珍國際股份有限公司
+              使用姓名、手機號碼及 LINE 授權資料，
+              辦理會員資料建立、訂單處理及相關通知，
+              並同意個資告知及購物條款。
+              <small id="versions"></small>
+            </span>
+
+          </label>
+
+        </section>
+
+        <section id="payment" class="panel">
+
+          <h2>付款方式</h2>
+
+          <div class="pair">
+
+            <label class="method">
+
+              <input type="radio"
+                     name="pay"
+                     value="現金付款"
+                     id="cash">
+
+              <span>
+                現金付款
+                <small>現場取貨</small>
+              </span>
+
+            </label>
+
+            <label class="method">
+
+              <input type="radio"
+                     name="pay"
+                     value="貨到付款"
+                     id="cod">
+
+              <span>
+                貨到付款
+                <small>宅配出貨</small>
+              </span>
+
+            </label>
+
+          </div>
+
+          <p id="availability" class="hint"></p>
+
+          <div id="shipping" hidden>
+
+            <h2>收件人資料</h2>
+
+            <div class="pair">
+
+              <label class="field">
+                收件人姓名
+                <input id="recipient"
+                       autocomplete="shipping name"
+                       maxlength="50"
+                       placeholder="收件人姓名">
+              </label>
+
+              <label class="field">
+                收件人電話
+                <input id="tel"
+                       type="tel"
+                       autocomplete="shipping tel"
+                       maxlength="18"
+                       placeholder="收件人電話">
+              </label>
+
+            </div>
+
+            <label class="field">
+              收件地址
+              <input id="address"
+                     autocomplete="shipping street-address"
+                     maxlength="200"
+                     placeholder="請填寫完整收件地址">
+            </label>
+
+          </div>
+
+          <div id="pickup" hidden>
+
+            <div class="signature-title">
+
+              <strong>現場取貨電子簽名</strong>
+
+              <button type="button"
+                      class="btn secondary"
+                      id="clear">
+                清除重簽
+              </button>
+
+            </div>
+
+            <p class="hint">
+              請確認已領取下列商品，並於下方親筆簽名。
+            </p>
+
+            <div id="received"></div>
+
+            <canvas id="pad"
+                    width="960"
+                    height="360"
+                    aria-label="提貨人電子簽名">
+            </canvas>
+
+            <small>
+              簽名即表示確認產品已領。
+              系統將自動加上莘安｜鼎珍國際、
+              產品名稱、日期及時間浮水印。
+            </small>
+
+          </div>
+
+        </section>
+
+      </div>
+
+      <aside class="panel summary">
+
+        <h2>訂單明細</h2>
+
+        <div class="summary-line">
+          <span>商品數量</span>
+          <strong id="pieces">—</strong>
+        </div>
+
+        <div class="summary-line">
+          <span>商品PV</span>
+          <strong id="pv-total">—</strong>
+        </div>
+
+        <div class="summary-line">
+          <span>運費</span>
+          <span>已含運費</span>
+        </div>
+
+        <div class="summary-line total">
+          <span>應付金額</span>
+          <span id="total">—</span>
+        </div>
+
+        <p class="hint" id="summary">
+          請選擇付款方式
+        </p>
+
+        <button id="submit"
+                type="button"
+                class="btn"
+                disabled>
+          確認結帳
+        </button>
+
+        <div id="message"
+             role="status"
+             aria-live="polite"
+             tabindex="-1">
+        </div>
+
+      </aside>
+
     </div>
+
   </div>
 
-  <div id="addressBox" class="field">
-    <label for="address">配送地址</label>
-    <textarea id="address" rows="2" maxlength="200"
-      placeholder="縣市、區、街道、門牌、樓層" required></textarea>
-  </div>
-
-  <div class="field">
-    <label for="payment">付款方式</label>
-    <select id="payment" required>
-      <option value="">請選擇</option>
-      <option value="信用卡">信用卡</option>
-      <option value="行動支付">行動支付</option>
-      <option value="無卡分期">無卡分期</option>
-      <option value="現場現金付款">現場現金付款</option>
-    </select>
-  </div>
-
-  <p class="note">
-    訂單送出後會記錄為「待付款」，不會立即扣款。
-    線上付款須待金流正式串接後才可完成付款。
-  </p>
-
-  <div class="field">
-    <label for="memo">訂單備註（選填）</label>
-    <textarea id="memo" rows="2" maxlength="300"></textarea>
-  </div>
-</section>
-
-<section class="panel" id="memberBox" hidden>
-  <h2>確認會員資料</h2>
-  <p class="note">
-    確認結帳時才會查詢會員。若尚未綁定 LINE，
-    請填寫以下資料；已綁定會員不需要重複輸入。
-  </p>
-  <div class="twocol">
-    <div class="field">
-      <label for="realName">真實姓名</label>
-      <input id="realName" maxlength="40" autocomplete="name">
-    </div>
-    <div class="field">
-      <label for="memberPhone">會員手機</label>
-      <input id="memberPhone" type="tel" inputmode="numeric"
-             maxlength="10" autocomplete="tel-national">
-    </div>
-  </div>
-  <label class="check">
-    <input id="consent" type="checkbox">
-    <span>
-      我同意莘安為會員身分確認、購物訂單處理及 LINE 訂單通知，
-      蒐集、處理及利用本次提供的姓名、手機號碼與 LINE 帳號識別資料。
-    </span>
-  </label>
-</section>
-
-<section class="panel">
-  <h2>確認送出</h2>
-  <p class="note">
-    按下「確認結帳」後，系統才會進行 LINE 會員判定；
-    訂單成功寫入後才會傳送官方 LINE 購買清單。
-  </p>
-  <p class="status" id="message" role="status">
-    請確認商品及結帳資料。
-  </p>
-  <button id="confirm" type="submit" class="primary" disabled>
-    確認結帳
-  </button>
-</section>
-</form>
-
-<section id="done" class="panel success" hidden>
-  <h2>訂單已成立</h2>
-  <div id="orderNo"></div>
-  <div id="notifyText"></div>
-  <a href="https://line.me/R/oaMessage/%40shinann">
-    開啟莘安官方 LINE
-  </a>
-</section>
-</div>
-
-<aside class="panel summary">
-  <h2>購物明細</h2>
-  <div class="line">
-    <span>商品金額</span><strong id="subtotal">—</strong>
-  </div>
-  <div class="line">
-    <span>最高可折抵 BV</span><strong id="bvCap">—</strong>
-  </div>
-  <div class="line">
-    <span>本次 BV 折抵</span><strong>0</strong>
-  </div>
-  <div class="line">
-    <span>商品 PV</span><strong id="pv">—</strong>
-  </div>
-  <div class="line total">
-    <span>應付金額</span><span id="grand">—</span>
-  </div>
-  <p class="note">
-    BV 餘額尚未串接，為避免錯誤扣點，本版僅顯示各商品
-    最高可折抵值，實際折抵 0 BV。
-  </p>
-  <a class="secondary" href="cart.html">返回購物車</a>
-</aside>
-</div>
 </main>
 
-<footer>© 2026 鼎珍國際｜莘安 SHIN AN</footer>
-<iframe name="gasReply" id="gasReply" hidden title="訂單伺服器回覆"></iframe>
+<footer>
+  © 2026 鼎珍國際｜莘安 SHIN AN 版權所有
+</footer>
 
 <script>
-const hamb=document.getElementById('hamburger');
-const nav=document.getElementById('menu-titles');
-hamb.addEventListener('click',()=>{
-  const on=nav.classList.toggle('active');
-  hamb.setAttribute('aria-expanded',String(on));
-});
-document.querySelectorAll('.submenu-toggle').forEach(b=>
-  b.addEventListener('click',()=>{
-    const item=b.closest('.menu-item');
-    const on=item.classList.toggle('open');
-    b.setAttribute('aria-expanded',String(on));
-  })
-);
+'use strict';
 
-const PRODUCT_API='https://script.google.com/macros/s/AKfycbzABWe3Gr1IJqWLg9EgEyUku5YPUrBr3PS11pH_pp3R3zttmzzA5LkgjHSsAYRZnrdRDA/exec';
-const ORDER_API='https://script.google.com/macros/s/AKfycbzPsZjl0QdcUXmhs8vCQfmNTJ27PW18cniQ2n-Td1EgEZV9XhiF-BVDrjZWE0BjFtXtuA/exec';
-const LIFF_ID='2013333162-eWO5cJjA';
-const CART_KEY='shinann.shop.cart.v1';
-const PENDING='shinann.checkout.pending';
-const ORDER_KEY='shinann.checkout.key';
-const LINE_CHAT='https://line.me/R/oaMessage/%40shinann';
+const MEMBER_API =
+  'https://script.google.com/macros/s/AKfycbzPsZjl0QdcUXmhs8vCQfmNTJ27PW18cniQ2n-Td1EgEZV9XhiF-BVDrjZWE0BjFtXtuA/exec';
 
-const $=id=>document.getElementById(id);
-let products=[],lines=[],busy=false;
+const PRODUCT_API =
+  'https://script.google.com/macros/s/AKfycbzABWe3Gr1IJqWLg9EgEyUku5YPUrBr3PS11pH_pp3R3zttmzzA5LkgjHSsAYRZnrdRDA/exec';
 
-const cash=n=>'NT$ '+Math.round(n).toLocaleString('zh-TW');
-const phone=s=>String(s||'')
-  .replace(/[\s()+-]/g,'')
-  .replace(/^886(?=9\d{8}$)/,'0');
+const LIFF_ID = '2013333162-eWO5cJjA';
 
-function notice(s,error=false){
-  $('message').textContent=s;
-  $('message').classList.toggle('error',error);
-}
-function cart(){
-  try{
-    const x=JSON.parse(localStorage.getItem(CART_KEY)||'[]');
-    return Array.isArray(x)
-      ?x.filter(v=>v&&typeof v.id==='string'
-        &&typeof v.sku==='string'
-        &&Number.isSafeInteger(v.qty)&&v.qty>0)
-      :[];
-  }catch{return []}
-}
-function saveCart(x){
-  localStorage.setItem(CART_KEY,JSON.stringify(x));
-  sessionStorage.removeItem(ORDER_KEY);
-}
-function maxQty(v){
-  return Math.max(0,Math.floor(Math.min(
-    Number(v.stock)||0,
-    Number(v.maxPerMember)>0?Number(v.maxPerMember):Infinity
-  )));
-}
-async function getProducts(){
-  const ctl=new AbortController();
-  const timer=setTimeout(()=>ctl.abort(),18000);
-  try{
-    const r=await fetch(
-      PRODUCT_API+'?action=getProducts&_='+Date.now(),
-      {signal:ctl.signal,cache:'no-store'}
-    );
-    const j=await r.json();
-    if(!r.ok||!j.success||!Array.isArray(j.data)){
-      throw Error(j.message||'商品 API 錯誤');
-    }
-    return j.data;
-  }finally{clearTimeout(timer)}
-}
-function verifyCart(){
-  const a=cart(),out=[];
-  if(!a.length)throw Error('購物車沒有商品。');
-  for(const x of a){
-    const p=products.find(p=>p.id===x.id);
-    const v=p?.variants?.find(v=>v.sku===x.sku);
-    if(!p||!v)throw Error('有商品已下架，請返回購物車處理。');
-    if(x.qty>maxQty(v)){
-      throw Error(p.name+' 的購買數量超過目前庫存／限購上限。');
-    }
-    out.push({id:x.id,sku:x.sku,qty:x.qty,p,v});
-  }
-  return out;
-}
-function td(tag,cls,txt){
-  const x=document.createElement(tag);
-  if(cls)x.className=cls;
-  if(txt!==undefined)x.textContent=txt;
-  return x;
-}
-function render(){
-  lines=verifyCart();
-  const root=$('items');
-  root.replaceChildren();
-  let subtotal=0,pv=0,bv=0;
+const CART_KEY = 'shinann.shop.cart.v1';
 
-  for(const x of lines){
-    const {p,v,qty}=x;
-    subtotal+=v.price*qty;
-    pv+=(Number(v.pv)||0)*qty;
-    bv+=p.bvAllowed
-      ?Math.floor(v.price*qty*(Number(p.bvRate)||0)):0;
+const PENDING_KEY = 'shinann.checkout.key.v2';
 
-    const row=td('div','item');
-    const img=td('img');
-    const info=td('div');
-    const right=td('div','right');
-    const c=td('div','controls');
+const DRAFT_KEY = 'shinann.checkout.draft.v2';
 
-    img.alt=p.name;
-    const src=(v.images||[])[0]||p.image;
-    if(typeof src==='string'&&
-      (/^https:\/\//.test(src)||/^images\//.test(src))){
-      img.src=src;
-    }else img.hidden=true;
+const AGAIN_KEY = 'shinann.checkout.resubmit.v2';
 
-    info.append(
-      td('div','name',p.name),
-      td('div','sub',(v.specs||[])
-        .map(s=>s.name+'：'+s.value).join('／')),
-      td('div','price',cash(v.price)+' × '+qty)
-    );
+const $ = id => document.getElementById(id);
 
-    const minus=td('button','','−');
-    const plus=td('button','','＋');
-    const num=td('input');
-    const remove=td('button','remove','移除');
+const get = id => $(id).value.trim();
 
-    minus.type=plus.type=remove.type='button';
-    num.type='number';
-    num.min='1';
-    num.max=String(maxQty(v));
-    num.value=String(qty);
-    minus.disabled=qty<=1;
-    plus.disabled=qty>=maxQty(v);
-
-    function change(n){
-      n=Math.floor(Number(n));
-      if(!Number.isSafeInteger(n)||n<1||n>maxQty(v)){
-        notice('商品數量須在 1～'+maxQty(v)+' 之間。',true);
-        num.value=String(qty);
-        return;
-      }
-      const a=cart();
-      const y=a.find(y=>y.id===x.id&&y.sku===x.sku);
-      if(y){
-        y.qty=n;
-        saveCart(a);
-        safeRender();
-      }
-    }
-
-    minus.onclick=()=>change(qty-1);
-    plus.onclick=()=>change(qty+1);
-    num.onchange=()=>change(num.value);
-    remove.onclick=()=>{
-      saveCart(cart().filter(y=>y.id!==x.id||y.sku!==x.sku));
-      safeRender();
-    };
-    c.append(minus,num,plus,remove);
-    right.append(c);
-    row.append(img,info,right);
-    root.append(row);
-  }
-
-  $('subtotal').textContent=cash(subtotal);
-  $('grand').textContent=cash(subtotal);
-  $('bvCap').textContent=String(bv);
-  $('pv').textContent=String(pv);
-  $('confirm').disabled=busy||!lines.length;
-}
-function safeRender(){
-  try{
-    render();
-    notice('請確認商品及結帳資料。');
-  }catch(e){
-    $('items').replaceChildren();
-    $('confirm').disabled=true;
-    notice(e.message,true);
-  }
-}
-function collect(){
-  const delivery=document.querySelector(
-    'input[name=delivery]:checked'
-  )?.value||'';
-  const payment=$('payment').value;
-  const recipient=$('recipient').value.trim();
-  const mobile=phone($('mobile').value);
-  const address=$('address').value.trim();
-
-  if(!/^09\d{8}$/.test(mobile))
-    throw Error('聯絡手機必須為 09 開頭的 10 碼。');
-  if(!recipient)
-    throw Error('請填寫收件人／取貨人姓名。');
-  if(delivery==='宅配出貨'&&!address)
-    throw Error('請填寫配送地址。');
-  if(!payment)
-    throw Error('請選擇付款方式。');
-  if(payment==='現場現金付款'&&delivery!=='現場提貨')
-    throw Error('現場現金付款僅適用於現場提貨。');
-
-  return{
-    delivery,payment,recipient,mobile,
-    address:delivery==='宅配出貨'?address:'',
-    memo:$('memo').value.trim()
-  };
-}
-function saveDraft(d){
-  sessionStorage.setItem(PENDING,JSON.stringify(d));
-}
-function restoreDraft(){
-  try{
-    const d=JSON.parse(sessionStorage.getItem(PENDING)||'null');
-    if(!d)return false;
-    for(const id of ['recipient','mobile','address','memo']){
-      if(d[id]!=null)$(id).value=d[id];
-    }
-    if(d.delivery){
-      const x=document.querySelector(
-        'input[name=delivery][value="'+d.delivery+'"]'
-      );
-      if(x)x.checked=true;
-    }
-    if(d.payment)$('payment').value=d.payment;
-    toggleDelivery();
-    return true;
-  }catch{return false}
-}
-function toggleDelivery(){
-  const pickup=document.querySelector(
-    'input[name=delivery]:checked'
-  )?.value==='現場提貨';
-  $('addressBox').hidden=pickup;
-  $('address').required=!pickup;
-  const x=$('payment').querySelector(
-    'option[value="現場現金付款"]'
+const money = value =>
+  'NT$ ' + Number(value).toLocaleString(
+    'zh-TW',
+    { maximumFractionDigits: 2 }
   );
-  x.disabled=!pickup;
-  if(!pickup&&$('payment').value==='現場現金付款'){
-    $('payment').value='';
-  }
+
+const pad = $('pad');
+const ink = pad.getContext('2d');
+
+let products = [];
+let valid = false;
+let busy = false;
+let finished = false;
+let memberNeeded = false;
+let shown = '';
+
+let privacyVersion = '1.0';
+let termsVersion = '1.0';
+
+let sdk = null;
+
+let strokes = [];
+let pointer = null;
+let pointCount = 0;
+
+$('hamburger').onclick = () => {
+  $('nav').classList.toggle('open');
+};
+
+function element(tag, className, text) {
+  const item = document.createElement(tag);
+
+  if (className) item.className = className;
+  if (text !== undefined) item.textContent = text;
+
+  return item;
 }
-document.querySelectorAll('input[name=delivery]')
-  .forEach(x=>x.onchange=toggleDelivery);
 
-// 用隱藏 iframe 表單送交 GAS，避免跨網域 fetch 回應遭 CORS 阻擋。
-function requestGAS(payload){
-  return new Promise((resolve,reject)=>{
-    const nonce=crypto.randomUUID();
-    let timer;
-    const cb=e=>{
-      if(!e.data||
-         e.data.type!=='shinann.checkout.reply'||
-         e.data.nonce!==nonce)return;
-      cleanup();
-      e.data.ok
-        ?resolve(e.data.data)
-        :reject(Error(e.data.message||'訂單 API 錯誤'));
-    };
-    const cleanup=()=>{
-      window.removeEventListener('message',cb);
-      clearTimeout(timer);
-    };
-    window.addEventListener('message',cb);
-    timer=setTimeout(()=>{
-      cleanup();
-      reject(Error(
-        '訂單伺服器未回覆，請勿重複下單，請聯絡客服確認。'
-      ));
-    },45000);
+function message(text, error = false) {
+  $('message').textContent = text;
+  $('message').classList.toggle('error', error);
+}
 
-    const form=document.createElement('form');
-    form.method='POST';
-    form.action=ORDER_API;
-    form.target='gasReply';
-    form.hidden=true;
-    for(const [k,v] of Object.entries({
-      nonce,payload:JSON.stringify(payload)
-    })){
-      const i=document.createElement('input');
-      i.name=k;
-      i.value=v;
-      form.append(i);
-    }
-    document.body.append(form);
-    form.submit();
-    form.remove();
+function focusField(id) {
+  $(id).focus();
+
+  $(id).scrollIntoView({
+    block: 'center',
+    behavior: 'smooth'
   });
 }
-async function lineToken(){
-  if(!window.liff){
-    await new Promise((resolve,reject)=>{
-      if(document.readyState==='complete'){
-        resolve();
-        return;
-      }
-      const timer=setTimeout(
-        ()=>reject(Error('LINE SDK 載入逾時')),15000
-      );
-      window.addEventListener('load',()=>{
-        clearTimeout(timer);
-        resolve();
-      },{once:true});
-    });
+
+function payment() {
+  return document.querySelector(
+    'input[name="pay"]:checked'
+  )?.value || '';
+}
+
+/* =========================
+   讀取購物車
+========================= */
+
+function readCart() {
+  try {
+    const cart = JSON.parse(
+      localStorage.getItem(CART_KEY) || '[]'
+    );
+
+    if (!Array.isArray(cart)) return [];
+
+    return cart.filter(item =>
+      item &&
+      typeof item.id === 'string' &&
+      typeof item.sku === 'string' &&
+      Number.isSafeInteger(item.qty) &&
+      item.qty > 0
+    );
+  } catch {
+    return [];
   }
-  if(!window.liff)
-    throw Error('LINE SDK 載入失敗，請重新開啟官網。');
+}
 
-  await liff.init({
-    liffId:LIFF_ID,
-    withLoginOnExternalBrowser:false
-  });
+function saveCart(cart) {
+  try {
+    localStorage.setItem(
+      CART_KEY,
+      JSON.stringify(cart)
+    );
 
-  if(!liff.isLoggedIn()){
-    notice('正在開啟 LINE 身分驗證…');
-    liff.login({redirectUri:location.origin+location.pathname});
+    return true;
+  } catch {
+    message('無法儲存購物車，請確認瀏覽器設定。', true);
+    return false;
+  }
+}
+
+function getPending() {
+  try {
+    return JSON.parse(
+      localStorage.getItem(PENDING_KEY) || 'null'
+    );
+  } catch {
     return null;
   }
-  const token=liff.getIDToken();
-  if(!token)
-    throw Error('無法取得 LINE 身分憑證，請確認 LIFF 已啟用 openid。');
-  return token;
 }
-async function confirmOrder(){
-  if(busy)return;
-  busy=true;
-  $('confirm').disabled=true;
-  try{
-    products=await getProducts();
-    render();
-    const d=collect();
-    saveDraft(d);
 
-    let key=sessionStorage.getItem(ORDER_KEY);
-    if(!key){
-      key=crypto.randomUUID();
-      sessionStorage.setItem(ORDER_KEY,key);
+function updateButton() {
+  const button = $('submit');
+
+  const pending = getPending();
+
+  button.disabled =
+    finished ||
+    busy ||
+    (!valid && !pending);
+
+  if (busy) {
+    button.textContent = '處理中…';
+  } else if (pending) {
+    button.textContent = '確認上次送單結果';
+  } else if (memberNeeded) {
+    button.textContent = '綁定 LINE 並結帳';
+  } else {
+    button.textContent = '確認結帳';
+  }
+}
+
+function hold(on) {
+  busy = on;
+
+  $('cart-list').inert = on;
+  $('identity').inert = on;
+  $('payment').inert = on;
+  $('reload').disabled = on;
+
+  updateButton();
+}
+
+/* =========================
+   讀取商品資料
+========================= */
+
+async function catalog() {
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    25000
+  );
+
+  try {
+    const response = await fetch(
+      PRODUCT_API +
+      '?action=getProducts&_=' +
+      Date.now(),
+      {
+        cache: 'no-store',
+        credentials: 'omit',
+        signal: controller.signal
+      }
+    );
+
+    if (!response.ok) throw new Error();
+
+    const result = await response.json();
+
+    if (
+      result.success !== true ||
+      !Array.isArray(result.data)
+    ) {
+      throw new Error();
     }
 
-    notice('正在確認 LINE 會員身分…');
-    const idToken=await lineToken();
-    if(!idToken)return;
+    return result.data;
 
-    const memberName=$('realName').value.trim();
-    const memberPhone=phone($('memberPhone').value);
-    if(!$('memberBox').hidden){
-      if(memberName.length<2||
-         !/^09\d{8}$/.test(memberPhone)||
-         !$('consent').checked){
-        throw Error(
-          '請填寫真實姓名、正確會員手機並勾選同意。'
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function limitOf(variant) {
+  return Math.max(
+    0,
+    Math.floor(
+      Math.min(
+        Number(variant.stock) || 0,
+        variant.maxPerMember > 0
+          ? variant.maxPerMember
+          : Infinity
+      )
+    )
+  );
+}
+
+function details() {
+  return readCart().map(item => {
+    const product = products.find(
+      p => p.id === item.id
+    );
+
+    const variant = product?.variants.find(
+      v => v.sku === item.sku
+    );
+
+    return {
+      id: item.id,
+      sku: item.sku,
+      qty: item.qty,
+      name: product?.name,
+      price: variant?.price,
+      pv: variant?.pv,
+
+      spec: variant?.specs.map(
+        s => s.name + '：' + s.value
+      ).join('／')
+    };
+  });
+}
+
+function productImage(url, name) {
+  const image = element('img', 'product-image');
+
+  image.alt = name || '商品圖片';
+
+  try {
+    const target = new URL(url, location.href);
+
+    if (
+      url &&
+      target.protocol === 'https:'
+    ) {
+      image.src = target.href;
+    }
+  } catch {}
+
+  image.addEventListener('error', () => {
+    image.removeAttribute('src');
+  }, { once: true });
+
+  return image;
+}
+
+/* =========================
+   數量加減及修改
+========================= */
+
+function quantityControl(value, max, change) {
+  const box = element('div', 'qty');
+
+  const minus = element('button', '', '−');
+  const input = element('input');
+  const plus = element('button', '', '＋');
+
+  minus.type = 'button';
+  plus.type = 'button';
+
+  minus.setAttribute('aria-label', '減少數量');
+  plus.setAttribute('aria-label', '增加數量');
+
+  input.type = 'number';
+  input.min = 1;
+  input.max = max;
+  input.step = 1;
+  input.value = value;
+
+  input.setAttribute('aria-label', '購買數量');
+
+  minus.disabled = value <= 1;
+  plus.disabled = value >= max;
+
+  minus.onclick = () => {
+    change(Math.max(1, value - 1));
+  };
+
+  plus.onclick = () => {
+    change(Math.min(max, value + 1));
+  };
+
+  input.onchange = () => {
+    const next = Math.max(
+      1,
+      Math.min(
+        max,
+        Math.floor(Number(input.value) || 1)
+      )
+    );
+
+    change(next);
+  };
+
+  box.append(minus, input, plus);
+
+  return box;
+}
+
+function render() {
+  const cart = readCart();
+  const list = $('cart-list');
+
+  const fresh = JSON.stringify(details());
+
+  if (
+    shown &&
+    fresh !== shown &&
+    strokes.length
+  ) {
+    clearSignature();
+
+    message(
+      '購買商品或數量已變更，請重新簽名。',
+      true
+    );
+  }
+
+  shown = fresh;
+
+  list.replaceChildren();
+
+  let total = 0;
+  let pv = 0;
+  let count = 0;
+  let cashAllowed = true;
+  let codAllowed = true;
+
+  valid = cart.length > 0;
+
+  cart.forEach((item, index) => {
+    const product = products.find(
+      p => p.id === item.id
+    );
+
+    const variant = product?.variants.find(
+      v => v.sku === item.sku
+    );
+
+    const max = variant
+      ? limitOf(variant)
+      : 0;
+
+    const available = !!(
+      product &&
+      variant &&
+      item.qty <= max
+    );
+
+    valid = valid && available;
+
+    cashAllowed = cashAllowed &&
+      !!product?.delivery.includes('現場提貨');
+
+    codAllowed = codAllowed &&
+      !!product?.delivery.includes('宅配出貨');
+
+    const row = element('article', 'cart-item');
+    const info = element('div');
+    const controls = element('div', 'controls');
+
+    const image = productImage(
+      variant?.images?.[0] || product?.image,
+      product?.name
+    );
+
+    row.append(image, info, controls);
+
+    info.append(
+      element(
+        'h3',
+        '',
+        product?.name || item.id
+      )
+    );
+
+    if (variant) {
+      const spec = variant.specs.map(
+        s => s.name + '：' + s.value
+      ).join('／');
+
+      if (spec) {
+        info.append(
+          element('div', 'meta', spec)
         );
+      }
+
+      info.append(
+        element(
+          'div',
+          'meta',
+          '單價 ' + money(variant.price)
+        )
+      );
+
+      info.append(
+        element(
+          'div',
+          'meta',
+          '單件PV ' +
+          Number(variant.pv).toLocaleString('zh-TW')
+        )
+      );
+
+      info.append(
+        element(
+          'div',
+          'price',
+          money(variant.price * item.qty)
+        )
+      );
+    }
+
+    if (available) {
+      total += variant.price * item.qty;
+      pv += variant.pv * item.qty;
+      count += item.qty;
+    } else {
+      info.append(
+        element(
+          'p',
+          'error',
+          max > 0
+            ? '目前最多可購買 ' + max + ' 件。'
+            : '商品缺貨或已下架，請移除。'
+        )
+      );
+    }
+
+    function change(quantity) {
+      const current = readCart();
+
+      if (
+        JSON.stringify(current) !==
+        JSON.stringify(cart)
+      ) {
+        render();
+        return;
+      }
+
+      if (quantity > 0) {
+        current[index].qty = quantity;
+      } else {
+        current.splice(index, 1);
+      }
+
+      if (saveCart(current)) {
+        render();
       }
     }
 
-    notice('正在建立訂單，請勿重複按下…');
-    const r=await requestGAS({
-      action:'checkout',
-      idToken,
-      clientOrderKey:key,
-      items:cart(),
-      checkout:d,
-      member:!$('memberBox').hidden
-        ?{realName:memberName,phone:memberPhone,consent:true}
-        :null
+    if (variant && max > 0) {
+      controls.append(
+        quantityControl(
+          item.qty,
+          max,
+          change
+        )
+      );
+    }
+
+    if (
+      max > 0 &&
+      item.qty > max
+    ) {
+      const adjust = element(
+        'button',
+        'remove',
+        '調整為 ' + max + ' 件'
+      );
+
+      adjust.type = 'button';
+      adjust.onclick = () => change(max);
+
+      controls.append(adjust);
+    }
+
+    const remove = element(
+      'button',
+      'remove',
+      '移除商品'
+    );
+
+    remove.type = 'button';
+    remove.onclick = () => change(0);
+
+    controls.append(remove);
+
+    list.append(row);
+  });
+
+  $('pieces').textContent =
+    valid ? count + ' 件' : '—';
+
+  $('total').textContent =
+    valid ? money(total) : '—';
+
+  $('pv-total').textContent =
+    valid
+      ? pv.toLocaleString('zh-TW')
+      : '—';
+
+  $('empty').hidden = cart.length > 0;
+
+  $('identity').hidden = !cart.length;
+  $('payment').hidden = !cart.length;
+
+  $('cash').disabled = !cashAllowed;
+  $('cod').disabled = !codAllowed;
+
+  if (!cashAllowed) $('cash').checked = false;
+  if (!codAllowed) $('cod').checked = false;
+
+  if (cashAllowed !== codAllowed) {
+    $(cashAllowed ? 'cash' : 'cod').checked = true;
+  }
+
+  $('availability').textContent =
+    cashAllowed && codAllowed
+      ? ''
+      : cashAllowed || codAllowed
+        ? '已依商品可用的取貨方式選定。'
+        : '商品取貨方式不同，請分開下單。';
+
+  $('cart-status').textContent =
+    !cart.length
+      ? ''
+      : valid
+        ? '共 ' + count + ' 件商品'
+        : '請調整商品數量或移除無法購買的商品。';
+
+  $('received').textContent =
+    details().map(item =>
+      item.name +
+      (item.spec ? ' ' + item.spec : '') +
+      ' × ' + item.qty
+    ).join('\n');
+
+  valid = valid && (cashAllowed || codAllowed);
+
+  updatePayment();
+
+  updateButton();
+}
+
+async function loadProducts() {
+  if (busy) return;
+
+  valid = false;
+  hold(true);
+
+  $('cart-status').textContent =
+    '正在核對商品價格及庫存…';
+
+  try {
+    products = await catalog();
+
+    render();
+
+  } catch (err) {
+    valid = false;
+
+    $('cart-status').textContent =
+      '暫時無法讀取商品，請按重新核對商品。';
+
+  } finally {
+    hold(false);
+  }
+}
+
+/* =========================
+   付款方式
+========================= */
+
+function updatePayment() {
+  const method = payment();
+
+  $('shipping').hidden =
+    method !== '貨到付款';
+
+  $('pickup').hidden =
+    method !== '現金付款';
+
+  $('summary').textContent =
+    method === '現金付款'
+      ? '現金付款 · 現場取貨'
+      : method === '貨到付款'
+        ? '貨到付款 · 宅配出貨'
+        : '請選擇付款方式';
+}
+
+['cash', 'cod'].forEach(id => {
+  $(id).onchange = () => {
+    clearSignature();
+    updatePayment();
+    message('');
+  };
+});
+
+/* =========================
+   電子簽名
+========================= */
+
+function paintSignature() {
+  ink.clearRect(0, 0, 960, 360);
+
+  ink.strokeStyle = '#132d42';
+  ink.lineWidth = 5;
+  ink.lineCap = 'round';
+  ink.lineJoin = 'round';
+
+  strokes.forEach(line => {
+    ink.beginPath();
+
+    line.forEach(([x, y], index) => {
+      if (index === 0) {
+        ink.moveTo(x, y);
+      } else {
+        ink.lineTo(x, y);
+      }
     });
 
-    if(r.needsMember){
-      $('memberBox').hidden=false;
-      $('memberPhone').value=$('memberPhone').value||d.mobile;
-      $('realName').value=$('realName').value||d.recipient;
-      notice(
-        '尚未綁定會員，請確認姓名與手機，再按一次「確認結帳」。'
+    ink.stroke();
+  });
+}
+
+function clearSignature() {
+  strokes = [];
+  pointer = null;
+  pointCount = 0;
+
+  paintSignature();
+}
+
+function addPoint(event) {
+  const box = pad.getBoundingClientRect();
+
+  const x = Math.round(
+    (event.clientX - box.left) *
+    960 / box.width
+  );
+
+  const y = Math.round(
+    (event.clientY - box.top) *
+    360 / box.height
+  );
+
+  if (
+    x < 0 ||
+    y < 0 ||
+    x > 960 ||
+    y > 360 ||
+    pointCount >= 8000
+  ) return;
+
+  const line = strokes[strokes.length - 1];
+
+  if (!line) return;
+
+  if (
+    line.length &&
+    line[line.length - 1][0] === x &&
+    line[line.length - 1][1] === y
+  ) return;
+
+  line.push([x, y]);
+
+  pointCount++;
+
+  paintSignature();
+}
+
+pad.onpointerdown = event => {
+  if (
+    pointer !== null ||
+    busy ||
+    event.button !== 0
+  ) return;
+
+  pointer = event.pointerId;
+
+  pad.setPointerCapture(pointer);
+
+  strokes.push([]);
+
+  addPoint(event);
+};
+
+pad.onpointermove = event => {
+  if (pointer === event.pointerId) {
+    addPoint(event);
+  }
+};
+
+pad.onpointerup =
+pad.onpointercancel =
+pad.onlostpointercapture = event => {
+  if (pointer === event.pointerId) {
+    pointer = null;
+
+    strokes = strokes.filter(
+      line => line.length > 1
+    );
+
+    pointCount = strokes.reduce(
+      (sum, line) => sum + line.length,
+      0
+    );
+
+    paintSignature();
+  }
+};
+
+$('clear').onclick = clearSignature;
+
+/* =========================
+   結帳資料檢查
+========================= */
+
+function validate() {
+  function error(id, text) {
+    message(text, true);
+    focusField(id);
+
+    return false;
+  }
+
+  if (!valid) {
+    message('請先確認商品及數量。', true);
+    return false;
+  }
+
+  if (!payment()) {
+    return error('cash', '請選擇付款方式。');
+  }
+
+  if (
+    memberNeeded ||
+    get('name') ||
+    get('phone') ||
+    $('agree').checked
+  ) {
+    if (get('name').length < 2) {
+      return error('name', '請輸入真實姓名。');
+    }
+
+    const phone = get('phone')
+      .replace(/[\s()-]/g, '');
+
+    if (!/^(?:0|\+?886)9\d{8}$/.test(phone)) {
+      return error('phone', '請輸入正確的手機號碼。');
+    }
+
+    if (!$('agree').checked) {
+      return error(
+        'agree',
+        '首次綁定請勾選同意個資告知及購物條款。'
       );
-      $('memberBox').scrollIntoView({behavior:'smooth'});
+    }
+  }
+
+  if (payment() === '貨到付款') {
+    if (get('recipient').length < 2) {
+      return error(
+        'recipient',
+        '請輸入收件人姓名。'
+      );
+    }
+
+    const phone = get('tel')
+      .replace(/[\s()-]/g, '')
+      .replace(/^\+?886/, '0');
+
+    if (!/^0\d{8,9}$/.test(phone)) {
+      return error(
+        'tel',
+        '請輸入收件人電話。'
+      );
+    }
+
+    if (get('address').length < 5) {
+      return error(
+        'address',
+        '請輸入完整收件地址。'
+      );
+    }
+  }
+
+  if (payment() === '現金付款') {
+    if (
+      !strokes.length ||
+      pointCount < 5
+    ) {
+      return error(
+        'clear',
+        '請完成現場取貨電子簽名。'
+      );
+    }
+  }
+
+  return true;
+}
+
+/* =========================
+   LINE LIFF 登入
+   只在確認結帳時執行
+========================= */
+
+function initLine() {
+  if (!sdk) {
+    sdk = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+
+      script.src =
+        'https://static.line-scdn.net/liff/edge/2/sdk.js';
+
+      script.onerror = () => {
+        sdk = null;
+
+        reject(
+          new Error('LINE 載入失敗，請稍後再試。')
+        );
+      };
+
+      script.onload = () => {
+        window.liff.init({
+          liffId: LIFF_ID,
+          withLoginOnExternalBrowser: false
+        })
+        .then(resolve)
+        .catch(() => {
+          sdk = null;
+
+          reject(
+            new Error('LINE 初始化失敗，請重新整理。')
+          );
+        });
+      };
+
+      document.head.append(script);
+    });
+  }
+
+  return Promise.race([
+    sdk,
+    new Promise((resolve, reject) => {
+      setTimeout(() => {
+        reject(
+          new Error('LINE 連線逾時，請重新整理。')
+        );
+      }, 20000);
+    })
+  ]);
+}
+
+/* =========================
+   登入前暫存結帳資料
+========================= */
+
+function saveDraft() {
+  const data = {
+    at: Date.now(),
+    shown,
+    pay: payment(),
+    name: get('name'),
+    phone: get('phone'),
+    consent: $('agree').checked,
+
+    recipient:
+      payment() === '貨到付款'
+        ? get('recipient')
+        : '',
+
+    tel:
+      payment() === '貨到付款'
+        ? get('tel')
+        : '',
+
+    address:
+      payment() === '貨到付款'
+        ? get('address')
+        : '',
+
+    strokes:
+      payment() === '現金付款'
+        ? strokes
+        : [],
+
+    memberNeeded,
+    privacyVersion,
+    termsVersion
+  };
+
+  sessionStorage.setItem(
+    DRAFT_KEY,
+    JSON.stringify(data)
+  );
+}
+
+function restoreDraft() {
+  const raw = sessionStorage.getItem(DRAFT_KEY);
+
+  sessionStorage.removeItem(DRAFT_KEY);
+
+  if (!raw) return false;
+
+  try {
+    const data = JSON.parse(raw);
+
+    if (
+      Date.now() - data.at > 15 * 60 * 1000 ||
+      data.shown !== shown
+    ) {
+      return false;
+    }
+
+    [
+      'name',
+      'phone',
+      'recipient',
+      'tel',
+      'address'
+    ].forEach(id => {
+      $(id).value = data[id] || '';
+    });
+
+    if (data.pay) {
+      const method = data.pay === '現金付款'
+        ? $('cash')
+        : $('cod');
+
+      if (method.disabled) return false;
+
+      method.checked = true;
+    }
+
+    $('agree').checked = data.consent;
+
+    memberNeeded = !!data.memberNeeded;
+    privacyVersion = data.privacyVersion;
+    termsVersion = data.termsVersion;
+
+    strokes = data.strokes || [];
+
+    pointCount = strokes.reduce(
+      (sum, line) => sum + line.length,
+      0
+    );
+
+    updatePayment();
+    paintSignature();
+
+    return true;
+
+  } catch {
+    return false;
+  }
+}
+
+/* =========================
+   呼叫會員及訂單 API
+========================= */
+
+async function api(action, key) {
+  const idToken = liff.getIDToken();
+
+  if (!idToken) {
+    throw new Error(
+      '無法取得 LINE 登入憑證，請確認已完成授權。'
+    );
+  }
+
+  const data = {
+    action,
+    key,
+    idToken
+  };
+
+  if (action === 'checkout') {
+    Object.assign(data, {
+      accessToken: liff.getAccessToken(),
+      items: JSON.parse(shown),
+      pay: payment(),
+      realName: get('name'),
+      phone: get('phone'),
+      consent: $('agree').checked,
+      privacyVersion,
+      termsVersion
+    });
+
+    if (payment() === '現金付款') {
+      data.strokes = strokes;
+    } else {
+      data.recipient = get('recipient');
+      data.tel = get('tel');
+      data.address = get('address');
+    }
+  }
+
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    70000
+  );
+
+  try {
+    const response = await fetch(
+      MEMBER_API,
+      {
+        method: 'POST',
+
+        headers: {
+          'Content-Type': 'text/plain;charset=UTF-8'
+        },
+
+        credentials: 'omit',
+        redirect: 'follow',
+        signal: controller.signal,
+        body: JSON.stringify(data)
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error();
+    }
+
+    const result = await response.json();
+
+    if (typeof result.success !== 'boolean') {
+      throw new Error();
+    }
+
+    return result;
+
+  } catch {
+    throw new Error(
+      '尚未收到訂單結果，請按「確認上次送單結果」。'
+    );
+
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* =========================
+   完成結帳
+========================= */
+
+function completeOrder(result, pending) {
+  finished = true;
+
+  if (
+    pending.cart === JSON.stringify(readCart())
+  ) {
+    saveCart([]);
+  }
+
+  localStorage.removeItem(PENDING_KEY);
+  localStorage.removeItem(AGAIN_KEY);
+  sessionStorage.removeItem(DRAFT_KEY);
+
+  clearSignature();
+
+  [
+    'name',
+    'phone',
+    'recipient',
+    'tel',
+    'address'
+  ].forEach(id => {
+    $(id).value = '';
+  });
+
+  $('agree').checked = false;
+
+  $('work').hidden = true;
+  $('done').hidden = false;
+
+  $('receipt').textContent = [
+    '訂單編號',
+    result.id,
+    '',
+    '訂單金額 ' + money(result.amount),
+    '付款方式 ' + result.pay,
+    '付款狀態 ' + result.state,
+    '商品PV ' +
+      Number(result.pv).toLocaleString('zh-TW'),
+    '',
+    result.pay === '現金付款'
+      ? '現場取貨，產品已領。'
+      : '宅配出貨，貨到付款。'
+  ].join('\n');
+
+  $('line-result').textContent =
+    result.notify === 'LINE 已受理'
+      ? '正在開啟官方 LINE，請查看購買清單。'
+      : '訂單已建立，購買清單尚未確認送達，請保留訂單編號。';
+
+  $('done').focus();
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+  if (
+    /^https:\/\/line\.me\/R\/oaMessage\/%40[\w.-]+$/i
+      .test(result.chat)
+  ) {
+    $('chat').href = result.chat;
+
+    setTimeout(() => {
+      location.assign(result.chat);
+    }, 1800);
+
+  } else {
+    $('chat').hidden = true;
+  }
+}
+
+/* =========================
+   唯一的確認結帳按鈕
+========================= */
+
+async function checkout(resume = false) {
+  if (busy || finished) return;
+
+  const previous = getPending();
+
+  if (!previous && !validate()) return;
+
+  hold(true);
+
+  message('正在確認 LINE 會員資料…');
+
+  try {
+    await initLine();
+
+    if (!liff.isLoggedIn()) {
+      if (resume || liff.isInClient()) {
+        throw new Error(
+          '尚未完成 LINE 授權，請重新確認結帳。'
+        );
+      }
+
+      saveDraft();
+
+      liff.login({
+        redirectUri:
+          location.origin + location.pathname
+      });
+
       return;
     }
 
-    if(!r.orderNo)
-      throw Error('訂單 API 未回傳訂單編號。');
+    if (
+      !previous &&
+      JSON.stringify(details()) !== shown
+    ) {
+      render();
 
-    $('orderNo').textContent='訂單編號：'+r.orderNo;
-    $('notifyText').textContent=r.lineSent
-      ?'購買清單已透過莘安官方 LINE 發送。'
-      :'訂單已成立，但 LINE 通知尚未成功。請聯絡客服確認。';
-
-    $('done').hidden=false;
-    $('checkoutForm').hidden=true;
-    sessionStorage.removeItem(PENDING);
-    sessionStorage.removeItem(ORDER_KEY);
-    localStorage.removeItem(CART_KEY);
-    $('done').scrollIntoView({behavior:'smooth'});
-
-    if(r.lineSent){
-      notice('訂單成立，正在開啟官方 LINE…');
-      setTimeout(()=>location.assign(LINE_CHAT),1000);
-    }else{
-      notice('訂單已成立，但 LINE 訊息未確認送達。',true);
+      throw new Error(
+        '購物車內容已變更，請重新確認。'
+      );
     }
-  }catch(e){
-    notice(e.message||'結帳失敗',true);
-  }finally{
-    busy=false;
-    if(!$('checkoutForm').hidden){
-      $('confirm').disabled=!lines.length;
+
+    let pending = previous;
+
+    if (!pending) {
+      if (getPending()) {
+        throw new Error(
+          '已有訂單送出，請先確認送單結果。'
+        );
+      }
+
+      const cart = JSON.stringify(readCart());
+
+      const again = JSON.parse(
+        localStorage.getItem(AGAIN_KEY) || 'null'
+      );
+
+      pending = again && again.cart === cart
+        ? again
+        : {
+            key: crypto.randomUUID(),
+            cart
+          };
+
+      localStorage.setItem(
+        PENDING_KEY,
+        JSON.stringify(pending)
+      );
+
+      localStorage.removeItem(AGAIN_KEY);
     }
+
+    message(
+      previous
+        ? '正在查詢原訂單…'
+        : '正在建立訂單，請勿關閉頁面…'
+    );
+
+    const result = await api(
+      previous ? 'lookupOrder' : 'checkout',
+      pending.key
+    );
+
+    if (!result.success) {
+      if (!result.retry && !previous) {
+        localStorage.setItem(
+          AGAIN_KEY,
+          JSON.stringify(pending)
+        );
+
+        localStorage.removeItem(PENDING_KEY);
+      }
+
+      throw new Error(
+        result.message || '暫時無法完成結帳。'
+      );
+    }
+
+    if (result.needsMember) {
+      localStorage.removeItem(PENDING_KEY);
+
+      memberNeeded = true;
+
+      privacyVersion = result.privacyVersion;
+      termsVersion = result.termsVersion;
+
+      $('agree').checked = false;
+
+      $('versions').textContent =
+        '個資告知 ' + privacyVersion +
+        ' 版、購物條款 ' + termsVersion + ' 版';
+
+      $('member-hint').textContent =
+        '此 LINE 尚未完成綁定，請輸入姓名及手機號碼。';
+
+      $('identity').inert = false;
+
+      message('請完成首次會員綁定。');
+
+      focusField('name');
+
+      return;
+    }
+
+    if (previous && result.found === false) {
+      localStorage.setItem(
+        AGAIN_KEY,
+        JSON.stringify(pending)
+      );
+
+      localStorage.removeItem(PENDING_KEY);
+
+      message(
+        '目前查無原訂單，請核對資料後重新確認結帳。',
+        true
+      );
+
+      return;
+    }
+
+    if (!result.found || !result.id) {
+      throw new Error(
+        '尚未取得訂單編號，請確認送單結果。'
+      );
+    }
+
+    completeOrder(result, pending);
+
+  } catch (err) {
+    message(
+      err.message || '結帳時發生錯誤。',
+      true
+    );
+
+    focusField('message');
+
+  } finally {
+    hold(false);
   }
 }
-$('checkoutForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  confirmOrder();
+
+/* =========================
+   網頁啟動
+========================= */
+
+$('submit').onclick = () => checkout();
+
+$('reload').onclick = loadProducts;
+
+window.addEventListener('storage', event => {
+  if (
+    !busy &&
+    !finished &&
+    (
+      event.key === CART_KEY ||
+      event.key === PENDING_KEY ||
+      !event.key
+    )
+  ) {
+    render();
+  }
 });
 
-(async()=>{
-  try{
-    restoreDraft();
-    toggleDelivery();
-    products=await getProducts();
-    render();
-    $('catalogStatus').textContent='商品價格與庫存已重新核對。';
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    location.reload();
+  }
+});
 
-    // LINE 授權返回後接續剛才的結帳程序。
-    if(sessionStorage.getItem(PENDING)){
-      notice('已恢復結帳資料，正在接續 LINE 驗證…');
-      confirmOrder();
+(async function start() {
+  const query = new URLSearchParams(
+    location.search
+  );
+
+  const callback =
+    query.has('code') &&
+    query.has('state');
+
+  const hasDraft =
+    !!sessionStorage.getItem(DRAFT_KEY);
+
+  if (
+    callback ||
+    query.has('liff.state') ||
+    query.has('error')
+  ) {
+    try {
+      await initLine();
+    } catch (err) {
+      message(err.message, true);
+
+      await loadProducts();
+
+      return;
     }
-  }catch(e){
-    notice('無法載入商品：'+e.message,true);
-    $('catalogStatus').textContent='請返回購物車重試。';
-    $('confirm').disabled=true;
+  }
+
+  await loadProducts();
+
+  if (hasDraft) {
+    const restored = restoreDraft();
+
+    if (
+      callback &&
+      restored &&
+      !query.has('error')
+    ) {
+      await checkout(true);
+    } else {
+      message(
+        restored
+          ? '請確認資料後繼續結帳。'
+          : '商品已變更或授權已逾時，請重新確認。',
+        true
+      );
+    }
   }
 })();
 </script>
+
 </body>
 </html>
