@@ -924,11 +924,13 @@ const LIFF_ID = '2013333162-eWO5cJjA';
 
 const CART_KEY = 'shinann.shop.cart.v1';
 
-const PENDING_KEY = 'shinann.checkout.key.v2';
+try {
+  localStorage.removeItem('shinann.checkout.key.v2');
+  localStorage.removeItem('shinann.checkout.resubmit.v2');
+} catch {}
 
 const DRAFT_KEY = 'shinann.checkout.draft.v2';
 
-const AGAIN_KEY = 'shinann.checkout.resubmit.v2';
 
 const $ = id => document.getElementById(id);
 
@@ -1030,30 +1032,17 @@ function saveCart(cart) {
   }
 }
 
-function getPending() {
-  try {
-    return JSON.parse(
-      localStorage.getItem(PENDING_KEY) || 'null'
-    );
-  } catch {
-    return null;
-  }
-}
-
 function updateButton() {
   const button = $('submit');
 
-  const pending = getPending();
 
   button.disabled =
     finished ||
     busy ||
-    (!valid && !pending);
+    !valid;
 
   if (busy) {
     button.textContent = '處理中…';
-  } else if (pending) {
-    button.textContent = '確認上次送單結果';
   } else if (memberNeeded) {
     button.textContent = '綁定 LINE 並結帳';
   } else {
@@ -1064,10 +1053,6 @@ function updateButton() {
 function hold(on) {
   busy = on;
 
-  $('cart-list').inert = on;
-  $('identity').inert = on;
-  $('payment').inert = on;
-  $('reload').disabled = on;
 
   updateButton();
 }
@@ -1605,7 +1590,6 @@ function addPoint(event) {
 pad.onpointerdown = event => {
   if (
     pointer !== null ||
-    busy ||
     event.button !== 0
   ) return;
 
@@ -1967,7 +1951,7 @@ async function api(action, key) {
 
   } catch {
     throw new Error(
-      '尚未收到訂單結果，請按「確認上次送單結果」。'
+      '未收到伺服器回覆，訂單可能已成立。請先核對 LINE 購買清單或聯絡客服。'
     );
 
   } finally {
@@ -1979,17 +1963,15 @@ async function api(action, key) {
    完成結帳
 ========================= */
 
-function completeOrder(result, pending) {
+function completeOrder(result, sentCart) {
   finished = true;
 
   if (
-    pending.cart === JSON.stringify(readCart())
+    sentCart === JSON.stringify(readCart())
   ) {
     saveCart([]);
   }
 
-  localStorage.removeItem(PENDING_KEY);
-  localStorage.removeItem(AGAIN_KEY);
   sessionStorage.removeItem(DRAFT_KEY);
 
   clearSignature();
@@ -2058,9 +2040,8 @@ function completeOrder(result, pending) {
 async function checkout(resume = false) {
   if (busy || finished) return;
 
-  const previous = getPending();
-
-  if (!previous && !validate()) return;
+  if (!validate()) return;
+  const clickedCart = JSON.stringify(readCart());
 
   hold(true);
 
@@ -2087,7 +2068,7 @@ async function checkout(resume = false) {
     }
 
     if (
-      !previous &&
+      clickedCart !== JSON.stringify(readCart()) ||
       JSON.stringify(details()) !== shown
     ) {
       render();
@@ -2097,64 +2078,22 @@ async function checkout(resume = false) {
       );
     }
 
-    let pending = previous;
-
-    if (!pending) {
-      if (getPending()) {
-        throw new Error(
-          '已有訂單送出，請先確認送單結果。'
-        );
-      }
-
-      const cart = JSON.stringify(readCart());
-
-      const again = JSON.parse(
-        localStorage.getItem(AGAIN_KEY) || 'null'
-      );
-
-      pending = again && again.cart === cart
-        ? again
-        : {
-            key: crypto.randomUUID(),
-            cart
-          };
-
-      localStorage.setItem(
-        PENDING_KEY,
-        JSON.stringify(pending)
-      );
-
-      localStorage.removeItem(AGAIN_KEY);
-    }
-
-    message(
-      previous
-        ? '正在查詢原訂單…'
-        : '正在建立訂單，請勿關閉頁面…'
-    );
-
-    const result = await api(
-      previous ? 'lookupOrder' : 'checkout',
-      pending.key
-    );
-
+    if (!validate()) return;
+    message('正在建立訂單，請勿關閉頁面…');
+    const result = await api('checkout', crypto.randomUUID());
     if (!result.success) {
-      if (!result.retry && !previous) {
-        localStorage.setItem(
-          AGAIN_KEY,
-          JSON.stringify(pending)
-        );
-
-        localStorage.removeItem(PENDING_KEY);
+      if (result.rolledBack) {
+        if (clickedCart === JSON.stringify(readCart())) saveCart([]);
+        sessionStorage.removeItem(DRAFT_KEY);
+        clearSignature();
+        $('agree').checked = false;
+        ['name','phone','recipient','tel','address'].forEach(id => $(id).value = '');
+        render();
       }
-
-      throw new Error(
-        result.message || '暫時無法完成結帳。'
-      );
+      throw new Error(result.message || '暫時無法完成結帳。');
     }
 
     if (result.needsMember) {
-      localStorage.removeItem(PENDING_KEY);
 
       memberNeeded = true;
 
@@ -2170,7 +2109,6 @@ async function checkout(resume = false) {
       $('member-hint').textContent =
         '此 LINE 尚未完成綁定，請輸入姓名及手機號碼。';
 
-      $('identity').inert = false;
 
       message('請完成首次會員綁定。');
 
@@ -2179,29 +2117,14 @@ async function checkout(resume = false) {
       return;
     }
 
-    if (previous && result.found === false) {
-      localStorage.setItem(
-        AGAIN_KEY,
-        JSON.stringify(pending)
-      );
-
-      localStorage.removeItem(PENDING_KEY);
-
-      message(
-        '目前查無原訂單，請核對資料後重新確認結帳。',
-        true
-      );
-
-      return;
-    }
 
     if (!result.found || !result.id) {
       throw new Error(
-        '尚未取得訂單編號，請確認送單結果。'
+        '未收到訂單編號，請先聯絡客服核對。'
       );
     }
 
-    completeOrder(result, pending);
+    completeOrder(result, clickedCart);
 
   } catch (err) {
     message(
@@ -2230,7 +2153,6 @@ window.addEventListener('storage', event => {
     !finished &&
     (
       event.key === CART_KEY ||
-      event.key === PENDING_KEY ||
       !event.key
     )
   ) {
