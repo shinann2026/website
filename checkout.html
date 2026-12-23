@@ -1,5 +1,4 @@
-```html
-<!-- 檔案：checkout.html｜版本：V2.6（LIFF_ID: 2013333162-8N0sEZQB｜經手人下拉選單｜LINE 回跳自動接續送單｜保留購物車） -->
+<!-- 檔案名稱：checkout.html｜版本：V2.7 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -713,7 +712,7 @@
             已完成 LINE 綁定的會員可直接結帳。
           </p>
 
-          <div class="pair">
+          <div id="identity-fields" class="pair">
 
             <label class="field">
               真實姓名
@@ -734,7 +733,7 @@
 
           </div>
 
-          <label class="consent">
+          <label id="identity-consent" class="consent">
 
             <input id="agree" type="checkbox">
 
@@ -1920,6 +1919,36 @@ function restoreDraft() {
   }
 }
 
+function setIdentityMode(bound) {
+  const fields = $('identity-fields');
+  const consent = $('identity-consent');
+
+  if (bound) {
+    memberNeeded = false;
+    if (fields) fields.hidden = true;
+    if (consent) consent.hidden = true;
+    $('member-hint').textContent = '已完成 LINE 會員綁定，可直接結帳。';
+  } else {
+    memberNeeded = true;
+    if (fields) fields.hidden = false;
+    if (consent) consent.hidden = false;
+    $('member-hint').textContent = '首次購物請填寫真實姓名及手機號碼。';
+  }
+
+  updateButton();
+}
+
+async function checkMemberOnLoad() {
+  try {
+    const result = await api('lineLogin', crypto.randomUUID());
+    if (result && result.success) {
+      setIdentityMode(!!result.bound);
+    }
+  } catch (err) {
+    console.warn('checkMemberOnLoad:', err?.message || err);
+  }
+}
+
 /* =========================
    呼叫會員及訂單 API
 ========================= */
@@ -1938,6 +1967,10 @@ async function api(action, key) {
     key,
     idToken
   };
+
+  if (action === 'lineLogin') {
+    data.accessToken = liff.getAccessToken();
+  }
 
   if (action === 'checkout') {
     Object.assign(data, {
@@ -2089,7 +2122,11 @@ function completeOrder(result, sentCart) {
     $('chat').href = result.chat;
 
     setTimeout(() => {
-      location.assign(result.chat);
+      if (window.liff && liff.isInClient() && typeof liff.openWindow === 'function') {
+        liff.openWindow({ url: result.chat, external: false });
+      } else {
+        location.assign(result.chat);
+      }
     }, 1800);
 
   } else {
@@ -2163,7 +2200,7 @@ async function checkout(resume = false) {
 
     if (result.needsMember) {
 
-      memberNeeded = true;
+      setIdentityMode(false);
 
       privacyVersion = result.privacyVersion;
       termsVersion = result.termsVersion;
@@ -2244,23 +2281,19 @@ window.addEventListener('pageshow', event => {
   const hasDraft =
     !!sessionStorage.getItem(DRAFT_KEY);
 
-  if (
-    callback ||
-    query.has('liff.state') ||
-    query.has('error')
-  ) {
-    try {
-      await initLine();
-    } catch (err) {
+  try {
+    await initLine();
+  } catch (err) {
+    if (callback || query.has('liff.state') || query.has('error')) {
       message(err.message, true);
-
-      await loadProducts();
-
-      return;
     }
   }
 
   await loadProducts();
+
+  if (window.liff && liff.isLoggedIn() && !isTokenExpired()) {
+    await checkMemberOnLoad();
+  }
 
   if (hasDraft) {
     const restored = restoreDraft();
@@ -2286,5 +2319,3 @@ window.addEventListener('pageshow', event => {
 
 </body>
 </html>
-
-```
