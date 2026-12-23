@@ -1,4 +1,7 @@
-<!-- 檔案名稱：checkout.html｜版本：V2.7 -->
+以下是完整的 `checkout.html`（V2.8），從頭到尾一次貼給你（**不要複製最外層的 ````` 符號**）：
+
+```html
+<!-- 檔案名稱：checkout.html｜版本：V2.8 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -703,52 +706,6 @@
 
         </section>
 
-        <section id="identity" class="panel">
-
-          <h2>訂購人資料</h2>
-
-          <p id="member-hint" class="hint">
-            首次購物請填寫真實姓名及手機號碼。
-            已完成 LINE 綁定的會員可直接結帳。
-          </p>
-
-          <div id="identity-fields" class="pair">
-
-            <label class="field">
-              真實姓名
-              <input id="name"
-                     autocomplete="name"
-                     maxlength="50"
-                     placeholder="請輸入真實姓名">
-            </label>
-
-            <label class="field">
-              手機號碼
-              <input id="phone"
-                     type="tel"
-                     autocomplete="tel"
-                     maxlength="18"
-                     placeholder="請輸入手機號碼">
-            </label>
-
-          </div>
-
-          <label id="identity-consent" class="consent">
-
-            <input id="agree" type="checkbox">
-
-            <span>
-              首次綁定時，我同意鼎珍國際股份有限公司
-              使用姓名、手機號碼及 LINE 授權資料，
-              辦理會員資料建立、訂單處理及相關通知，
-              並同意個資告知及購物條款。
-              <small id="versions"></small>
-            </span>
-
-          </label>
-
-        </section>
-
         <section id="payment" class="panel">
 
           <h2>付款方式</h2>
@@ -898,6 +855,52 @@
           請選擇付款方式
         </p>
 
+        <section id="identity" hidden style="margin:18px 0 14px;padding-top:16px;border-top:1px solid var(--line)">
+
+          <h2 style="font-size:18px;margin:0 0 8px">訂購人資料</h2>
+
+          <p id="member-hint" class="hint">
+            首次購物請填寫真實姓名及手機號碼。
+            已完成 LINE 綁定的會員可直接結帳。
+          </p>
+
+          <div id="identity-fields" class="pair" hidden>
+
+            <label class="field">
+              真實姓名
+              <input id="name"
+                     autocomplete="name"
+                     maxlength="50"
+                     placeholder="請輸入真實姓名">
+            </label>
+
+            <label class="field">
+              手機號碼
+              <input id="phone"
+                     type="tel"
+                     autocomplete="tel"
+                     maxlength="18"
+                     placeholder="請輸入手機號碼">
+            </label>
+
+          </div>
+
+          <label id="identity-consent" class="consent" hidden>
+
+            <input id="agree" type="checkbox">
+
+            <span>
+              首次綁定時，我同意鼎珍國際股份有限公司
+              使用姓名、手機號碼及 LINE 授權資料，
+              辦理會員資料建立、訂單處理及相關通知，
+              並同意個資告知及購物條款。
+              <small id="versions"></small>
+            </span>
+
+          </label>
+
+        </section>
+
         <button id="submit"
                 type="button"
                 class="btn"
@@ -927,10 +930,10 @@
 'use strict';
 
 const MEMBER_API =
-  'https://script.google.com/macros/s/AKfycbzPsZjl0QdcUXmhs8vCQfmNTJ27PW18cniQ2n-Td1EgEZV9XhiF-BVDrjZWE0BjFtXtuA/exec';
+  '[https://script.google.com/macros/s/AKfycbzPsZjl0QdcUXmhs8vCQfmNTJ27PW18cniQ2n-Td1EgEZV9XhiF-BVDrjZWE0BjFtXtuA/exec](https://script.google.com/macros/s/AKfycbzPsZjl0QdcUXmhs8vCQfmNTJ27PW18cniQ2n-Td1EgEZV9XhiF-BVDrjZWE0BjFtXtuA/exec)';
 
 const PRODUCT_API =
-  'https://script.google.com/macros/s/AKfycbzABWe3Gr1IJqWLg9EgEyUku5YPUrBr3PS11pH_pp3R3zttmzzA5LkgjHSsAYRZnrdRDA/exec';
+  '[https://script.google.com/macros/s/AKfycbzABWe3Gr1IJqWLg9EgEyUku5YPUrBr3PS11pH_pp3R3zttmzzA5LkgjHSsAYRZnrdRDA/exec](https://script.google.com/macros/s/AKfycbzABWe3Gr1IJqWLg9EgEyUku5YPUrBr3PS11pH_pp3R3zttmzzA5LkgjHSsAYRZnrdRDA/exec)';
 
 const LIFF_ID = '2013333162-8N0sEZQB';
 
@@ -962,6 +965,7 @@ let valid = false;
 let busy = false;
 let finished = false;
 let memberNeeded = false;
+let memberChecked = false;
 let shown = '';
 
 let privacyVersion = '1.0';
@@ -1452,7 +1456,7 @@ function render() {
 
   $('empty').hidden = cart.length > 0;
 
-  $('identity').hidden = !cart.length;
+  $('identity').hidden = !cart.length || !memberChecked;
   $('payment').hidden = !cart.length;
 
   $('cash').disabled = !cashAllowed;
@@ -1768,7 +1772,7 @@ function initLine() {
       const script = document.createElement('script');
 
       script.src =
-        'https://static.line-scdn.net/liff/edge/2/sdk.js';
+        '[https://static.line-scdn.net/liff/edge/2/sdk.js](https://static.line-scdn.net/liff/edge/2/sdk.js)';
 
       script.onerror = () => {
         sdk = null;
@@ -1920,8 +1924,11 @@ function restoreDraft() {
 }
 
 function setIdentityMode(bound) {
+  memberChecked = true;
   const fields = $('identity-fields');
   const consent = $('identity-consent');
+
+  $('identity').hidden = !readCart().length;
 
   if (bound) {
     memberNeeded = false;
@@ -1943,9 +1950,12 @@ async function checkMemberOnLoad() {
     const result = await api('lineLogin', crypto.randomUUID());
     if (result && result.success) {
       setIdentityMode(!!result.bound);
+    } else {
+      setIdentityMode(false);
     }
   } catch (err) {
     console.warn('checkMemberOnLoad:', err?.message || err);
+    setIdentityMode(false);
   }
 }
 
@@ -2293,6 +2303,8 @@ window.addEventListener('pageshow', event => {
 
   if (window.liff && liff.isLoggedIn() && !isTokenExpired()) {
     await checkMemberOnLoad();
+  } else {
+    setIdentityMode(false);
   }
 
   if (hasDraft) {
@@ -2319,3 +2331,5 @@ window.addEventListener('pageshow', event => {
 
 </body>
 </html>
+
+```
