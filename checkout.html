@@ -927,10 +927,10 @@
 'use strict';
 
 const MEMBER_API =
-  '[https://script.google.com/macros/s/AKfycbzPsZjl0QdcUXmhs8vCQfmNTJ27PW18cniQ2n-Td1EgEZV9XhiF-BVDrjZWE0BjFtXtuA/exec](https://script.google.com/macros/s/AKfycbzPsZjl0QdcUXmhs8vCQfmNTJ27PW18cniQ2n-Td1EgEZV9XhiF-BVDrjZWE0BjFtXtuA/exec)';
+  'https://script.google.com/macros/s/AKfycbzPsZjl0QdcUXmhs8vCQfmNTJ27PW18cniQ2n-Td1EgEZV9XhiF-BVDrjZWE0BjFtXtuA/exec';
 
 const PRODUCT_API =
-  '[https://script.google.com/macros/s/AKfycbzABWe3Gr1IJqWLg9EgEyUku5YPUrBr3PS11pH_pp3R3zttmzzA5LkgjHSsAYRZnrdRDA/exec](https://script.google.com/macros/s/AKfycbzABWe3Gr1IJqWLg9EgEyUku5YPUrBr3PS11pH_pp3R3zttmzzA5LkgjHSsAYRZnrdRDA/exec)';
+  'https://script.google.com/macros/s/AKfycbzABWe3Gr1IJqWLg9EgEyUku5YPUrBr3PS11pH_pp3R3zttmzzA5LkgjHSsAYRZnrdRDA/exec';
 
 const LIFF_ID = '2013333162-8N0sEZQB';
 
@@ -1072,10 +1072,11 @@ function saveCart(cart) {
 function updateButton() {
   const button = $('submit');
 
-  button.disabled =
-    finished ||
-    busy ||
-    !valid;
+button.disabled =
+  finished ||
+  busy ||
+  !valid ||
+  !memberChecked;
 
   if (busy) {
     button.textContent = '處理中…';
@@ -1684,12 +1685,7 @@ function validate() {
     return error('cash', '請選擇付款方式。');
   }
 
-  if (
-    memberNeeded ||
-    get('name') ||
-    get('phone') ||
-    $('agree').checked
-  ) {
+if (memberNeeded) {
     if (get('name').length < 2) {
       return error('name', '請輸入真實姓名。');
     }
@@ -1768,8 +1764,8 @@ function initLine() {
     sdk = new Promise((resolve, reject) => {
       const script = document.createElement('script');
 
-      script.src =
-        '[https://static.line-scdn.net/liff/edge/2/sdk.js](https://static.line-scdn.net/liff/edge/2/sdk.js)';
+script.src =
+  'https://static.line-scdn.net/liff/edge/2/sdk.js';
 
       script.onerror = () => {
         sdk = null;
@@ -1899,7 +1895,6 @@ function restoreDraft() {
     if ($('handler')) $('handler').value = data.handler || '';
     $('agree').checked = data.consent;
 
-    memberNeeded = !!data.memberNeeded;
     privacyVersion = data.privacyVersion;
     termsVersion = data.termsVersion;
 
@@ -1943,16 +1938,56 @@ function setIdentityMode(bound) {
 }
 
 async function checkMemberOnLoad() {
+  memberChecked = false;
+  memberNeeded = false;
+
+  $('identity').hidden = true;
+  $('identity-fields').hidden = true;
+  $('identity-consent').hidden = true;
+
+  updateButton();
+
   try {
-    const result = await api('lineLogin', crypto.randomUUID());
-    if (result && result.success) {
-      setIdentityMode(!!result.bound);
-    } else {
-      setIdentityMode(false);
+    await initLine();
+
+    if (!liff.isLoggedIn() || isTokenExpired()) {
+      message(
+        '請回購物車按「前往結帳」重新登入 LINE。',
+        true
+      );
+      return false;
     }
+
+    const result = await api(
+      'lineLogin',
+      crypto.randomUUID()
+    );
+
+    if (
+      result.success !== true ||
+      typeof result.bound !== 'boolean'
+    ) {
+      message(
+        result.message ||
+        '無法確認會員資料，請重新整理。',
+        true
+      );
+      return false;
+    }
+
+    setIdentityMode(result.bound);
+
+    return true;
+
   } catch (err) {
-    console.warn('checkMemberOnLoad:', err?.message || err);
-    setIdentityMode(false);
+    console.error('會員查詢失敗', err);
+
+    message(
+      '無法確認 LINE 會員資料，請重新整理。',
+      true
+    );
+
+    return false;
   }
 }
 
@@ -1984,9 +2019,9 @@ async function api(action, key) {
       accessToken: liff.getAccessToken(),
       items: JSON.parse(shown),
       pay: payment(),
-      realName: get('name'),
-      phone: get('phone'),
-      consent: $('agree').checked,
+realName: memberNeeded ? get('name') : '',
+phone: memberNeeded ? get('phone') : '',
+consent: memberNeeded && $('agree').checked,
       privacyVersion,
       termsVersion
     });
@@ -2146,7 +2181,7 @@ function completeOrder(result, sentCart) {
 ========================= */
 
 async function checkout(resume = false) {
-  if (busy || finished) return;
+  if (busy || finished || !memberChecked) return;
 
   if (!validate()) return;
   const clickedCart = JSON.stringify(readCart());
@@ -2288,21 +2323,12 @@ window.addEventListener('pageshow', event => {
   const hasDraft =
     !!sessionStorage.getItem(DRAFT_KEY);
 
-  try {
-    await initLine();
-  } catch (err) {
-    if (callback || query.has('liff.state') || query.has('error')) {
-      message(err.message, true);
-    }
-  }
+   const [memberOK] = await Promise.all([
+    checkMemberOnLoad(),
+    loadProducts()
+  ]);
 
-  await loadProducts();
-
-  if (window.liff && liff.isLoggedIn() && !isTokenExpired()) {
-    await checkMemberOnLoad();
-  } else {
-    setIdentityMode(false);
-  }
+  if (!memberOK) return;
 
   if (hasDraft) {
     const restored = restoreDraft();
